@@ -65,3 +65,17 @@
      - Studying usability is important to **`help users save time`** when dealing with system/product and **`increase their productivity`** utilizing such a system/product.
      - Usability engineering is concerned with with the study of ***`human computer interaction (HCI).`*** 
      - Students should know how to prototype, design and evaluate interfaces (e.g., graphical user interface or GUI).
+
+## 1.2 Visual Computing
+> Visual computing embraces a number of image-related fields.
+> - Among these fields are:
+>     - Computer graphics.
+>     - Computer vision.
+>     - Image processing.
+>     - Visualization.
+- **Computer graphics (CG)** uses `input description` to produce `artificial digit images` representing the `descriptive input data`.
+- **Computer vision (CV)** focuses on `extracting descriptive data` from `real-world digit images`.
+- **Image processing (IP)** is concerned with `treating input digital images` to produce `output digital images` after processing.
+- **Visualization** is the field with a focus on converting `scientific information` (e.g., scientific experimental results, software design, system hierarchy) into `visual form`.\
+&nbsp;
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3d7uQWZ8zI7lSs_TIGogDC5MpCWKkrWf9nocgk6N2EE9o3HZ9csjCLC3xSdEdTQxHjoSdCBWdclmsupFd0CK67jpLI2sG5lj-tTKoBHOIs25dIsHu2mCQuKfnRW7mXknSpRQKgeTxeOR22EGvoj0ov_=w863-h192-no?authuser=0)
