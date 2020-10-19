@@ -260,7 +260,7 @@
    - When the rotation of the sensor rotor increases, the magnitude and frequency of induced voltage increase as well.\
  &nbsp;
  
-![enter image description here](https://lh3.googleusercontent.com/KO5wlEJN00ueZLFx5Xz2Ye1HvGTBdnQlyL5diaw3K-xPGLYNoSfa40nb7BWQ1JhC54sbySPNl0y6)
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eaQ6j_lRLYDOOK_-1y424qPaztCYDEv_qibPsyHqqhEuQ6Ri7aYRyPG0bug3D9A3-g2y7ktDDd3yVOloymXl3dTES0gOp2h9PIy3218NW8zTASdAM58fXaITEzknJIJ-jWOCVPb5BYmRZ3VUpeV-rk=w780-h206-no?authuser=0)
 
 2. ***A deceleration sensor*** measure the vehicle's <u>rate of deceleration</u>.
    - It is a switch type of sensor.
@@ -323,7 +323,7 @@
 >  - Magnetic.
 >  - Mechanic.
 
-![enter image description here](https://lh3.googleusercontent.com/gJ5B6AcnWxJ4ERxPxHIzS9-qAW_l9ueOtyqbIO6xdHvD8y3c3jd0yXV1PuyNod69p5Ml6WZr0hLM)
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dSPlcImU0C7S5qXmNU_z1iSzzX0tqa6US2VF2STkzltUP0VlBvaX4kcfbcmoq0YJrbeNZqDaD8YJaBVvXtzkh8o2OCc9pdTS3UeP86YxTwPC65dG2ebR0s_eO9v8JSUeR2rXzh_M8TRpy8uJr2vIKT=w586-h341-no?authuser=0)
 > In the case of ABS, the actuator is the **HCU** that contains **`valves`** and **`pumps`**.
 - The output that the microprocessor delivers is a **`digital signal`**, while the actuator is a <u>physical device</u> and can only act on **`analog input`**.
    - Therefore, a **digital-to-analog conversion (DAC)** needs to be performed in order to apply the microprocessor output to the actuator.
