@@ -125,6 +125,10 @@
          - We say it is `correctly` `designed` and `developed` if it delivers <u>the desired functions</u> upon receiving <u>external stimuli</u> or <u>internal triggers</u>, with a <u>satisfied degree of QoS (Quality of Service)</u>.
         - Examples are **`TV remote controls`** and **`calculators`**.\
         &nbsp;
+        - Non real time embedded systems may have time constraints as well.
+        - Imagining if it takes more than 5 seconds for your TV remote control to send a control signal to your TV and then the embedded device inside the TV takes another 5 seconds to change the channel for you, you will certainly complain.
+        - It is `reasonable` that consumers expect a TV to respond to remote control event within `1 second`.
+        - However, this kind of constraints is only a `measure` of `system performance`.
    - **Real time systems, however**
        - `Are required to compute and deliver correct results within a specified period of time`.
        - In other words, a job of a real-time system has a ***deadline***, being it hard or soft.\
@@ -141,10 +145,11 @@
            - Digital signal processing.
            - Multimedia.
            - Real-time databases.
-       - However, with the continuing rapid advance in information and communication technology and the emergence of **<u>Internet of Things</u>** and **<u>pervasive computing</u>**, real-time embedded applications will be found in any objects that can be made smart.
-    - Basically, there are two kinds of real-time:
-        1. **`Hard real-time`** --> there is an absolute deadline, beyond which the answer will be useless.
-        2. **`Soft real-time`** --> the deadline missing is not catastrophic. The utility of answer will degrade with time difference from deadline.
+       - However, with the continuing rapid advance in information and communication technology and the emergence of **<u>Internet of Things</u>** and **<u>pervasive computing</u>**, real-time embedded applications will be found in any objects that can be made smart.\
+       &nbsp;
+       - Basically, there are two kinds of real-time:
+         1. **`Hard real-time`** --> there is an absolute deadline, beyond which the answer will be useless.
+         2. **`Soft real-time`** --> the deadline missing is not catastrophic. The utility of answer will degrade with time difference from deadline.
 ***
 	Advances of the technology
 - Embedded systems with (1) **`multiple cores`** or (2) **`VLIW-like architectures`**, such as:
@@ -199,3 +204,147 @@
   - **The register-transfer (RT) synthesis tool** converts finite-state machines and register transfers to an RT datapath and a controller of Boolean equations.
    - **Another behavioral synthesis tool** can transform a sequential program into a register.
    - **The system synthesis tool** can convert a system specification into a chip design implementation.
+
+## 1.2 Example: Automobile Antilock Braking System
+> Automative embedded systems are designed and developed to control:
+> - Engine.
+> - Automatic transmission.
+> - Steering.
+> - Brake.
+> - Suspension.
+> - Exhaustion.
+
+> They are also used in **`body electronics`**, such as:
+> - Instrument panel.
+> - Key.
+> - Door.
+> - Window.
+> - Lighting.
+> - Air bag.
+> - Seat bag.
+
+- An ABS is an automobile **safety system**.
+   - It is designed to <u>prevent</u> the `wheels` of a vehicle from `locking` when **`brake pedal pressure is applied`** --> which may occur all of a sudden in case of emergency or short stopping distance.
+   - A **sudden lock of wheels** will cause moving vehicles to **lose tractive contact** with the **road surface** and skid uncontrollably.
+   - For this reason, ABS also stands for ***antiskid braking system***.
+   
+> The main benefit from ABS operation is `retaining the directional control` of the vehicle during `heavy braking` in `rare circumstances`.
+
+### 1.2.1 Slip Rate and Brake Force
+- When the brake pedal is depressed during driving, the **`wheel velocity`** (the tangential speed of the tire surface) <u>decreases</u>, and so does the **`vehicle velocity`**.
+
+> The <u>decrease</u> in the **`vehicle velocity`**, however, is not always <u>synchronized</u> with the **`wheel velocity`**.
+
+- When the **`maximum friction`** between a <u>tire and the road surface</u> is reached, ***further increase in brake pressure*** will not increase the ***braking force***, which is the `product` of the (1) `weight of the vehicle` and (2) `the friction coefficient`.\
+&nbsp;
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dheHOLwkofIQBWFw4L2yDUFhIXeRzt6otXHm2y7ZJtcmVn_88-Sx9a2DZXLwDqdWziVt4tymHoZANfclzUZBrFfXC6VINlllwgJJWyETr0H_JmCbVjJpBymlDjJGJuQM12_dYP8CGD-0MWrvPZkRUE=w814-h278-no?authuser=0)
+
+> As a consequence, the vehicle velocity is greater than the wheel speed, and the wheel starts to skid.
+
+- The wheel slip rate, *s*, is defined as:\
+&nbsp; <a href="https://www.codecogs.com/eqnedit.php?latex=\large&space;s&space;=&space;\frac{V-\omega.R}{V}" target="_blank"><img src="https://latex.codecogs.com/svg.latex?\large&space;s&space;=&space;\frac{V-\omega.R}{V}" title="\large s = \frac{V-\omega.R}{V}" /></a>\
+&nbsp; Where <a href="https://www.codecogs.com/eqnedit.php?latex=\inline&space;\large&space;V,&space;\omega,&space;$&space;and&space;$&space;R" target="_blank"><img src="https://latex.codecogs.com/svg.latex?\inline&space;\large&space;V,&space;\omega,&space;$&space;and&space;$&space;R" title="\large V, \omega, $ and $ R" /></a> denote the vehicle speed, wheel angular velocity, and wheel rolling radius, respectively.\
+&nbsp;
+- **Under normal driving conditions**, <a href="https://www.codecogs.com/eqnedit.php?latex=\inline&space;\large&space;V&space;=&space;\omega.R" target="_blank"><img src="https://latex.codecogs.com/svg.latex?\inline&space;\large&space;V&space;=&space;\omega.R" title="\large V = \omega.R" /></a> and thus, s = 0.
+- **During severe braking**, it is common to have <a href="https://www.codecogs.com/eqnedit.php?latex=\inline&space;\large&space;\omega&space;=&space;0" target="_blank"><img src="https://latex.codecogs.com/svg.latex?\inline&space;\large&space;\omega&space;=&space;0" title="\large \omega = 0" /></a> and V > 0, which translates to s = 1, a case of wheel lockup.
+
+### 1.2.2 ABS Components 
+- **Valves** and **pumps** are often housed in ***hydraulic control units (HCUs)**.
+
+#### 1.2.2.1 Sensors
+> There are multiple types of sensors used in the ABS.
+1. ***A wheel speed sensor*** is a <u>sender device</u> used for reading a vehicle's <u>wheel rotation rate</u>.
+   - It is an `electromagnet`.
+   - As the sensor rotor rotates, it induces `AC voltage` in the `coil` of the `electromagnet`.
+   - When the rotation of the sensor rotor increases, the magnitude and frequency of induced voltage increase as well.\
+ &nbsp;
+ 
+![enter image description here](https://lh3.googleusercontent.com/KO5wlEJN00ueZLFx5Xz2Ye1HvGTBdnQlyL5diaw3K-xPGLYNoSfa40nb7BWQ1JhC54sbySPNl0y6)
+
+2. ***A deceleration sensor*** measure the vehicle's <u>rate of deceleration</u>.
+   - It is a switch type of sensor.
+   - It uses `phototransistors` that can be `activated by light`.
+   - Two `Light-Emitting Diode (LEDs)` aim at `two phototransistors` that are `separated` by a `slit plate`.\
+   &nbsp;
+   - When the vehicle's **`rate of deceleration changes`**, the slit plate swings in the vehicle's **`rear-to-front direction`**.
+   - The slits in the slit plate act to expose the light from the LEDs to the phototransistors.
+   - The movement of the slit plate switches switches the phototransistors **ON** and **OFF**.
+   - The combinations formed by the two phototransistors switching ON and OFF distinguish the rate of deceleration into <u>four levels</u>, which are sent as signals to the ABS ECS.\
+&nbsp;
+3. ***A steering angle sensor (SAS)*** measures the <u>steering wheel position angle</u> and <u>rate of turn</u>.
+    - The SAS is located in a `sensor cluster` in the `steering column`.
+    - The `cluster` always has `more than one steering position sensor` for **`redundancy`** and to **`confirm results`**.
+    - The ECU module <u>must receive two signals</u> to confirm the steering wheel position.
+    - These signals are <u>often out of phase</u> with each other.
+    - The SAS tells the ABS control module where the driver is steering the vehicle while the body motion sensors tell it how the body is responding.\
+&nbsp;
+4. ***A yaw-rate sensor*** is a <u>gyroscopic device</u> that measures a vehicle's <u>angular velocity around its vertical axis</u>.
+   - The angle between the vehicle's heading and vehicle actual movement direction is called `slip angle`, which is related to the yaw rate.\
+&nbsp;
+5. ***A brake pressure sensor*** captures the <u>dynamic pressure distribution</u> between a <u>brake pad</u> and the <u>rotor surfaces</u> during actual braking.
+
+## 1.3 Real-time Embedded System Characteristics
+> The ABS example should have given us some idea about what a real-time embedded system looks like and how it interacts with the larger system it resides in to fulfill the specified function.
+
+### 1.3.1 System Structure
+> A real time embedded system ***interacts with its environment***:
+> - Continuously.
+>  - Timely.
+#### *Detecting*
+- `To retrieve data from its environment` - the target that it controls or monitors - `the system must have sensors in place`.
+- For example, the ABS has several types of sensors, including:
+    - Wheel speed sensors.
+    - Deceleration sensors.
+    - Brake pressure senors.
+- <u>In the real world</u>, most of the data is characterized by **`analog signals`**.
+   - In order to manipulate the data using a **`microprocessor`**, the analog data needs to be `converted` to **`digital signals`**.
+   - So that the microprocessor will be able to:
+      - Read.
+      - Understand.
+      - Manipulate the data.
+- Therefore, an **analog-to-digital converter (ADC)** is needed in between a sensor and a microprocessor.
+
+#### *Computing*
+> The brain of an embedded system is a **`controller`**, which is an **`embedded computer`** composed of:
+>    - `One of one or more microprocessors`.
+>    - `Memory`.
+>    - `Some peripherals`.
+>    - `A real time software application`.
+- The software is usually composed of a **set of real-time tasks** that:
+    1. Run concurrently.
+    2. May or may not be with the support of a real-time operating system, depending on the complexity of the embedded system.
+
+#### *Action*
+> The controller acts upon the target system through **`actuators`**. An actuator can be:
+>  - Hydraulic.
+>  - Electric.
+>  - Thermal.
+>  - Magnetic.
+>  - Mechanic.
+
+![enter image description here](https://lh3.googleusercontent.com/gJ5B6AcnWxJ4ERxPxHIzS9-qAW_l9ueOtyqbIO6xdHvD8y3c3jd0yXV1PuyNod69p5Ml6WZr0hLM)
+> In the case of ABS, the actuator is the **HCU** that contains **`valves`** and **`pumps`**.
+- The output that the microprocessor delivers is a **`digital signal`**, while the actuator is a <u>physical device</u> and can only act on **`analog input`**.
+   - Therefore, a **digital-to-analog conversion (DAC)** needs to be performed in order to apply the microprocessor output to the actuator.
+
+### 1.3.2 Real-Time Response
+> A real time system or application has to finish certain tasks within specified time boundaries.
+>    > This is the `character` that distinguishes a real-time system from a non real time system.
+>    - The ABS is a typical real time system.
+>    - When the sensors detect a dramatic deceleration of wheels, the system must act quickly to prevent the wheels from being locked up; `otherwise, a disaster may occur`.
+>   
+
+- Moreover, the control law computing is also real-time.
+   - `A cycle of sensor data processing and control value computing` `must be finished` ***before*** the `next cycle starts`; otherwise, the data to be processed will pile up.
+    - **Example 1:** if a missile guidance system fails to make timely corrections to its attitude, it can hit the wrong target.
+    - **Example 2:** if a GPS satellite doesn't keep a highly precise measure of time, position calculations based on its signal will simply be wrong.\
+&nbsp;
+- Deadlines of real-time tasks are typically derived from:
+    - The required responsiveness of the `sensors`, `actuators`, and the `dynamics of the target that the embedded system controls`.
+    - Real time systems are expected to execute all tasks by their deadlines.\
+&nbsp;
+> However, real time does not mean "real fast" or "the faster, the better".
+- Take a **cardiac pacemaker** as an example.
+- Obviously, if it fails to induce current through the heart muscle at the right time, the patient's heart can got into fribrillation.
+- However, if it induces current <u>faster</u> than <u>normal heart rhythm</u>, it will cause problem as well.
