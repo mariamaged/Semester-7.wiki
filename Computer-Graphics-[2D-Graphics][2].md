@@ -41,14 +41,12 @@
 &nbsp;
 
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fmCFgD2h2iH08e7q2370jPodwEoKTRaLRSKN9aE5XO5gyYbN2dIpi42Wyh5hIHtaTMUAlr_t-qiWw32ZnX_st-nzsdV0KgPlicZAg_6N410MkcRHY69yrn1D3Alnvj7mFbrNvJgMk7TWF-Sy1H8Uf3=w616-h509-no?authuser=0)
-- Such a line can be expressed as:\
-&nbsp;
+- Such a line can be expressed as:
 
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3d4zf57wkk5LMNLkYQY3Er5NJY5RGoqPDypjgGjiwmMYetVkw1VOTAP0bPptkRwMmRa29jd_PNNefl1QHyZeygmn5h9WMIqYgXMcZq2VIBzO1ANBpGglq2vK8dyp2KFY_4euamWzAvh9ojOXjxoI-Rf=w289-h97-no?authuser=0)
-- This can be written as:\
-&nbsp;
+- This can be written as:
 
-![enter image description here](https://lh3.googleusercontent.com/YxFqeWDZX0R2cfWf2LVycylacIqwKLvbkAUFdcvKxUGi_dnOnKEmDc9wDv28utwaDUbApnvbYfTS)
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3e4TSJHApzaBmI3kmShwq09IvOuOm6-Osl1FYFLU9CUYoJ4R7pdApvViv4s6nJsdeOBb5p_nyF0I89WpS1KY5OZI_fNRdkj0JG_T5mzMnFGOWaIoyH3zVSCuTa_lwRu3AYAINpOQVbWeTq3iF1xs1lI=w214-h43-no?authuser=0)\
 where <img src="https://render.githubusercontent.com/render/math?math=m = \frac{\Delta{y}}{\Delta{x}} = \frac{y_1-y_0}{x_1 - x_0}"> is the **slope of the line**.\
 &nbsp;
 - **<u>Note 1:</u>** in the left-handed coordinate system, the slope of the line (i.e., *m*) in this case is < 1.
@@ -62,21 +60,16 @@ where <img src="https://render.githubusercontent.com/render/math?math=m = \frac{
     - However, the resulting y-value could be a **`floating point number`**.
     - In this case, the y-value must be rounded to the nearest integer in order to have the value.\
 &nbsp;
-
-![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dSDnCO9bdNWqrq90V1ytMiAK3HKvhhGKVRyl3McfbZ4BEy97gTgOQgA4S4BOfkoH9PmFdM1Li-BPx-9ZwGg_-tvlTwMUcSPcKmSFw_okFxxayeUnB9wFGW9KiGvA7SEBD1uTGqNQrf0w9-f3faIg1x=w131-h45-no?authuser=0) 
-where this operation is a floor operation.
-
-
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dSDnCO9bdNWqrq90V1ytMiAK3HKvhhGKVRyl3McfbZ4BEy97gTgOQgA4S4BOfkoH9PmFdM1Li-BPx-9ZwGg_-tvlTwMUcSPcKmSFw_okFxxayeUnB9wFGW9KiGvA7SEBD1uTGqNQrf0w9-f3faIg1x=w131-h45-no?authuser=0)\
+ where this operation is a floor operation.
 2. At each iteration, the **`slope`** *m* is ***re-calculated*** although the slope is a **`constant`** number that does not change for the entire line. 
    - This could be <u>time-consuming</u>.
    - Thus, the value *m* should be pre-calculated before looping.
    - Using the previous equation, we can write:\
 &nbsp;
-
-![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fOf6A5PlNSxEcD-xrmvgTjNNVb3eXbrunLBCX4btYVKBAazXTX2pC9GS-Hv16c0iVDI0OpB0CRBDNm8Aa_ZGywcMAyHDRCAGfDvK50B6hRzQISPlkNjb-IHs8WIeK_ANiqqYWAedxIpw9mi_ADBgOz=w575-h93-no?authuser=0)
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fOf6A5PlNSxEcD-xrmvgTjNNVb3eXbrunLBCX4btYVKBAazXTX2pC9GS-Hv16c0iVDI0OpB0CRBDNm8Aa_ZGywcMAyHDRCAGfDvK50B6hRzQISPlkNjb-IHs8WIeK_ANiqqYWAedxIpw9mi_ADBgOz=w575-h93-no?authuser=0)\
 where <img src="https://render.githubusercontent.com/render/math?math=B = y_0 - mx_0"> is the **`y-intercept`**, which is a constant value for the line.
- - Since the x increment is **1**, the subsequent value of y is obtained as:\
-&nbsp;
+ - Since the x increment is **1**, the subsequent value of y is obtained as:
 
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cY6VbTnx2TyoKIiz3Lkk5ZTb3dUl4TKhY8vl-pI8Ni9QYS7LHH4Y_Qee5Hj8ls-lyR9s5vWXjP3EuL4o0IWX4U8RICxqulwNvtnvqz1GZx9HW8bAVzFF4gXfVXIWi2WDhZyybTCOXgHaNTFzl1nt22=w862-h84-no?authuser=0)
 - This means that subsequent *y*-values can be calculated by `adding the value of the slope m` to the `previous y-value at each iteration`.
@@ -86,7 +79,7 @@ where <img src="https://render.githubusercontent.com/render/math?math=B = y_0 - 
 > - Note that for **|m| <= 1**, a fraction is added to the previous y-value each time.
 > - This means that, after rounding, *y* may maintain the same value as in the previous iteration ***or*** be incremented by 1.
 
-![enter image description here](https://lh3.googleusercontent.com/y2nYAv7n284zffRQdyLmpAndPXkAkERMSygkr19ca2nVEaRvjU5IZXngqO16CLxO3saVWIOg_T4B)
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3f-owB2NfWDsAnz2xqQGI-mH4ljE8YqgfXZrE3-9fOgrnZtj4c3s6-4wgmZKsMvOj0yxBbCQ7E05kXD4d-ZO6sGGPPoW3QDhnnk2WYYMgTmrXg81WDsruwQjvX_C1713X1LPbLxULHEWPDvrx6_BqOm=w622-h414-no?authuser=0)
 
 ***
 #### *Example 2.1* [DDA line drawing algorithm]
@@ -102,7 +95,7 @@ where <img src="https://render.githubusercontent.com/render/math?math=B = y_0 - 
 - On the other hand, if **|m| > 1**, it can be written that:\
 &nbsp;
 
-![enter image description here](https://lh3.googleusercontent.com/MOR_YY-MGdUpp_J8DfvJhbp_fh313GDfbXvOEYR-pa_8x9EIC7eDXHU6He2kewxzL6X2lpl_oU5-)
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eePGYBTJn0hScFzgHdtSzx-zSPR_zX-xrlahVuXhhyi2FKfAvrwKJPtUi6FElK7-Q3TnkBoT96U05ZuNva0hpABZhe-nkT_6Z4DKpgR85m72IoblFMMTrMPbYPXm6FcUV-TGYfDd0jSShB2nv3mvcT=w271-h107-no?authuser=0)
 
 - Consequently, x_{i + 1} is calculated as by incrementing the value of *y* by *1*; so, we can write\
 &nbsp;
