@@ -59,14 +59,12 @@ where <img src="https://render.githubusercontent.com/render/math?math=m = \frac{
 1. The x-value is an **`integer value`** as it is a **`column number`**.
     - However, the resulting y-value could be a **`floating point number`**.
     - In this case, the y-value must be rounded to the nearest integer in order to have the value.\
-&nbsp;
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dSDnCO9bdNWqrq90V1ytMiAK3HKvhhGKVRyl3McfbZ4BEy97gTgOQgA4S4BOfkoH9PmFdM1Li-BPx-9ZwGg_-tvlTwMUcSPcKmSFw_okFxxayeUnB9wFGW9KiGvA7SEBD1uTGqNQrf0w9-f3faIg1x=w131-h45-no?authuser=0)\
  where this operation is a floor operation.
 2. At each iteration, the **`slope`** *m* is ***re-calculated*** although the slope is a **`constant`** number that does not change for the entire line. 
    - This could be <u>time-consuming</u>.
    - Thus, the value *m* should be pre-calculated before looping.
    - Using the previous equation, we can write:\
-&nbsp;
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fOf6A5PlNSxEcD-xrmvgTjNNVb3eXbrunLBCX4btYVKBAazXTX2pC9GS-Hv16c0iVDI0OpB0CRBDNm8Aa_ZGywcMAyHDRCAGfDvK50B6hRzQISPlkNjb-IHs8WIeK_ANiqqYWAedxIpw9mi_ADBgOz=w575-h93-no?authuser=0)\
 where <img src="https://render.githubusercontent.com/render/math?math=B = y_0 - mx_0"> is the **`y-intercept`**, which is a constant value for the line.
  - Since the x increment is **1**, the subsequent value of y is obtained as:
