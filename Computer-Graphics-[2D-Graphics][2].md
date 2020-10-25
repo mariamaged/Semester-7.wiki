@@ -85,21 +85,71 @@ where <img src="https://render.githubusercontent.com/render/math?math=B = y_0 - 
 
 #### *Solution 2.1* According to algorithm 2.1, the first step is to calculate the slope where
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fA7KaqzFxm_jyAtdH6uy1AqBJ-tFFDLkVXWwzTxECHp_pMcYVvpd1u38CbWWFUJ7kvvjS83aguVCzBniYFLCV01Z9C28VF3d7wflAlfCFm3oPL7e48vjlQ2fPT7gSn6jFOQbf30FM89Og4h_3WVupL=w531-h110-no?authuser=0)
-- The second step is to loop along the x-direction from 3 to 8 using a step size of 1 and get the corresponding y-value by adding the value *m* to the previous *y* as listed in the following table.\
-&nbsp;
+- The second step is to loop along the x-direction from 3 to 8 using a step size of 1 and get the corresponding y-value by adding the value *m* to the previous *y* as listed in the following table.
 
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cxNoEsN7_5Cl-9JOd7ptC7h6j6JQgzvCy6XyeNyAA0iifiBA0rk4Qkh4MP629H7h9oP_IjbYTR9dmCVeQlk8sVR4nCR2g4gVHY9kv9Mq29-ag7oAoLd0_5udZeWsH9hLF64rUmwg4LZxOc01E3CU_Z=w734-h301-no?authuser=0)
-- Algorithm 2.1 assumes that **|m| <=1**.
-- On the other hand, if **|m| > 1**, it can be written that:\
-&nbsp;
+> Algorithm 2.1 assumes that **|m| <=1**.
+- On the other hand, if **|m| > 1**, it can be written that:
 
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eePGYBTJn0hScFzgHdtSzx-zSPR_zX-xrlahVuXhhyi2FKfAvrwKJPtUi6FElK7-Q3TnkBoT96U05ZuNva0hpABZhe-nkT_6Z4DKpgR85m72IoblFMMTrMPbYPXm6FcUV-TGYfDd0jSShB2nv3mvcT=w271-h107-no?authuser=0)
 
-- Consequently, x_{i + 1} is calculated as by incrementing the value of *y* by *1*; so, we can write\
-&nbsp;
+- Consequently, x_{i + 1} is calculated as by incrementing the value of *y* by *1*; so, we can write
 
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3ecNulPND9_07XnKoFI0mR3YhixyXNgy_akABo-qRD347bTLkEzumEIqMTLh4c23CitjNKkEA8ypOKMSAH8TxEekfi7KjrN-UsVi5XHxlRTlfgxZ_pdjcz2PXBlFTS8uJ4IkZ7XvGml4c54jYJ9slSs=w942-h144-no?authuser=0)
-- Thus, the **`roles`** of x and y are ***reversed*** by assigning an increment of 1 to *y* and increment of 1/m to x; consequently, the DDA algorithm can be modified as follows:\
-&nbsp;
+- Thus, the **`roles`** of x and y are ***reversed*** by assigning an increment of 1 to *y* and increment of 1/m to x; consequently, the DDA algorithm can be modified as follows:
 
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3f8pzmaxmF5eurchCXR8tt0wPxlBYjI5_6yNRu6fHYSA-SFqORpzt2DIjfKDOjrTW3-HF3N_LAEUrO4Tud5Q2cZgjfTphTGGprfg75f0mr1MHoRDvTV5ul078lWqktFWqOCW4Ko-lOzdn-kuTi2LtQM=w536-h449-no?authuser=0)
+
+
+### 2.1.2 Bresenham's Algorithm
+- **<u>Note 1:</u>** a difference could arise between the **`accurate value of y`** and its **`integer value`** to be used for `plotting` or `displaying the pixel`.
+   - This <u>difference</u> could represent the <u>error value</u>.
+- **<u>Note 2:</u>**
+     1. The y-value is incremented by 1 only if the **`fraction included`** in the **`accurate value of y`** is **>=0.5**.
+     2. Otherwise, *y* remains unchanged.
+
+##### *New Algorithm*
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fDikZpt5P2xMfm7UU8ey3sfPJNoGuMH-wICjqZLvGy-KbTnEzjsMfX7xxTNMugNYjq8QZzOkU8rB49-XEWRgFxMwTR58w-ATn793o5Hag9ap7Y_Aw2uzl7YmwWy-ER_RDw2spoVD5LLIbA2sqBL7Es=w765-h336-no?authuser=0)
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cjPKCbwyFYtZx6Mh37Iy1oB8npK-YqfIx8LGQ9iNuhvH3A-29YVJzc2ZjP_5bsBOiMr1NDpuM67MvambHmKhqhrjuupq4q1m0Zgsi0wOQ59Loz9y519CCAOLfIZuJjuCdCU8Xw9yyoKs1KR8fKPAch=w966-h260-no?authuser=0)
+
+#### *Example 2.2* [DDA and Bresenham's algorithm] Resolve Example 2.1 using Algorithm 2.3
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eYQcOFsBLzpzfYO6G2oaqQsi3Bnj-yPGdypNhGly9nQUpkLtj3OR_vKBQKaSDlSRuEgMSicIeng5pqOqMHpuaKe9zxCzPDXnWOHrJHR5oGYkxeBhKyYYfcbC8rF4sVWsjdB2V7gkwvrwleRZxjy8qt=w729-h241-no?authuser=0)
+***
+	Cases not covered by Algorithm 2.3.
+- In a **`right-handed coordinate system`**, these cases are:
+
+1. If the line goes up.
+    - But the slope **m > 1**.
+    - <img src="https://render.githubusercontent.com/render/math?math=|\Delta{y}| > |\Delta{x}|">.
+    - A steep line.
+2. If the line slopes upwards.
+    - But heads in the opposite direction.
+    - <img src="https://render.githubusercontent.com/render/math?math=x_0 > x_1">.
+3. If the lines goes down.
+    - <img src="https://render.githubusercontent.com/render/math?math=y_0 > y_1">.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fuSty8OIQv1F_BpaAGAoCB_gei98f_TAMZCWmSDKO5Qc_UGOXSTVMlw9lHUHtvHIYJ3yMxHOGIXv1CjO7ir8TA-R53hcTpdkeIiRWGa-hbTThh-gVwrZlNhy2hg8VmMRPiaR9t5L1M2Mm6586ID5x0=w971-h395-no?authuser=0)
+
+***
+	Solution to cases not covered by Algorithm 2.3
+1. If the line is steep:
+    - **Reflect** it about the line **y = x**.
+    - In order to obtain a line with a smaller slope (i.e., with m < 1).\
+    &nbsp;
+    - This is done by swapping x0 with y0 and x1 with y1.
+    - The y and x parameters are swapped again for plotting (i.e., to plot [y, x]).
+2. If the line slopes upwards but heads in the opposite direction.
+    - Swap the **`endpoints`** [x0, y0] and [x1, y1].
+3. If the line goes down.
+   - Decrement *y* by 1 instead of incrementing it.
+   - Step y by -1 instead of 1.
+
+##### *Modified Algorithm*
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fF7JP3L5SnAKK9CD8h4N06fhS5p6Vq6W0RoTo9M3Htt42fBFScoTHqljP0q22XRu4ZD_MRad914AZmGcA6cY3VdwsOFkOyv9Aca78tdQ6bTXMsFqyx9IB--t1IB16b_9wzzTSIzMTMgGH0kg4ENbtG=w541-h554-no?authuser=0)
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dl7dbf1urmOcroJZjDIaMoX19ReoU7WANHZ_dsyGcNmyVkGBy4vBRhhG4gdGIerY0F36xH3QDeU1-E7kEg7AdanAxM9EKlPGhwSs5xnVTj_rgwtr_7SdoJOT4GhwbjUqk5RMusJ-hD6he7vhFkhoE7=w427-h144-no?authuser=0)
+***
+	Problem with Algorithm 2.4
+> It works with <u>floating point numbers</u> (e.g., m and error).
+> > Which `slows the process down` and may result in `error accumulation`.
+- Working with <u>integer numbers</u> will be `much faster` and `more accurate`.
+- Switching to integers can be achieved easily by ***multiplying m and error***
