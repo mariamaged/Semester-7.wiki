@@ -116,4 +116,46 @@
    - **<u>Note:</u>** we may read a register we do not use, which `does not help` but also `does not hurt` performance.
       - It does waste energy to read an unneeded register, and power-sensitive designs might avoid this.
       - Because the immediate portion of an instruction is also located in an identical place, the sign-extended immediate is also calculated during this cycle in case it is needed.
-3. 
+3. ***Execution/effective address cycle (EX):***
+   - The ALU operates on the operands prepared in the prior cycle, performing one of the three functions *depending* on the <u>instruction type</u>.
+      - **`Memory referencing`**- The ALU adds the base register and the offset to form the effective address.
+      - **`Register-Register ALU instruction`** - The ALU performs the `operation` specified by the `ALU opcode` on the values read from the register file.
+      - **`Register-Immediate ALU instruction`** - The ALU performs the `operation` specified `ALU opcode` on the first value read from the register file and the sign-extended immediate.
+4. ***Memory access (MEM):***
+   - If the instruction is a `load`, the memory does a read using the effective address computed in the previous cycle.
+   - If the instruction is a `store`, then the memory writes the data from the second register read from the register file using the effective address.
+5. ***Write-back cycle (WB):***
+   - Register-Register ALU instruction, or load instruction. Write the result into the register file, whether it comes from:
+       1. The memory system (for a load).
+       2. The ALU (for an ALU instruction).
+
+> In this implementation, 
+>    - Branch instructions require **2 cycles**.
+>    - Store instructions require **4 cycles**.
+>    - All other instructions require **5 cycles**.
+
+> Assuming a branch frequency of **12%** and a store frequency of **10%**, a typical instruction distribution leads to an overall CPI of **4.54**.
+
+> **Last note:** This implementation is `not optimal` either in achieving the (1)`best performance` or in using the (2) `minimal amount of hardware` given the performance level.
+
+## The Classic Five-Stage Pipeline for a RISC Processor
+> We can pipeline the execution described above with almost no changes by simply starting a new instruction on each clock cycle.
+- Each of the clock cycles from the previous sections becomes a pipe stage- a cycle in the pipeline.
+   - This results in the execution pattern shown in **Figure C.1**, which is a `typical way a pipeline structure is drawn`.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cRKcU_le0GmtObiPBCx1RWYdiJ4bSybpWUkB3A_x7gQxGvCZXv4MASJR2PV_Q_YSNyw6gkAcy8n_haMo3v3ph3Nm7Tdi5sBXkjXr6-6_RAfXO0Qn3HJWhCOoCeaSclziwwts3YMHjSRWnQzFMg5Yky=w1006-h432-no?authuser=0)
+- Although each instruction takes `5 clock cycles to complete`, during each clock cycle the hardware will initiate a new instruction and will be executing some part of the five different instructions.
+***
+	Some discussion about potential problems
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eHIpb8anflK5xDEdsrKMH8b-MXhH_gTKKF6pCs4V14i32NxcdOk-LsKwZZy1kRybqG9szxv6p-ZhveyWj-3YNYqfuC_Teht3efxNBJpQGYiEA-0OaPGRnf7bA7cswhqAUbgUBdFxmQ0q5_P44kWJ5r=w722-h541-no?authuser=0)
+- To start with, we have to determine what happens on every clock cycle of the processor and ***make sure*** we don't try to ***perform two different operations*** with the `same data path resource` on the `same clock cycle`.
+> For example, a single ALU cannot be asked to compute an effective address and perform a subtract operation at the same time.
+
+> Thus, we must ensure that the overlap of instructions in the pipeline cannot cause such conflict.
+> - Fortunately, the simplicity of a RISC instruction set makes `resource evaluation relatively easy`. 
+> - **Figure C.2** shows a simplified version of a RISC data path drawn in pipeline fashion.
+>  - As you can see, the **`major functional units`** are used in different cycles, and hence overlapping the execution of multiple instructions `introduces few conflicts`.
+>  - There are `three observations` on which this fact rests. 
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3ej9e2xHjIA9fZ6g6OWQ6WbTKrH9WEBuRkhQpKbqDoH6goiYLiq9bFmI7KHFZlIrgUM_1TEeOvBkdySJPobH1hpJxFNIEvcGFOtlQasLSTvSBgV2V0ryHiVsl37cYfwa0xeasfebC6BJiGSjmBN6SYQ=w768-h537-no?authuser=0)
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eJWtmcloG2WZDf2Rw3_VcfxCifvitcRYCfVZjhHIOlKj312vK6obKQAApW7imPz5C9yEmvRCuOiDcyGk1pFWqIqZeld_QrCwMbGI1dWTvN6XMkQzD2uB3i6IPr-thrPVmEIkNXTxCpalImjkqQbfhq=w594-h536-no?authuser=0)
