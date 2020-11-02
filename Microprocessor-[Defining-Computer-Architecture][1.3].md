@@ -73,7 +73,7 @@
       - Control.
       - Floating point.\
       &nbsp;
-    - **MIPS** is a simple and easy-to-pipeline instruction set architecture, and it is representative of the **RISC architectures** being used in **`2011`**.
+    - **MIPS** is a `simple` and `easy-to-pipeline` instruction set architecture, and it is representative of the **`RISC architectures`** being used in **`2011`**.
 
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dJsnBAKsSDhIelLMWjXEVHwTf-iJIkiSqrq70k6RSdK1WlXvUvOS9TPOvR91JpB6t3bIBw8tDQLLCRehzaw-8c_Mw5FmHvnBxsLEGb5PjBHCu9E9WnnnnkGMk1gmHH6CWt5ZixxouQw3tac6_GVLVL=w465-h564-no?authuser=0)
 
@@ -85,4 +85,24 @@
        - `Returns`.
    - All three use **`PC-relative addressing`**, where the `branch address` is specified by an `address field` that is **`added`** to the `PC`.\
    &nbsp;
-   - **MIPS** conditional branches (BE, BNE, etc.) test the contents of registers, while the **80x86** 
+   - **MIPS** conditional branches (BE, BNE, etc.) test the **`contents of registers`**.
+   - While the **80x86** and **ARM** branches test **`condition code bits`** set as `side effects` of `arithmetic/logic operations`.\
+   &nbsp;
+   - The **ARM** and **MIPS** `procedure call` places the `return address` in a `register`.
+   - The **80x86** call (CALLF) places the `return address` on a `stack in memory`.\
+&nbsp;
+7. ***Encoding an ISA***.
+   - There are two basic choices on encoding:
+      - Fixed length.
+      - Variable length.\
+    &nbsp;
+    - All **ARM** and **MIPS** instructions are `32 bit long`, which simplifies `instruction decoding`.
+    - The **80x86** encoding is `variable length`, ranging from `1 to 18 bytes`.
+       - Variable length instructions can take **`less space`** than fixed-length instructions.
+       - So a program compiled for the 80x86 is usually smaller than the same program compiled to MIPS.\
+		&nbsp;
+       - Note that the choices mentioned above will affect how the instructions are encoded into a **`binary representation`**.
+       - For example, the number of registers and the number of addressing modes both have a significant impact on the size of instructions, as the register field and addressing mode field can appear many times in a single instruction.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fwE4EBmeHjrV626OBrHj_ke0YW-ChXknozGOprJdtQx6eLDBoN6c6Cfvd8WQ8vsueRGkPhbsxMgVXmcV44jdTpZVLFfVOmGXj0guNXHHQpOy3XbmOHmMsK6o2dkdKaz8iLLh9B-MRmFdesqlZGPB2c=w626-h453-no?authuser=0)
+   
