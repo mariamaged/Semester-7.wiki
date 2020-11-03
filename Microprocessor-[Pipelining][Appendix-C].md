@@ -159,3 +159,52 @@
 
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3ej9e2xHjIA9fZ6g6OWQ6WbTKrH9WEBuRkhQpKbqDoH6goiYLiq9bFmI7KHFZlIrgUM_1TEeOvBkdySJPobH1hpJxFNIEvcGFOtlQasLSTvSBgV2V0ryHiVsl37cYfwa0xeasfebC6BJiGSjmBN6SYQ=w768-h537-no?authuser=0)
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eJWtmcloG2WZDf2Rw3_VcfxCifvitcRYCfVZjhHIOlKj312vK6obKQAApW7imPz5C9yEmvRCuOiDcyGk1pFWqIqZeld_QrCwMbGI1dWTvN6XMkQzD2uB3i6IPr-thrPVmEIkNXTxCpalImjkqQbfhq=w594-h536-no?authuser=0)
+***
+	First Observation
+- We separate **instruction and data memories**, which we would typically implement with **`separate`** **instruction and data cache**.
+ -  The use of separate caches `eliminates` a `conflict` for a **`single memory`** that would arise between `instruction fetch` and `data memory access`.
+
+> **Notice:** if out pipelined processor has a clock cycle that is equal to that of the unpipelined version, the `memory system` must deliver `five times the bandwidth`.
+> - This increased demand is one cost of higher performance.
+***
+	Second observation
+- The register file is used in two stages:
+   - One for reading in ID.
+   - One for writing in WB.
+
+> These uses are ***distinct***.
+> - So we simply show the register file in two places.
+> - Hence, we need to perform two reads and one write every clock cycle.
+- To handle **reads** and a **write** to the same register, 
+   - We perform the register write in the first half of the clock cycle.
+   - We perform the register read in the second half.
+***
+	Third Observation
+- **Figure C.2** does not deal with the **PC**.
+- To start a new instruction every clock, we must increment and store the PC every clock, and this ***must be done during the IF stage*** in preparation for the next instruction.
+- Furthermore, we need an **`adder`** to compute the **`potential branch address`** ***during the ID stage***.
+- One further problem is that a branch does not change the PC ***until the ID stage***.
+
+> This causes a problem, which we ignore for now, but will handle shortly.
+***
+> Although it it critical to ensure that instructions in the pipeline ***do not attempt to use the hardware resources at the same time***, we must also ensure that instructions in different stages of the pipeline ***do not interfere with one other***.
+- This separation is done by introducing **`pipeline registers`** between successive stages of the pipeline, so that at the end of a clock cycle **`all the results`** from a <u>given stage</u> are stored into a register that is used as the **`input`** to the next stage on the next clock cycle.
+
+> **Figure C.3** shows the pipeline drawn with these pipeline registers.
+***
+> Although many figures will omit such registers for `simplicity`, they are required to make the `pipeline operate properly` and `must be present`.
+- **Even in a multicycle data path that had no pipelining** --> similar registers would be needed since `only values in registers are preserved` *across clock boundaries*.
+- **In the case of a pipelined processor** --> the pipeline registers also play the key role of carrying intermediate results from one stage to another where the source and destination may not be directly adjacent.
+
+> **<u>Example 1:</u>** the register value to be stored during a store instruction is read during ID, but not actually used until MEM.
+> - It is passed through `two pipeline registers` to reach the data memory during the MEM stage.
+
+> **<u>Example 2:</u>** the result of an ALU instruction is computed during EX, but actually stored until WB.
+> - It arrives there by passing through two pipeline registers.
+
+- It is sometimes useful to name the pipeline registers, and we follow the convention of naming them by the **pipeline stages they connect**.
+- So that the registers are called:
+   - **IF/ID**.
+   - **ID/EX**.
+   - **EX/MEM**.
+   - **MEM/WB**.
