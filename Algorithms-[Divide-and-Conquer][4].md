@@ -20,3 +20,60 @@
 - **Restriction:** You are allowed to buy `one unit of stock only one time` and then sell it at a later date, buying and selling `after the close of trading for the day`.
 - **Permission:** to compensate for this restriction, you are allowed to learn what the `price of the stock` will be in the `future`.
 - **Goal:** is to maximize your **`profit`**.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dkvrqCVwTcjPx3afsMq8iSFw7Hp2B9-NuWA_YnJM3-y7EvSL-wywVVw3MLkNfkXuLDdm-XSyY3vzE7atLxHgETZgRSl6kbdHYiKyRNZpLnKcahi5oJi-uFvaoL7ghl_f25XIc3cPwxqFZ9OFEDLlPF=w634-h385-no?authuser=0)
+- **Assumption:** Of course, you would want to "buy low, sell high":
+   - Buy at the lowest possible price.
+   - Later on, sell at the highest possible price.
+   - To maximize your profit.
+- **Problem:** you might not be able to buy at the lowest price and then sell at the highest <u>within a given period</u>.
+    - In Figure 4.1, the `lowest price` occurs ***after day 7***.
+    - Which occurs after the `highest price`, ***after day 1***.\
+&nbsp;
+- **Potential Solution:**
+> You might think that you can ***`always`*** maximize profit by either:
+> 1. Buying at the lowest price.
+> 2. Selling at the highest price.
+
+> If this strategy always worked, then it would be easy to determine how to maximize profit -->
+> 1. Find the highest and lowest prices.
+> 2. Work left from the highest price to find the `lowest prior price`.
+> 3. Work right from the lowest price to find the `highest later price`.
+> - Take the pair with the greater difference.
+- **Counterexample:** Figure 4.2 shows a simple counterexample demonstrating that the maximum profit sometimes comes neither by buying at the lowest price nor by selling at the highest price.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3c4zCztZmHF0e3s7MuCpXKkhuc9n56LN60RceGsAOVnP_rwyw3SyZSkVPA8FkHnvzE7BhWkx6ApTq_0CzgxregVDmVDu0dz02hISybK-4j2f0NQStefwNcZ-ISUfE1FJNTfVnEZ_hcHT3x9qPG8aLqP=w1005-h476-no?authuser=0)
+
+#### 1. A brute-force solution
+- Just try **`every possible pair of buy and sell dates`** in which the `buy date precedes the sell date`.
+- A period of ***n*** days has  <img src="https://render.githubusercontent.com/render/math?math={n \choose 2}"> such pairs of dates.
+- Since <img src="https://render.githubusercontent.com/render/math?math={n \choose 2}"> is <img src="https://render.githubusercontent.com/render/math?math=\Theta(n^2)">, and the best we can hope for is to evaluate each pair of dates in `constant time`, this approach would take <img src="https://render.githubusercontent.com/render/math?math=\Omega(n^2)"> time.
+
+#### 2. A transformation
+> In order to design an algorithm with an <img src="https://render.githubusercontent.com/render/math?math=o(n^2)"> time, we'll look at the input at a slightly different way.
+
+- We want to find a **`sequence of days`** over which the **`net change`** from the `first day` to the `last day` is **maximum**.
+- Instead of looking at the <u>daily prices</u>, let use instead consider the <u>daily change in price</u>, where the change on day *i* is the difference between the prices after day *i* -1 and after day *i*.\
+&nbsp;
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3d-8Cx8vmQZbb33IihdqPy19jppphO58Zy1Le8tnQmBv0asBp0IeWbginCsOuFRDTgerLgH3XW8QbudkwtzqePVWdOsEU1HTnvqfkJ-WsVHYU0EPARgdCUAS8fWec73zakJ2JCMP0HwqGQxALiN4H2Z=w1006-h245-no?authuser=0)
+- We now want to find the **nonempty, contiguous subarray of A** whose values have the **largest sum**.
+   - We call this contiguous subarray the ***maximum subarray***.
+
+> For example, in the array of Figure 4.3, the maximum subarray of A[1..16] is A[8..11], with the sum 43.
+> > Thus, you would want to:
+>    -  Buy the stock just before day 8 (that is, after day 7) .
+>    - Sell it after day 11.
+>    - Earning a profit share of $43 per share.
+- **Assumption about time:** this transformation does not help.
+- We still need to check <img src="https://render.githubusercontent.com/render/math?math={{n - 1} \choose 2}"> = <img src="https://render.githubusercontent.com/render/math?math=\Theta(n^2)"> subarrays for a period of ***n*** days.
+
+> Exercise 4.1-2 asks you to show that although ***computing*** the ***cost of one subarray*** might take time ***proportional*** to the ***length of the subarray***,
+>   - We can organize the computation so that each subarray sum takes ***O(1) time***, given the values of previously computed subarray sums, so that the brute force solution takes <img src="https://render.githubusercontent.com/render/math?math=\Theta(n^2)"> time.
+- **<u>Note 1:</u>** we usually speak of a "a" maximum subarray rather than the maximum subarray, since there could be `more than one subarray that achieves the maximum sum`.
+- **<u>Note 2:</u>** the maximum-subarray problem is interesting only when the array contains `some negative numbers`.
+   - If `all` the array entries were `nonnegative`, then the maximum-subarray problem would present `no challenge`, since the `entire array` would give the `greatest sum`.
+
+#### 3. A solution using divide-and-conquer
+> Suppose we want to find a maximum subarray of the subarray A[low..high].
+- Divide and conquer suggests that we ***divide the subarray*** into ***two subarrays*** of as `equal size as possible.`
