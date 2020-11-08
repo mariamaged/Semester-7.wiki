@@ -77,3 +77,62 @@
 #### 3. A solution using divide-and-conquer
 > Suppose we want to find a maximum subarray of the subarray A[low..high].
 - Divide and conquer suggests that we ***divide the subarray*** into ***two subarrays*** of as `equal size as possible.`
+   - That is, we find the **midpoint**, say **mid**, of the subarray.
+   - Consider the subarrays A[low..mid] and A[mid+1..high].
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fOeTaES0Y8jG2NrF4dbwQc-plNPsdrbwPA5J_ZevngGKMDp9p42fzIhdA7jheN5nBtMwphXB2EF9q4ftMMLrpSJGZNtQupL2-PVxrzuNJkz4t8oHnmd3b8ts5ep7Nvz_lcvfgj_FNuEUmhfFjcdQow=w1004-h345-no?authuser=0)
+- As figure 4.4(a) shows, any continuous subarray A[i..j] of A[low..high] must lie in exactly one of the following places:
+   - Entirely in the subarray A[low..mid], so that low <= i <= j <= mid.
+   - Entirely in the subarray A[mid+1..high], so that mid < i <= j <= high.
+   - Crossing the midpoint, so that low <= i <= mid < j <= high.
+- Therefore, a maximum subarray of A[low..high] must lie in exactly one of these places.
+> In fact, a maximum subarray of A[low..high] must have the ***greatest sum*** over all subarrays:
+>   - Entirely in A[low..mid].
+>   - Entirely in A[mid+1..high].
+>   - Crossing the midpoints.
+- We can find maximum subarrays of A[low..mid] and A[mid+1..high] ***recursively***, because these two subproblems are smaller instances of the problem of finding a maximum subarray.
+- Thus, all that is left to do is:
+    1. Find a maximum subarray that crosses the midpoint.
+    2. Take a subarray with the largest sum of the three.
+
+> We can easily find a maximum subarray <u>crossing the midpoint</u> in **time linear** in the **size of the subarray** A[low..high].
+> - This problem is ***not*** a smaller instance of our original problem, because it has the added restriction that the subarray it chooses must cross the midpoint.
+> - As Figure 4.4(b) shows, any subarray crossing the midpoint is itself ***`made of two subarrays`*** --> A[i..mid] and A[mid+1..j], where low <= i <= mid and mid < j <= high.
+> - Therefore, we just need to find the maximum subarrays of the form A[i..mid] and A[mid+1..j] and then combine them.
+
+##### 3.1 Algorithm for computing maximum-crossing subarray
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cY0LnQmzOX7z0hI3bNLZTWfvtMz5eozNXY-0dC7OVtLBvUD5SlY_H7GOfjbojrQZNX23A4po7F2AVQCvMFpIUpANFC6yL5GeIg7ExpVvLf2K8zjth6i2Hm8mhrDSMwDxt5UPzcn3IR23NWhvT1Lyqb=w614-h454-no?authuser=0)
+- **Input** -->
+  - Array *A*.
+  - Indices *low*, *mid*, *high*.
+- **Returns** -->
+   - A tuple containing the indices demarcating a maximum subarray. that crosses the midpoint.
+   - The sum of the values in a maximum subarray.
+
+##### 3.2 How the maximum-crossing algorithm works
+- **Lines 1-7** -->
+   - Find a maximum subarray of the left half, A[low..mid].
+   - Since this subarray must contain A[mid], the **`for`** loop of **lines 3-7** starts the index *i* at *mid* and works down to *low*, so that every subarray it considers is of the form A[i..mid].
+   - **Lines 1-2** initialize the variables `left-sum`, which holds the `greatest sum found so far`, and `sum`, holding the `sum of the entries in A[i..mid]`.
+   - Whenever we find, in **line 5**, a subarray A[i..mid] with a sum of values greater than left-sum, we:
+      1. Update left-sum to this subarray's sum in **line 6**.
+      2. Update the variable max-left to record this index *i* in **line 7**.\
+ &nbsp;
+ - **Lines 8-14** work analogously for the right half, A[mid+1..j].
+   - The **`for loop`** of **lines 10-14** starts the index *j* at *mid+1* and works up to *high*, so that every subarray it considers is of the form A[mid+1..j].
+- Finally, **line 15**:
+    1. Returns the indices *max-left* and *max-right* that demarcate a maximum subarray crossing the midpoint.
+    2. Along with the sum **`leftsum + rightsum`** of the values in the subarray A[maxleft..maxright].
+
+##### 3.3 Time analysis of maximum-crossing algorithm
+- If the subarray A[low..high] contains ***n*** entries.
+   - So that n = high - low + 1.
+   - We claim that the call FIND-MAX-CROSSING-SUBARRAY(A, low, mid, high) takes <img src="https://render.githubusercontent.com/render/math?math=\Theta(n)"> time.
+- Since each iteration of the two **`for`** loops takes <img src="https://render.githubusercontent.com/render/math?math=\Theta(1)"> time, we just need to count ***how many iterations there are altogether***.
+   - The **`for`** loop of **lines 3-7** makes (mid-low+1) iterations.
+   - The **`for`** loop of **lines 10-14** makes (high-mid) iterations.
+   - So the total number of iterations is:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eS_WouJ49qGI1299zAKfJD7PUbw2dC9kn5hHnNxc768LCM9RtuceQL8-oIYGUVcfESDFCnRA0jvJj7ec2siAPSstKe0rzZe-RBpsKuEcVxml9ub6FIx7ZByEUwPx_8vhCbtnZBQDdn6p-HP43EqkeH=w1006-h90-no?authuser=0)
+
+##### 3.4 Algorithm for computing maximum subarray
