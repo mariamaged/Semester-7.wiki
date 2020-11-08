@@ -106,7 +106,7 @@
   - Array *A*.
   - Indices *low*, *mid*, *high*.
 - **Returns** -->
-   - A tuple containing the indices demarcating a maximum subarray. that crosses the midpoint.
+   - A tuple containing the indices demarcating a maximum subarray that crosses the midpoint.
    - The sum of the values in a maximum subarray.
 
 ##### 3.2 How the maximum-crossing algorithm works
@@ -136,3 +136,37 @@
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eS_WouJ49qGI1299zAKfJD7PUbw2dC9kn5hHnNxc768LCM9RtuceQL8-oIYGUVcfESDFCnRA0jvJj7ec2siAPSstKe0rzZe-RBpsKuEcVxml9ub6FIx7ZByEUwPx_8vhCbtnZBQDdn6p-HP43EqkeH=w1006-h90-no?authuser=0)
 
 ##### 3.4 Algorithm for computing maximum subarray
+> With a linear-time FIND-MAX-CROSSING-SUBARRAY procedure in hand, we can write **pseudocode** for a divide-and-conquer algorithm to solve the maximum-subarray problem:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dCYRc-QqSVMgXnn8HBpU2cU9CGxXnaEb0D8R1Y8bMdnL8cvD7y08GY7mjHCq7HkaXCcuYkYR5UR6DyQ_8MQdNtHHjabBLTzMOEPX_IbTz9ccKKoqbfz_ZuF2vdo-51SEJly4N3lzSYQj37iNpA8nNx=w851-h487-no?authuser=0)
+
+##### 3.5 How the maximum-subarray works
+- Similar to **FIND-MAX-CROSSING-SUBARRAY**, the recursive procedure **FIND-MAXIMUM-SUBARRAY** returns:
+   1. A tuple containing the indices that demarcate a maximum subarray.
+   2. The sum of the values in a maximum subarray.
+***
+	Dividing
+- **Line 1** tests for the **`base case`**, where the `subarray` has just `one element`.
+   - A subarray with just one element has only one subarray-itself-and so **line 2** returns a:
+       - (1) Tuple with starting index and ending indices of just the one element.
+       - (2) Along with its value.
+- **Lines 3-11** handles the **`recursive case`**.
+   - **Line 3** does the divide part, computing the index ***mid*** of the midpoint.
+
+> Let's refer to the subarray A[low..mid] as the ***left subarray*** and to A[mid+1..high] as the ***right subarray***.
+
+> Because we know that the subarray A[low..high] contains <u>at least two elements</u>, each of the left and right subarrays must have at least one element.
+***
+	Conquering
+- **Lines 4** and **Line 5** conquers by recursively finding maximum subarrays within the left and right subarrays, respectively.
+***
+	Combining
+- **Lines 6-11** form the combine part
+- **Line 6** finds a maximum subarray that crosses the midpoint.
+  - `Recall that because line 6 solves a subproblem that is not a smaller instance of the original problem, we consider it to be in the combine part`.\
+&nbsp;
+- **Line 7** tests whether the <u>left subarray</u> contains a subarray with the maximum sum.
+   - **Line 8** returns that maximum subarray.
+- **Line 9** tests whether the <u>right subarray</u> contains a subarray with the maximum sum.
+   - **Line 10** returns that maximum subarray.
+- If neither the left nor the right subarrays contain a subarray achieving the maximum sum, then a maximum subarray must cross the midpoint, and **line 11** returns it.
