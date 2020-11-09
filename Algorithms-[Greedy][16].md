@@ -37,4 +37,33 @@
 > Let us denote by <img src="https://render.githubusercontent.com/render/math?math=S_{ij}"> the set of activities that:
 >   1. `Start` after activity <img src="https://render.githubusercontent.com/render/math?math=a_i"> `finishes` .
 >   2. `Finish` before activity <img src="https://render.githubusercontent.com/render/math?math=a_j"> `starts`.
-- Suppose that we wish to find a **`maximum set of mutually compatible activities`** in <img src="https://render.githubusercontent.com/render/math?math=S_ij">
+- Suppose that we wish to find a **`maximum set of mutually compatible activities`** in <img src="https://render.githubusercontent.com/render/math?math=S_{ij}">.
+   - Suppose further that such a maximum set is <img src="https://render.githubusercontent.com/render/math?math=A_{ij}"> which includes some activity <img src="https://render.githubusercontent.com/render/math?math=a_k">.
+
+### 2. Making the greedy choice
+> What if we could choose an activity to add to our optimal solution without having to first solve all the subproblems?
+- **Advantage:** that could save us from having to consider all the choices inherent in **`recurrence`**.
+> What do we mean by the greedy choice for the activity-selection problem?
+- **Intuition** suggests that we should an activity that `leaves the resource available for as many other activities` as possible.
+   - Now, of the activities we end up choosing, `one of them` must be `the first one to finish`.
+   - Out intuition tell us, therefore, to choose the activity in *S* with the ***earliest finish time***, since that would leave the resource available for as many of the activities that follow it as possible.
+   - If more than one activity in *S* has the earliest finish time, then we can choose ***any*** such activity.
+> In other words, since the activities are sorted in monotonically <u>increasing order</u>, the greedy choice is activity <img src="https://render.githubusercontent.com/render/math?math=a_1">.
+
+> If we make the greedy choice, we have only one remaining subproblem to solve: finding activities that start after <img src="https://render.githubusercontent.com/render/math?math=a_1"> finishes.
+> > Why don't we have to consider activities that finish before <img src="https://render.githubusercontent.com/render/math?math=a_1}"> starts?
+> - We have that <img src="https://render.githubusercontent.com/render/math?math=s_1 < f_1">, and <img src="https://render.githubusercontent.com/render/math?math=f_1"> is the earliest finish time of any activity, and therefore no activity can have a finish time less than or equal to <img src="https://render.githubusercontent.com/render/math?math=s_1">.
+> - Thus, all activities that are compatible with activity <img src="https://render.githubusercontent.com/render/math?math=a_1"> must start after <img src="https://render.githubusercontent.com/render/math?math=a_1"> finishes.
+- One big question remains: is our intuition correct?
+   - Is the greedy choice-in which we choose the first activity to finish-always part of some optimal solution?
+
+##### Theorem 16.1
+- Consider any nonempty subproblem <img src="https://render.githubusercontent.com/render/math?math=S_k">, and let <img src="https://render.githubusercontent.com/render/math?math=a_m"> be an activity in <img src="https://render.githubusercontent.com/render/math?math=S_k"> with the earliest finish time.
+   - Then <img src="https://render.githubusercontent.com/render/math?math=a_m"> is included in **`some maximum-size subset`** of mutually compatible activities of <img src="https://render.githubusercontent.com/render/math?math=S_k">.
+
+##### Proof
+- Let <img src="https://render.githubusercontent.com/render/math?math=A_k"> be a maximum-size subset of mutually compatible activities in <img src="https://render.githubusercontent.com/render/math?math=S_k">.
+- Let <img src="https://render.githubusercontent.com/render/math?math=a_j"> be the activity in <img src="https://render.githubusercontent.com/render/math?math=A_k"> with the earliest finish time.\
+&nbsp;
+- **Case 1:** 
+   - If <img src="https://render.githubusercontent.com/render/math?math=a_j=a_m">, we are done, since we have shown that 
