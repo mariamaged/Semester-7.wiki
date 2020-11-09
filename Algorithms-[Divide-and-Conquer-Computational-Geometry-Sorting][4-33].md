@@ -226,3 +226,13 @@
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dp1G4vKjB4114TEI1SuF9FX11HJTy1POBOwx8UAc7nkK9oH89AqbmWQgSDz1lqeenTK7cCuKT4v-6_FRAPMVoA0dtg5rRQwGNgbz7Ix-euIxk4WlPdcr2s1fcI1IMpI_64UR7QmO7yxp2VaTKINEVM=w812-h471-no?authuser=0)
 - To find such a pair, if one exists, we do the following:
    1. Create an array <img src="https://render.githubusercontent.com/render/math?math=Y'">, which is the array <img src="https://render.githubusercontent.com/render/math?math=Y"> with all points not in the 2<img src="https://render.githubusercontent.com/render/math?math=\delta">-wide vertical strip removed.
+      - The array Y' is sorted by y-coordinate, just as *Y* is.
+   2. For each point *p* in the array <img src="https://render.githubusercontent.com/render/math?math=Y'">, try to find points in <img src="https://render.githubusercontent.com/render/math?math=Y'"> that are within <img src="https://render.githubusercontent.com/render/math?math=\delta"> units of *p*.
+       - As we shall see shortly, only the **7 points** in  <img src="https://render.githubusercontent.com/render/math?math=Y'"> that **follow** *p* **need be considered**.
+       - **Compute** the **distance** from *p* to each of these points and keep track of the closest-pair distance <img src="https://render.githubusercontent.com/render/math?math=\delta'"> found over all pairs of points in <img src="https://render.githubusercontent.com/render/math?math=Y'">.
+  3. If <img src="https://render.githubusercontent.com/render/math?math=\delta'"> < <img src="https://render.githubusercontent.com/render/math?math=\delta">, then the vertical strip does indeed contain a closer pair than the recursive call found.
+     - Return this pair and its distance <img src="https://render.githubusercontent.com/render/math?math=\delta'">.
+     - Otherwise, return the closest pair and its distance <img src="https://render.githubusercontent.com/render/math?math=\delta"> found by the recursive calls.
+
+> **Note:** the above description `omits` some **`implementation details`** that are necessary to achieve the O(nlogn) running time.
+> - After proving the correctness of the algorithm, we shall show how to implement the algorithm to achieve the **desired time bound**.
