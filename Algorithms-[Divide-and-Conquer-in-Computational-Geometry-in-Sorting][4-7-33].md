@@ -312,7 +312,7 @@
        - Because of the swap, we now have that **A[i] <= x**, and condition 1 is satisfied.
        - Similarly, we also have that **A[j-1]>x**, since the item that was swapped into A[j-1] is, by the loop invariant, greater than x.\
 &nbsp;
-  - **Termination:**
+- **Termination:**
      - At termination, **j = r**.
      - Therefore, every entry in the array is in one of the three sets described by the invariant, and we have partitioned the values in the array into three sets:
          1. Those less than or equal to x.
