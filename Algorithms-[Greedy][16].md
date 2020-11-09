@@ -4,32 +4,7 @@
 - **Note 2:** Greedy algorithms do not always yield optimal solutions, but for many problems they do.
 > A ***greedy algorithm*** always makes the choice that looks best at the moment.
 > > That is, it makes a ***locally optimal choice*** in the hope that this choice will lead to a ***globally optimal solution***.
-## 16.1 An activity-selection problem
-- Our first example is:
-   - **The problem:** of `scheduling several competing activities` that `require exclusive use of a common resource`.
-   - **The goal:** of selecting a **`maximum-size set`** of **`mutually compatible`** activities.
-> Suppose we have a set <img src="https://render.githubusercontent.com/render/math?math=S = \{a_1, a_2,...,a_n\}"> of ***n*** proposed activities that wish to use a `resource`, such as a `lecture hall`, which can serve only one activity at a time.
-> > Each activity <img src="https://render.githubusercontent.com/render/math?math=a_i"> has a ***start time*** <img src="https://render.githubusercontent.com/render/math?math=s_i"> and a ***finish time*** <img src="https://render.githubusercontent.com/render/math?math=f_i">, where <img src="https://render.githubusercontent.com/render/math?math=0<=s_i<f_i<\infty">.
-> - If selected, activity <img src="https://render.githubusercontent.com/render/math?math=a_i"> takes place during the **`half open interval`** <img src="https://render.githubusercontent.com/render/math?math=[s_i,f_i)">.
-> - Activities <img src="https://render.githubusercontent.com/render/math?math=a_i"> and <img src="https://render.githubusercontent.com/render/math?math=a_j"> are **`compatible`** if the regions <img src="https://render.githubusercontent.com/render/math?math=[s_i,f_i)"> and # Algorithms - Greedy Algorithms
-> Algorithm for **optimization problems** typically go through a `sequence of steps`, with a `set of choices` at each step.
-- **Note 1:** For many optimization problems, using dynamic programming is an overkill; simpler, more efficient algorithms will do.
-- **Note 2:** Greedy algorithms do not always yield optimal solutions, but for many problems they do.
-> A ***greedy algorithm*** always makes the choice that looks best at the moment.
-> > That is, it makes a ***locally optimal choice*** in the hope that this choice will lead to a ***globally optimal solution***.
-## 16.1 An activity-selection problem
-- Our first example is:
-   - **The problem:** of `scheduling several competing activities` that `require exclusive use of a common resource`.
-   - **The goal:** of selecting a **`maximum-size set`** of **`mutually compatible`** activities.
-> Suppose we have a set <img src="https://render.githubusercontent.com/render/math?math=S = \{a_1, a_2,...,a_n\}"> of ***n*** proposed activities that wish to use a `resource`, such as a `lecture hall`, which can serve only one activity at a time.
-> > Each activity <img src="https://render.githubusercontent.com/render/math?math=a_i"> has a ***start time*** <img src="https://render.githubusercontent.com/render/math?math=s_i"> and a ***finish time*** <img src="https://render.githubusercontent.com/render/math?math=f_i">, where <img src="https://render.githubusercontent.com/render/math?math=0<=s_i<f_i<\infty">.
-> - If selected, activity <img src="https://render.githubusercontent.com/render/math?math=a_i"> takes place during the **`half open interval`** <img src="https://render.githubusercontent.com/render/math?math=[s_i,f_i)">.
-> - Activities <img src="https://render.githubusercontent.com/render/math?math=a_i"> and <img src="https://render.githubusercontent.com/render/math?math=a_j"> are **`compatible`** if the intervals <img src="https://render.githubusercontent.com/render/math?math=[s_i,f_i)"> and # Algorithms - Greedy Algorithms
-> Algorithm for **optimization problems** typically go through a `sequence of steps`, with a `set of choices` at each step.
-- **Note 1:** For many optimization problems, using dynamic programming is an overkill; simpler, more efficient algorithms will do.
-- **Note 2:** Greedy algorithms do not always yield optimal solutions, but for many problems they do.
-> A ***greedy algorithm*** always makes the choice that looks best at the moment.
-> > That is, it makes a ***locally optimal choice*** in the hope that this choice will lead to a ***globally optimal solution***.
+
 ## 16.1 An activity-selection problem
 - Our first example is:
    - **The problem:** of `scheduling several competing activities` that `require exclusive use of a common resource`.
@@ -50,3 +25,16 @@
    - It is not a **maximum subset**, however.
    - Since the subset <img src="https://render.githubusercontent.com/render/math?math=\{a_1,a_4,a_8,a_11\}"> is one of the largest subsets of mutually compatible activities.
    - Another one of the largest subsets is <img src="https://render.githubusercontent.com/render/math?math=\{a_2,a_4,a_9,a_11\}">.
+***
+	How will we think about the solution?
+1. We start by thinking about a ***dynamic-programming*** solution, in which we consider `several choices` when determining `which subproblems` to use in an optimal solution.\
+&nbsp;
+2. We shall then observe that we need to consider `only one choice`-the ***greedy choice***-and that when we make the greedy choice, `only one subproblem remains`.
+    - Based on these observations, we shall develop a ***recursive greedy algorithm*** to solve the activity-scheduling problem.
+    - We shall complete the process of developing a greedy solution by converting the ***recursive algorithm*** to an ***iterative one***.
+
+### 1. The optimal substructure of the activity-selection problem
+> Let us denote by <img src="https://render.githubusercontent.com/render/math?math=S_{ij}"> the set of activities that:
+>   1. `Start` after activity <img src="https://render.githubusercontent.com/render/math?math=a_i"> `finishes` .
+>   2. `Finish` before activity <img src="https://render.githubusercontent.com/render/math?math=a_j"> `starts`.
+- Suppose that we wish to find a **`maximum set of mutually compatible activities`** in <img src="https://render.githubusercontent.com/render/math?math=S_ij">
