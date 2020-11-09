@@ -236,3 +236,93 @@
 
 > **Note:** the above description `omits` some **`implementation details`** that are necessary to achieve the O(nlogn) running time.
 > - After proving the correctness of the algorithm, we shall show how to implement the algorithm to achieve the **desired time bound**.
+
+# Algorithms - Quick Sort
+> The quicksort algorithm has a worst case running time of <img src="https://render.githubusercontent.com/render/math?math=\Theta(n^2)"> on an input array of *n* numbers.
+- **Advantage 1:** Despite this `slow worst-case running time`, quicksort often the <u>best practical choice</u> for sorting because it is `remarkably efficient on the average`. 
+   - Its expected running time is <img src="https://render.githubusercontent.com/render/math?math=\Theta(nlgn)">.
+   - And the constant factors hidden in the <img src="https://render.githubusercontent.com/render/math?math=\Theta(nlgn)"> notation are quite small.
+- **Advantage 2:** Sorting in place.
+- **Advantage 3:** Works well even in virtual-memory environments.
+
+## 7.1 Description of quicksort
+> Quicksort, like merge sort, applies the divide-and-conquer paradigm introduced.
+- Here is the three-step divide-and-conquer process for sorting a typical subarray A[p..r].
+***
+	Dividing
+- Partition (rearrange) the array A[p..r] into two (possibly empty) subarrays:
+   - A[p..q-1] and A[q+1..r].
+   - Such that each element of A[p..q-1] is **`less than or equal to`** **A[q]**.
+   - Which is, in turn, **`less than or equal to`** each element of A[q+1..r].
+   - Compute the index *q* as part of this partitioning procedure.
+***
+	Conquering
+- Sort the two subarrays A[p..q-1] and A[q+1..r] by recursive calls to quicksort.
+***
+	Combining
+- Because the subarrays are already sorted, no work is needed to combine them: the entire array A[p..r] is now sorted.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3f8Cxk8yQ4Dv4wcXkXQRYayMjAsA7dyuPUzn_Imuc2UKUX-1SBcChqWfE0_Vz9Twr7ZlBjXybz15gSiZhBlcun3QEcO7cypXdlyflD-A6Hk-SBahbp4_i5z2lsebA-Bvi6SElyKnENo414OPkCKrfQe=w938-h296-no?authuser=0)
+- To sort an entire array *A*, the initial call is **QUICKSORT(A, 1, A.length)**.
+
+#### 1. Partitioning the array
+- The key to the algorithm is the PARTITION procedure, which rearranges the subarray *A[p..r]* in place.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3chP3MHm-VpNvB-poAuGdBjv1g2k5QW8Dq00LiERMSRzpkdRbv7w1jifuFwmjgaBFVGWnbx2SgqjCVCDieYMEgMeWusKLJ_Gxxxrh1qHJ3HNCBksEPrHAhzSGbX0UYNXL0oIQohM1XCTvWea0g7KZvm=w933-h362-no?authuser=0)
+
+#### 2. Understanding the partition algorithm
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3c7OpPIph3WFxWvOO_XXyQX_emtPhtB61ttgESjegUWHuqJz-X-ZJ3zxLkrKOVYJk4plpaoJn85NciXTBz2pwaHXJIB2T2KjDK5VnKG0XcM71LjomE697YpkPowd9rdwuK20UVICg4ffJNPbrWB3Zez=w465-h540-no?authuser=0)
+- **PARTITION** always selects an element *x* = A[r] as a **povit element** around which to partition the subarray A[p..r].
+> As the procedure runs, it partitions the array into `four (possibly empty) regions`.
+- At the start of each iteration of the **`for loop`** in **lines 3-6**, the regions `satisfy certain properties`.
+   - We state these properties as a **loop invariant**.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3e7nxRht00BW82jCtTztXbyXL7rGoChIQnUO_xyNHGxyUQeb7V4M-z1Tfjkc4xtVfjRqzqmAb7c0NWBlEhFBDMQ80VYxF98SUd_No10CscZNIAu2l6pqAnbsgwvAmYgUAk6leXjOPBRif3AK9-i2_cc=w810-h229-no?authuser=0)
+- At the beginning of each iteration of the loop of lines 3-6, for any array index *k*:
+   1. If p <= k <= i, then A[k]<= x.
+   2. If i + 1 <= k <= j - 1, then A[k] > x.
+   3. If k = r, then A[k] = x.
+- The indices between ***j*** and ***r-1*** are not `covered by any of the three cases`, and the values in these entries have `no particular relationship` to the pivot *x*.\
+&nbsp;
+- We need to show that:
+   - This loop invariant is true prior to the <u>first iteration</u>.
+   - Each iteration of the loop maintains the invariant.
+   - The invariant provides a useful property to show ***correctness*** when the loop terminates.\
+&nbsp;
+- **Initialization:** 
+   - Prior to the first iteration of the loop, *i = p - 1* and *j = p*.
+   - Because no values lie between *p* and *i*.
+   - And no values lie between *i+1* and *j-1*.
+   - `The first two conditions of the loop invariant are trivially satisfied`.
+   - **The assignment in line 1 satisfies the third condition**.\
+&nbsp;
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eZv5Q804M512SEUyGYjGLdOjXdJ6VyiQop4k4Lw2Hilbi2ixQHfYgSHk4d_XqOBHlB4ggEzXNM_sIUOqF57Yq76cXHQm6gbDTAw2Mmxep6N0WgOiT8OUrAPZ_nfq5UC-kxbYTq1g8V3YYHq5wqirXn=w639-h476-no?authuser=0)
+- **Maintenance:**
+   - As Figure 7.3 shows, we consider `two cases`, depending on the outcome of the test in line 4.\
+   &nbsp;
+   1. Figure 7.3(a) shows what happens when **A[j] > x**.
+      - The only action in the loop is to **increment j**.
+      - After *j* is incremented, condition 2 holds for A[j-1] and all other entries remain unchanged.\
+    &nbsp;
+    1. Figure 7.3(b) shows what happens when **A[j]<=x**.
+       - The loop **increments i**.
+       - Swaps A[i] and A[j].
+       - And then **increments j**.
+       - Because of the swap, we now have that **A[i] <= x**, and condition 1 is satisfied.
+       - Similarly, we also have that **A[j-1]>x**, since the item that was swapped into A[j-1] is, by the loop invariant, greater than x.\
+&nbsp;
+  - **Termination:**
+     - At termination, **j = r**.
+     - Therefore, every entry in the array is in one of the three sets described by the invariant, and we have partitioned the values in the array into three sets:
+         1. Those less than or equal to x.
+         2. Those greater than x.
+         3. And a singleton set containing x.
+
+> The final two lines of PARTITION finish up by swapping the pivot element with the `leftmost element greater than x`, thereby:
+>    - Moving the pivot into its correct place in the partitioned array.
+>    - Then returning, the pivot's new index.
+- The output of **PARTITION** now satisfies the specifications given for the divide step.
+   - In fact, it satisfies a **`slightly stronger condition`**: after line 2 of QUICKSORT, A[q] is **`strictly less than every element of A[q+1..r].
+
+> The running time of PARTITION on the subarray A[p..r] is <img src="https://render.githubusercontent.com/render/math?math=\Theta(n)">, where `n = r - p + 1`.
