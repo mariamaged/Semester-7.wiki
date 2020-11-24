@@ -108,14 +108,14 @@ And **T** is the translation matrix.\
 - If the center of rotation in Example 3.2 is changed to <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_1} = [3, 4]^T">; one of of the endpoints of the `line segment` , get the new positions of the endpoints.
 > You may use inhomogeneous coordinates in your calculations.
 - **Solution 3.3:**
-  - Let us assume that point <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_1}"> is rotated to <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_3}">.
+- Let us assume that point <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_1}"> is rotated to <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_3}">.
 
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cIOw7YvH-rCvRu3Ix3gUpj9mECTgmLOFa8XPhK0g6rQ0wa-NVvD56aw0AAHS9De7FAYu5jLpXxyjPYmp1Vuj9prYBulfN1DCCxjUwVgo4-mW4puzw145PngVgD0tGh5UJ3gYzMDCOuynsDERhFwkGx=w580-h237-no?authuser=0)\
 This result is expected as <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_1}"> rotates about itself.\
 To get <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_3} = \textbf{p_1} = \textbf{p_0}">.
   - Now let us assume that point <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_2}"> is rotated to <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_4}">, which can be obtained using **equation (3.7)**.
 
-![enter image description here](https://lh3.googleusercontent.com/cg4vk9MpMDUxj2fPOk8UdiZzdYy6Ac-0OOeeR0yxYMxYh3nPcSrjPF6DhBsn01kQTRtg8sv8sQj8)
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3evSEcQZPXLRwlYL5WRtUkt3mSQSg1-BTtpNNP8njeD6qpq3qaCAo7NLlu0xxiwsUGV6mt4YqyOI27PHMbqCV9ldsAybPPCxINWKBJ3uep1CGSzGLjjgUGgKVBFHzgdDkW_jY7yIm2uLTlgGFXej-jD=w769-h282-no?authuser=0)
 #### *Example 3.4: [2D general rotation]*
 > Show that in order to rotate around <img src="https://render.githubusercontent.com/render/math?math=[t_x, t_y]^T"> through an angle <img src="https://render.githubusercontent.com/render/math?math=\theta">, a matrix **M** is required where:
 
@@ -126,7 +126,7 @@ To get <img src="https://render.githubusercontent.com/render/math?math=\textbf{p
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fGCEU5dTb-Qd-UdjyFlDA7DIEQK8XCYwcCNXN_aa1ICU394Jn2wH1detYxQ9Fiiau7sWlqj3S28K5ZKLjVk8xNlYHxTaCXHfCTqS4fdzmDUBqyw6Hf1N-D2Lpkgyn-wl0G2bl2m4u9NVHMgSu9es_A=w393-h111-no?authuser=0)
 2. Rotate through an angle <img src="https://render.githubusercontent.com/render/math?math=\theta">. This is represented by **M2** where 
 
-![enter image description here](https://lh3.googleusercontent.com/1TomZyFICi1Vz4Oq9nlWOy-W1JYThPG56PeiuenxGqcKCGxoVe0K0_lRS7jjCPd4XZxohcLy6gmE)
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3evNTTGoR4Yw-BMAgYUmt-KLpdT-rshh2bJm4MzyiRofRNd74mSceIARBaOB4mRP5GpkXUc1L35G77kADFXjJEAyD4QoC8_fYKxgcwK8a7iAQ80IXZfY2TT8tHgBzYDpczA3gJ8eJl0rqIIpE7VpgAe=w489-h114-no?authuser=0)
 3. Translate back using the vector  <img src="https://render.githubusercontent.com/render/math?math=[t_x, y_y]^T">. This is represented by **M3** where
 
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dssZ_2ZgrRJ_qOujCxAly9gh3OmLAD8MFgI67H_5HV0h0uWK488NOF3w1PqS0Wbvw1IXOr3gSidn52cSbvWlmiZ4taSKtzzokoUVg_ceUVxLNlBjPjk74lzSOvemStDZAQPa7XAcBbAoNuExUr80_K=w411-h111-no?authuser=0)
