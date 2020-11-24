@@ -124,9 +124,11 @@ To get <img src="https://render.githubusercontent.com/render/math?math=\textbf{p
 1. Translate using the vector <img src="https://render.githubusercontent.com/render/math?math=[-t_x, -t_y]^T">. This is represented by **M1** where 
 
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fGCEU5dTb-Qd-UdjyFlDA7DIEQK8XCYwcCNXN_aa1ICU394Jn2wH1detYxQ9Fiiau7sWlqj3S28K5ZKLjVk8xNlYHxTaCXHfCTqS4fdzmDUBqyw6Hf1N-D2Lpkgyn-wl0G2bl2m4u9NVHMgSu9es_A=w393-h111-no?authuser=0)
+
 2. Rotate through an angle <img src="https://render.githubusercontent.com/render/math?math=\theta">. This is represented by **M2** where 
 
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3evNTTGoR4Yw-BMAgYUmt-KLpdT-rshh2bJm4MzyiRofRNd74mSceIARBaOB4mRP5GpkXUc1L35G77kADFXjJEAyD4QoC8_fYKxgcwK8a7iAQ80IXZfY2TT8tHgBzYDpczA3gJ8eJl0rqIIpE7VpgAe=w489-h114-no?authuser=0)
+
 3. Translate back using the vector  <img src="https://render.githubusercontent.com/render/math?math=[t_x, y_y]^T">. This is represented by **M3** where
 
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dssZ_2ZgrRJ_qOujCxAly9gh3OmLAD8MFgI67H_5HV0h0uWK488NOF3w1PqS0Wbvw1IXOr3gSidn52cSbvWlmiZ4taSKtzzokoUVg_ceUVxLNlBjPjk74lzSOvemStDZAQPa7XAcBbAoNuExUr80_K=w411-h111-no?authuser=0)
