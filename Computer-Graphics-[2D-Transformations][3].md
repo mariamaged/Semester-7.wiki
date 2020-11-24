@@ -61,7 +61,7 @@ and <img src="https://render.githubusercontent.com/render/math?math=[t_x, t_y]^T
 - And <img src="https://render.githubusercontent.com/render/math?math=\theta"> is the `angle of rotation`.
 
 #### *Example 3.2: [2D rotation about the origin-homogeneous coordinates]*
-- Consider a line segment spanning from <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_1} = [3, 4]^T"> to <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_2} = [10, 7]^T">.
+- Consider a `line segment` spanning from <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_1} = [3, 4]^T"> to <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_2} = [10, 7]^T">.
 - If this line is rotated through an angle of `45 degrees` about the `origin`, calculate the new positions of **its endpoints**.
 > You may use homogeneous coordinates in your calculations.
 > > Solving the same problem using inhomogeneous coordinates is left as an exercise.
@@ -84,7 +84,7 @@ and <img src="https://render.githubusercontent.com/render/math?math=[t_x, t_y]^T
 &nbsp;
 - We can express the previous operations in mathematical form as:
 
-![enter image description here](https://lh3.googleusercontent.com/Cc82nDyATruOFAVv7JYt40SF8PXipt-V1sZj7jKRuIkVhbDOJZmPXhuiI1K2_Lw5OwO41CrqOkhD)
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dVg1zTyhtbCzwuibSz01nEJV0yYL5eXGzKbQapQkyrSS9Kd31-0cINnU_cEwtyXdR_uLPyTCK8qykBw6ocbi2MlJDDOU1GSlPFBJFFW3owGKd5zEFmulAhmt2lm5ivOnL90kDAnGz1dsc_Ax9Aapiz=w652-h79-no?authuser=0)
 - In **matrix form**, the translation-rotation-translation process can be expressed as:
 
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dEKczsDSdMrjscRPTqPfZSh4y-VqDVUugLzFMNA91A-eu0xS2CSo8Agb4DT0_fSUmJtdEnaXJ9QnxHa0yTndiYy59pLwrxcfdvKmMpvVeqJmBzM_Z8rjQY5ZVk88GlQrTzttKIAOiJWIU6-KCd_m2q=w807-h129-no?authuser=0)\
@@ -95,10 +95,48 @@ Where **R** is the rotation matrix.\
 
 ***
 	Homogeneous Coordinates
-![enter image description here](https://lh3.googleusercontent.com/ur5wzQ7lu2PG0zTujtrcdguK28CEa_V5hzi6sZZrQ8l9zyLmv4sheEOHbVONHeEQmQu4kye7LxTv)
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3c86nZzAiPfPxsRd1ouiKh_6m10BpOfLQ5j4JNzswE5LPHdDSDXREv0fCagDXJW_cE8eTxlPry7YDcs6wqo_cdqQPLy2wMma1N5YQirF3jmRLRtH7TvOpRMOq1kuYkaB9buFfoZjczbVS3DakvHw1pK=w886-h310-no?authuser=0)
 \
 Where **R** is the rotation matrix.\
 And **T** is the translation matrix.\
 <img src="https://render.githubusercontent.com/render/math?math=\theta"> is the rotation angle.\
 <img src="https://render.githubusercontent.com/render/math?math=[-x_0,-y_0]^T"> and <img src="https://render.githubusercontent.com/render/math?math=[x_0,y_0]^T"> are the translation vectors.
 <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_0}"> is the center of rotation, <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_1}"> is the point before rotation, <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_2}"> is the point after rotation. 
+
+
+#### *Example 3.3: [2D general rotation-inhomogeneous coordinates]*
+- If the center of rotation in Example 3.2 is changed to <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_1} = [3, 4]^T">; one of of the endpoints of the `line segment` , get the new positions of the endpoints.
+> You may use inhomogeneous coordinates in your calculations.
+- **Solution 3.3:**
+  - Let us assume that point <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_1}"> is rotated to <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_3}">.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cIOw7YvH-rCvRu3Ix3gUpj9mECTgmLOFa8XPhK0g6rQ0wa-NVvD56aw0AAHS9De7FAYu5jLpXxyjPYmp1Vuj9prYBulfN1DCCxjUwVgo4-mW4puzw145PngVgD0tGh5UJ3gYzMDCOuynsDERhFwkGx=w580-h237-no?authuser=0)\
+This result is expected as <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_1}"> rotates about itself.\
+To get <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_3} = \textbf{p_1} = \textbf{p_0}">.
+  - Now let us assume that point <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_2}"> is rotated to <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_4}">, which can be obtained using **equation (3.7)**.
+
+![enter image description here](https://lh3.googleusercontent.com/cg4vk9MpMDUxj2fPOk8UdiZzdYy6Ac-0OOeeR0yxYMxYh3nPcSrjPF6DhBsn01kQTRtg8sv8sQj8)
+#### *Example 3.4: [2D general rotation]*
+> Show that in order to rotate around <img src="https://render.githubusercontent.com/render/math?math=[t_x, t_y]^T"> through an angle <img src="https://render.githubusercontent.com/render/math?math=\theta">, a matrix **M** is required where:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fouHELdy09rs1Qv3cbkHvldhu0nn4vR32KgUgl-_dpSK94y1q5vMD97wubPR3EjjO6qmde5pAjpPMEpslGDie1CHLEDRMTLO7g-UsrqmTfLXENFw_dKXqmMOjoZWVcNU_9BjxWcIF-MWL3yOnBFxeH=w568-h118-no?authuser=0)
+- **Solution:** Three transformations should be performed in the following sequence:
+1. Translate using the vector <img src="https://render.githubusercontent.com/render/math?math=[-t_x, -t_y]^T">. This is represented by **M1** where 
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fGCEU5dTb-Qd-UdjyFlDA7DIEQK8XCYwcCNXN_aa1ICU394Jn2wH1detYxQ9Fiiau7sWlqj3S28K5ZKLjVk8xNlYHxTaCXHfCTqS4fdzmDUBqyw6Hf1N-D2Lpkgyn-wl0G2bl2m4u9NVHMgSu9es_A=w393-h111-no?authuser=0)
+2. Rotate through an angle <img src="https://render.githubusercontent.com/render/math?math=\theta">. This is represented by **M2** where 
+
+![enter image description here](https://lh3.googleusercontent.com/1TomZyFICi1Vz4Oq9nlWOy-W1JYThPG56PeiuenxGqcKCGxoVe0K0_lRS7jjCPd4XZxohcLy6gmE)
+3. Translate back using the vector  <img src="https://render.githubusercontent.com/render/math?math=[t_x, y_y]^T">. This is represented by **M3** where
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dssZ_2ZgrRJ_qOujCxAly9gh3OmLAD8MFgI67H_5HV0h0uWK488NOF3w1PqS0Wbvw1IXOr3gSidn52cSbvWlmiZ4taSKtzzokoUVg_ceUVxLNlBjPjk74lzSOvemStDZAQPa7XAcBbAoNuExUr80_K=w411-h111-no?authuser=0)
+- **Conclusion:** Then, the overall transformation matrix is expressed as, which is the required matrix:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fM-mD08ImRM_BIj0V3qBWHbkB1r0qLVH80e-FLshSwB9TvKnY5-AbBEOGjzNeXC40ScJJSgpd5-8MPQy_IOCj9-51e4DLehAC5ihsThevomKyt5-P65qFpW6-m5GqyLtU9rTvR6x2cOMXyAKeM6DvC=w662-h140-no?authuser=0)
+***
+	Commutativity 
+- One important point to be mentioned here is that transformations are ***not*** commutative.
+- This means that the `order of performing the transformation operations` is <u>important</u>.
+> For example, a <u>translation operation</u> followed by <u>rotation</u> would lead a `result` that is `totally different` from that produced by a <u>rotation operation</u> followed by <u>translation</u>.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eKgdXwvzvkj0py1Y0SLsYMFkRIvEa8gwNQV9_HeyjI3mzeYvPnrt5ynrttJLA7mSpG-UoQfAwr_fZ3Iq9HeKsv68Lr40pgPmp--jKsBJjwhzJSD2204AWlGPEpceHCSNegKB9tYvUUpsrrMu0qV90N=w833-h351-no?authuser=0)
