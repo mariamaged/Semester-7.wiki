@@ -148,7 +148,7 @@ To get <img src="https://render.githubusercontent.com/render/math?math=\textbf{p
    - Rotated about the origin through an angle <img src="https://render.githubusercontent.com/render/math?math=\theta">.
 - Re-estimate the matrix if the order of performing operation is reversed.
 
-![enter image description here](https://lh3.googleusercontent.com/JPERf4dnS8tN1UhGTpBshNe9M1wzw5PDySy9lT1lfcRym2bF1q3FQs0tqfakIntc2rCq-TFWPHCO)
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eVO9JncsfXlpN_NgXdd-SGOGrk7-kfkj5OoZogrHsK2s2IA_j5E7opNAI0hMPyptSfU3j3ycOHDemhx-Xt3uBs801bFU82cXENq4zy4M7O13t8cnBdI-JCYmHmAJ9JmuSThMOR7fcchq5FP1xzIaun=w743-h462-no?authuser=0)
 > It is clear that different orders of multiplication result in different outcomes.
 #### *Example 3.6: [2D general rotation]*
 - A circle with radius `4` is centered at <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_1} = [3, 5]^T">.
@@ -188,3 +188,85 @@ And <img src="https://render.githubusercontent.com/render/math?math=s_x"> and <i
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cVdraEe5bdyUEnMuPgv3CCn2jTLfBQQNWgvZAgvCazaRmGn0AmVRwLEWe7iBH8F0gYQJUQko-p58yp5yQ0RY2g0Ytyn6QSLrPWbEQK2OY9esKbEZdFACu0ZyC329FwbhtBSK4uD90FeE4jfgs2aJQ5=w861-h219-no?authuser=0)\
 Where **S** is a **3 x 3 matrix** representing the `scaling operation` for `homogeneous points in 2D space`.\
 And <img src="https://render.githubusercontent.com/render/math?math=s_x"> and <img src="https://render.githubusercontent.com/render/math?math=s_y"> are the `scaling factors` along the x- and y-directions respectively.
+
+
+### 3.3.1 General scaling in 2D Space
+> Any scaling operation must keep `one fixed point` at its original position while `altering the rest of the points` under consideration.
+> - This fixed point does not have to be:
+>    - One of the vertices considered.
+>     - Inside the boundaries of the object.
+- In **equation (3.9)** through **equation (3.11)**, the fixed point assumed is the **`origin`**.
+- Of course, in the general case, the fixed point can be `any arbitrary point in 2D space`.\
+&nbsp;
+- In this case, we should translate the object under scaling so that the fixed point **`coincides with the origin`** before applying **equations (3.9, 3.10)** or **equation 3.11**.
+- Afterwards, translation is performed again to reverse the effects of the first translation.
+> The sequence of operation is similar to what was implemented in **`Sect 3.2.1`**.
+- Hence, given a vertex <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_1} = [x_1, y_1]^T"> and a fixed point <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_0} = [x_0, y_0]^T">, we can express the sequence of operations as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cfWOGahFku_zHcr4Q1hEI6c_i6hSr6VzNVxye9X9pqdmNWECkwjnwDxnKUixqyfvwNxXgg5k9rCnBrbatF58T645U1Kc2bSKpT9-Q9SxFtflDW8Q-UNWYRtL2yXp_e3UtbzObxiEajxdmpS18Ehgbx=w1006-h146-no?authuser=0)\
+Where **S** is the `scaling matrix`.\
+<img src="https://render.githubusercontent.com/render/math?math=s_x"> and <img src="https://render.githubusercontent.com/render/math?math=s_y"> are the `scaling factors`.\
+<img src="https://render.githubusercontent.com/render/math?math=[-x_0, -y_0]^T"> and <img src="https://render.githubusercontent.com/render/math?math=[x_0, y_0]^T"> are the `translation vectors`.\
+<img src="https://render.githubusercontent.com/render/math?math=\textbf{p_0}"> is the fixed point.\
+<img src="https://render.githubusercontent.com/render/math?math=\textbf{p_1}"> is the point before scaling.\
+<img src="https://render.githubusercontent.com/render/math?math=\textbf{p_2}"> is the point after scaling.
+
+
+![enter image description here](https://lh3.googleusercontent.com/ceDx1WS6XpShbuas8oCh6TxhnjYZEw7ya6zB1lggD3EASRZ3WHhxuqIDATkvSTf5_OrdLOCqAzQP)
+***
+	Homogeneous Coordinates
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cwCMVXUmbis2IOl52MqREd4SwxjrtGImWm0bdjqUbx8q9sxr2Eo_6726OmPYoVPSpm9EP7jgY3zYKdSJAVeUnhvW4EFrVZDkwuta5lgnVpqzcV0zUKgXnA4qj4s5EXn-0CSD1YOQvWXMyKwPQIyVIQ=w703-h236-no?authuser=0)\
+Where **S** is the `scaling matrix`.\
+<img src="https://render.githubusercontent.com/render/math?math=s_x"> and <img src="https://render.githubusercontent.com/render/math?math=s_y"> are the `scaling factors`.\
+<img src="https://render.githubusercontent.com/render/math?math=[-x_0, -y_0]^T"> and <img src="https://render.githubusercontent.com/render/math?math=[x_0, y_0]^T"> are the `translation vectors`.\
+<img src="https://render.githubusercontent.com/render/math?math=\textbf{p_0}"> is the fixed point.\
+<img src="https://render.githubusercontent.com/render/math?math=\textbf{p_1}"> is the point before scaling.\
+<img src="https://render.githubusercontent.com/render/math?math=\textbf{p_2}"> is the point after scaling.
+
+
+#### *Example 3.7: [2D General transformation]*
+> Derive a single matrix that transforms a triangle bounded by:
+>    1. <img src="https://render.githubusercontent.com/render/math?math=[1, 0]^T">.
+>    2. <img src="https://render.githubusercontent.com/render/math?math=[2, 0]^T">.
+>    3. <img src="https://render.githubusercontent.com/render/math?math=[2, 2]^T">.
+>    > To another triangle bounded by:
+>    1. <img src="https://render.githubusercontent.com/render/math?math=[1, 0]^T">.
+>    2. <img src="https://render.githubusercontent.com/render/math?math=[3, 0]^T">.
+>   3.  <img src="https://render.githubusercontent.com/render/math?math=[3, 2]^T">.
+- **Solution 3.7:** Sketch if for better visualization.
+   - The value for [1, 0] didn't change even though the width increased by 2.
+   - This means that the point was translated [-1, 0] so that it would be [0,0] and any scaling factor in the x component would still result in [0].
+- This is a `three-step transformation operation` that is performed as follow:
+1. Translate the triangle using the vector <img src="https://render.githubusercontent.com/render/math?math=[-1, 0]^T">.
+     - Thus, the translation matrix is expressed as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dCa7xpTwBeSWcSbAHGjKiXzxNZpOgDndp-JL1cgig_vfLL2Z85aV3ZXqiXcFpBBHzIUDF7xrfSYc5ThKRmdSqf--b-GFWUUgAxgKZLTKWXR8HPnP9yhp3hg_g09M4SAb85XxHY-pKTmVxijkRw5hSs=w653-h169-no?authuser=0)
+
+2. Scale the triangle using a factor of **2** in the *x*-direction
+   - Thus, the scaling matrix is expressed as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3d-NBYwc043AmNnyO2rw3nb8w2hZ2LXwKJOYoN9PRCJz0qWGSagA4Op1gIPu8A0YJ6o7Hm8maIXZT_jtjoomC_YzvNB1R6z6v9WyjT1rgT8ZEhOy6ZZhQABSA3jB8obs1gGlWPtuxADJU2Yzu8nV3df=w1006-h138-no?authuser=0)
+
+3. Translate the vector back using the vector <img src="https://render.githubusercontent.com/render/math?math=[1, 0]^T">.
+   - Thus, the translation matrix is expressed as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3d9hXOTGU3oQa8anoFbeug2skwLCok72C2W9kPbc_TGNlCEDhZPFfU7vJKdovqjHkFUcyWarJkdRVLhjk3j733-RKxMSIXq4uRYVLZogEt5FsJtTKbZ4EOXV6opLdaJ_W5dLj0pzKLV4TwaTKFyYNaR=w970-h140-no?authuser=0)
+- Consequently, the overall transformation is estimated as:
+   - **M = M3M2M1**.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3db5GZInVVOqjjUenmRY3wgoxgCc-ZSnniBCSoW-h5Drd7zkjDGe723Cs7SZmzEZolnqJWitPrT2J69VMP9ErHHaQUyxpfugfsKpu2cPdinBel2vIdIqV5fAiaz406eAt7jLStiQN1CphOC63RUtWKN=w828-h219-no?authuser=0)
+#### *Example 3.8: [2D general scaling-inhomogeneous coordinates]*
+- Consider the `triangle`: <img src="https://render.githubusercontent.com/render/math?math=\textbf{a}\textbf{b}\textbf{c}"> where:
+   - <img src="https://render.githubusercontent.com/render/math?math=\textbf{a_1} = [0, 0]^T">.
+   - <img src="https://render.githubusercontent.com/render/math?math=\textbf{b_1} = [1, 1]^T">.
+   - <img src="https://render.githubusercontent.com/render/math?math=\textbf{c_1} = [5, 2]^T">.
+- If the triangle is **magnified** in **both directions** to `twice its size` while keeping point <img src="https://render.githubusercontent.com/render/math?math=\textbf{c_1}"> <u>fixed</u>.
+> Estimate the new positions <img src="https://render.githubusercontent.com/render/math?math=\textbf{a_2}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{b_2}">.
+- **Solution 3.8:** There are three steps to achieve the transformation:
+1. Translate using the vector <img src="https://render.githubusercontent.com/render/math?math=-\textbf{c_1}"> so that point <img src="https://render.githubusercontent.com/render/math?math=\textbf{c_1}"> coincides with the **`origin`**.
+2. Scale the triangle using scaling factors **2** and **2** in both *x*- and *y*-directions.
+3. Translate back using the vector <img src="https://render.githubusercontent.com/render/math?math=\textbf{c_1}"> to reverse the effect of translation in step 1.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cpIAx2D0ZmGXY894VsuKYpMY4ehcN0jCcGGDzubF3W5S4SbrPMLlNs88VgLirNAFRQymPN_9T1GIi4Om9MwDgQSxj9nEEgnjHYrIPhSIv6KbUHtnL3_awTgYO0wx8ierbpx9LjC2ik6-16AunqL6bY=w708-h208-no?authuser=0)
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fd_PWwFPBhVoeJ83UzmYSx4TwtwBxZ_nelkZD4pI2Ws5DPe21-9pHIdOmxf5nVqPv7HmkDr72s6HNKHVxOt7cz1MtRA9xdasWG7o3EWI_8MB5r9qtM6bb1fw78rMhOYJTw3hBGBV2r94h6tWqIuyFC=w1006-h174-no?authuser=0)
