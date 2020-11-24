@@ -29,3 +29,76 @@ and <img src="https://render.githubusercontent.com/render/math?math=[t_x, t_y]^T
 
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3c7r1Rv_-2409D04PK3MRwBEUtmnArx-v5JR1LTkF9FPTbrV6aAnFAZln5mhiMFfVttQGjOtZakxHeYJzsWBij6xMVl8pHjSa8FmbRSvxcmpEGcRlWdYCb0HrDODPWKxb7Yp4GPyrAM6UnuHyDkw6WI=w826-h458-no?authuser=0)
 
+## 3.2 Rotation in 2D Space
+- A point can be rotated in 2D space if:
+   - `The center of rotation (or the pivot)`.
+   - `The angle of rotation`.\
+   are specified.
+- A point <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_1} = [x_1, y_1]^T"> is ***rotated*** about the <u>origin</u> through an <u>angle</u> <img src="https://render.githubusercontent.com/render/math?math=\theta"> to reach another point <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_2} = [x_2, y_2]^T">.
+
+![enter image description here](https://lh3.googleusercontent.com/V86GdacVspfOqk5dLkHWg-Ez2BMaXOd_iAVO16HRdJoZICvvm0XtGB78UBAjPD-zOLCZmEerjbrD)
+\
+&nbsp;
+- If <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_1}"> is at ***distance r*** from the **`origin`**, its coordinates can be expressed as <img src="https://render.githubusercontent.com/render/math?math=[rcos(\alpha), rsin(\alpha)]^T">.
+- Where <img src="https://render.githubusercontent.com/render/math?math=\alpha"> is the **`inclination angle`** of the line <img src="https://render.githubusercontent.com/render/math?math=\overline{\textbf{p_0}\textbf{p_1}}"> with respect to the **x-axis**.
+> **Note 1:** the `positive direction of rotation in 2D space` is calculated:
+>   - `Anti-clockwise` if the **y-axis** is **`pointing upwards`**.
+>   - `Clockwise` if the **y-axis** is **`pointing downwards`**.
+- After the rotation, point <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_2}"> can be expressed as <img src="https://render.githubusercontent.com/render/math?math=[rcos(\alpha %2B \theta), rsin(\alpha %2B \theta)]^T">.
+- From `basic trigonometry`, we know that:
+
+![enter image description here](https://lh3.googleusercontent.com/8djZuT_eS_kpyl_4gU6Wn35_SlO-nQi_cnsuuDr5wncPi_2WvunM6167qizWtA5MbNThuuZ_jP-x)
+- Applying equation 3.3 to the coordinates of the point after rotation, we get the following where:
+    1. **R** is a **2 x 2** matrix representing the `rotation operation` for `inhomogeneous points in 2D space`.
+    2. And <img src="https://render.githubusercontent.com/render/math?math=\theta"> is the angle of rotation.
+- Note that the center of rotation or the pivot in this case is the `origin`.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cgSGs0OUsIxN9Iub79QeDDxHhTWkPXI2wDxs6CAmwQvehLkZu7yxCnbaxEkzw6tn3qrxbnyqs1WzuvPkBZugBaaNWWQBl3_dlrVxMO0661mq5IG1QsX-MkqEd1xeSRRAspj7NnDRNd9jiluxp-bGgZ=w961-h453-no?authuser=0)
+***
+	Homogeneous Coordinates
+- In order to work with homogeneous coordinates, Eq (3.4) is altered to rotate a 2D homogeneous point <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_1} = [x_1, y_1, 1]^T"> to another 2D homogeneous point <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_2} = [x_2, y_2, 1]^T">.
+- Where **R** is a **3x3 matrix** representing the `rotation operation` for `homogeneous points in 2D space`.
+- And <img src="https://render.githubusercontent.com/render/math?math=\theta"> is the `angle of rotation`.
+
+#### *Example 3.2: [2D rotation about the origin-homogeneous coordinates]*
+- Consider a line segment spanning from <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_1} = [3, 4]^T"> to <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_2} = [10, 7]^T">.
+- If this line is rotated through an angle of `45 degrees` about the `origin`, calculate the new positions of **its endpoints**.
+> You may use homogeneous coordinates in your calculations.
+> > Solving the same problem using inhomogeneous coordinates is left as an exercise.
+ - **Solution 3.2:**
+   - Let us assume the homogeneous points <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_1}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_2}"> are rotated to <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_3}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_4}">.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fUIyCA4d82N47ro-SA_eT_ll7euHLATT5V4Np9dDT8Gjv4WQ8bCaX94SG95pFGdwwPMo4qrVHnbLApnk122as9-Zs1OIzYju0zvFtw49thZccIdBWlnByJPbbC5mAuvnIgjeJT_7xPC3rFsHFlYqve=w614-h445-no?authuser=0)
+
+### 3.2.1 General Rotation in 2D Space
+> Most of the time, rotation operations are performed about a `general point` rather than the `origin`.
+> - In this case, the rotation matrix **R** of **equation (3.4)** and **equation (3.5)** <u>cannot be used directly</u>.
+- Instead, the [1] **`center of rotation`** ( [2]**`with the point to be rotated`**) must be translated to the `origin` before applying the rotation.
+- Afterwards, translation must be `reversed`.\
+&nbsp;
+- Hence, if a point <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_1}"> is rotated about another point <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_0}"> to get <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_2}">, the following three steps should be performed:
+   1. Translate <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_0}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_1}"> by a translation vector **t** that moves <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_0}"> to the origin.
+     - <img src="https://render.githubusercontent.com/render/math?math=\textbf{t} = [-x_0, -y_0]^T">.
+    2. Rotate about the origin as done before.
+    3. Translate back using the vector **-t** or <img src="https://render.githubusercontent.com/render/math?math=[x_0, y_0]">.\
+&nbsp;
+- We can express the previous operations in mathematical form as:
+
+![enter image description here](https://lh3.googleusercontent.com/Cc82nDyATruOFAVv7JYt40SF8PXipt-V1sZj7jKRuIkVhbDOJZmPXhuiI1K2_Lw5OwO41CrqOkhD)
+- In **matrix form**, the translation-rotation-translation process can be expressed as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dEKczsDSdMrjscRPTqPfZSh4y-VqDVUugLzFMNA91A-eu0xS2CSo8Agb4DT0_fSUmJtdEnaXJ9QnxHa0yTndiYy59pLwrxcfdvKmMpvVeqJmBzM_Z8rjQY5ZVk88GlQrTzttKIAOiJWIU6-KCd_m2q=w807-h129-no?authuser=0)\
+Where **R** is the rotation matrix.\
+<img src="https://render.githubusercontent.com/render/math?math=\theta"> is the rotation angle.\
+<img src="https://render.githubusercontent.com/render/math?math=[-x_0,-y_0]^T"> and <img src="https://render.githubusercontent.com/render/math?math=[x_0,y_0]^T"> are the translation vectors.
+<img src="https://render.githubusercontent.com/render/math?math=\textbf{p_0}"> is the center of rotation, <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_1}"> is the point before rotation, <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_2}"> is the point after rotation.
+
+***
+	Homogeneous Coordinates
+![enter image description here](https://lh3.googleusercontent.com/ur5wzQ7lu2PG0zTujtrcdguK28CEa_V5hzi6sZZrQ8l9zyLmv4sheEOHbVONHeEQmQu4kye7LxTv)
+\
+Where **R** is the rotation matrix.\
+And **T** is the translation matrix.\
+<img src="https://render.githubusercontent.com/render/math?math=\theta"> is the rotation angle.\
+<img src="https://render.githubusercontent.com/render/math?math=[-x_0,-y_0]^T"> and <img src="https://render.githubusercontent.com/render/math?math=[x_0,y_0]^T"> are the translation vectors.
+<img src="https://render.githubusercontent.com/render/math?math=\textbf{p_0}"> is the center of rotation, <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_1}"> is the point before rotation, <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_2}"> is the point after rotation. 
