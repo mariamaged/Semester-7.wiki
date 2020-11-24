@@ -142,3 +142,49 @@ To get <img src="https://render.githubusercontent.com/render/math?math=\textbf{p
 > For example, a <u>translation operation</u> followed by <u>rotation</u> would lead a `result` that is `totally different` from that produced by a <u>rotation operation</u> followed by <u>translation</u>.
 
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eKgdXwvzvkj0py1Y0SLsYMFkRIvEa8gwNQV9_HeyjI3mzeYvPnrt5ynrttJLA7mSpG-UoQfAwr_fZ3Iq9HeKsv68Lr40pgPmp--jKsBJjwhzJSD2204AWlGPEpceHCSNegKB9tYvUUpsrrMu0qV90N=w833-h351-no?authuser=0)
+#### *Example 3.5: [Order of transformations]*
+- Derive the overall transformation if an object is:
+   - Translated by a vector <img src="https://render.githubusercontent.com/render/math?math=[t_x, t_y]^T">.
+   - Rotated about the origin through an angle <img src="https://render.githubusercontent.com/render/math?math=\theta">.
+- Re-estimate the matrix if the order of performing operation is reversed.
+
+![enter image description here](https://lh3.googleusercontent.com/JPERf4dnS8tN1UhGTpBshNe9M1wzw5PDySy9lT1lfcRym2bF1q3FQs0tqfakIntc2rCq-TFWPHCO)
+> It is clear that different orders of multiplication result in different outcomes.
+#### *Example 3.6: [2D general rotation]*
+- A circle with radius `4` is centered at <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_1} = [3, 5]^T">.
+- If the circle is rotated an `angle 10`.
+- About a point <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_0} = [1, 1]^T">.
+- **`Calculate its intersections with the y-axis`**.\
+&nbsp;
+- **Solution 3.6:** Let us determine the location of the center point after rotation, <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_2}"> through three steps:
+1. Translate the circle using the translation vector <img src="https://render.githubusercontent.com/render/math?math=-\textbf{p_0} = [-1, -1]^T"> in order to move the fixed point <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_0}"> to the origin.
+2. Rotate through an angle of `10 degrees`.
+3. Translate back using the translation vector <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_0} = [1, 1]^T"> to reverse the translation of Step 1.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3erjDs1w43NiFarfPdSkZ6kE47DjXGIRHPG2Xgmd1tT5qpMWJuU_eN2XvBFI-qav_zfyQGC5E4uiVuMrOAZvidAW11njMiwk4M98Rh-Q6bo1T5lTp6cAjHcp3bVRmGPsHDt3-5N-ylwVuGnmC1ytvE-=w856-h133-no?authuser=0)
+- The intersections with the y-axis can be calculated using the `circle equation` as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cITUCqUbRyGoeRfT4B1A11yRPqMIoI6T20D8rn5Nh7sGD0Jp3gt5HqWwKFK8GkkItBlJ6Um_3CL8zFV0vEW8ULKI7fhW2FFAoTDyNGyuQGYbHQ7abGyTBqfrCZYuVfkWQS58Il_oKjWjdFhujP0ZAC=w563-h132-no?authuser=0)
+> Here the intersection points between the circle and the y-axis are **[0, 8.5765]** and **[0, 1.9965]**.
+
+## 3.3 Scaling in 2D Space
+- In order to **`scale`** (i.e., **`enlarge`** or **`shrink`**) an object in 2D space by a ***factor s*** along both directions, the position of its vertices <img src="https://render.githubusercontent.com/render/math?math=[x_i, y_i]^T"> are ***multiplied*** by this factor to get <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_1} = [sx_i, sy_i]^T">.
+- Hence, to scale a point <img src="https://render.githubusercontent.com/render/math?math=[x_1, y_1]^T"> using scaling factors <img src="https://render.githubusercontent.com/render/math?math=s_x"> and <img src="https://render.githubusercontent.com/render/math?math=s_y"> to get <img src="https://render.githubusercontent.com/render/math?math=\text[x_2, y_2]^T">, we may use:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3c3qPm_vutQ1wDZZMzf-XMiSkHrQ4QUBweuuVN3_JPdwp9JJ0d10IKmy5QqxXEzjbpVUMkPaDajaxI_FKoi7p0l0XDpbcuTwm6i1PwNIlnt2KoBWWJoHz24a_oFUGTK5t2MTmBIn1W02_GUJFtFVNoF=w1006-h104-no?authuser=0)
+- In a matrix form, for a vertex <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_1} = [x_1, y_1]^T">, this can be expressed as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dL6qrrDx0gVb-1CoZ-dj_wX3QMFiOd250j8qsyRerwRN_GujyEKQb7NGmKx-5KEltRUbB3nPmDZIOGO7hF_QKvDqaa1V-Jg1jXlyVp5QF21VNwmJkEsfK11X5aq31KImu3wuILkjoEeeFbOuFRFKjB=w1006-h166-no?authuser=0)\
+Where **S** is a **2 x 2 matrix** representing the `scaling operation` for `inhomogeneous points in 2D space`.\
+And <img src="https://render.githubusercontent.com/render/math?math=s_x"> and <img src="https://render.githubusercontent.com/render/math?math=s_y"> are the `scaling factors` along the x- and y-directions respectively.
+
+
+> Note that if <img src="https://render.githubusercontent.com/render/math?math=s_x = s_y = s">, the object will be scaled by the `same ratio` in both directions.
+> - This is referred to as ***2D uniform scaling***.
+>> If <img src="https://render.githubusercontent.com/render/math?math=s_x \neq s_y">, a `different scaling ratio` will be applied along each direction.
+>- This results in ***2D non-uniform scaling***.
+***
+	Homogeneous Coordinates
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cVdraEe5bdyUEnMuPgv3CCn2jTLfBQQNWgvZAgvCazaRmGn0AmVRwLEWe7iBH8F0gYQJUQko-p58yp5yQ0RY2g0Ytyn6QSLrPWbEQK2OY9esKbEZdFACu0ZyC329FwbhtBSK4uD90FeE4jfgs2aJQ5=w861-h219-no?authuser=0)\
+Where **S** is a **3 x 3 matrix** representing the `scaling operation` for `homogeneous points in 2D space`.\
+And <img src="https://render.githubusercontent.com/render/math?math=s_x"> and <img src="https://render.githubusercontent.com/render/math?math=s_y"> are the `scaling factors` along the x- and y-directions respectively.
