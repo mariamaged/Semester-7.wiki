@@ -36,7 +36,7 @@ and <img src="https://render.githubusercontent.com/render/math?math=[t_x, t_y]^T
    are specified.
 - A point <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_1} = [x_1, y_1]^T"> is ***rotated*** about the <u>origin</u> through an <u>angle</u> <img src="https://render.githubusercontent.com/render/math?math=\theta"> to reach another point <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_2} = [x_2, y_2]^T">.
 
-![enter image description here](https://lh3.googleusercontent.com/V86GdacVspfOqk5dLkHWg-Ez2BMaXOd_iAVO16HRdJoZICvvm0XtGB78UBAjPD-zOLCZmEerjbrD)
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3ct7loo2sRXXG_BnJFP1tysKlS43RFXz_g56NU6Hu7ERqHK3CMPYq76LRCict9uETTr4_JLhLCiLh2mvIjbR91jxKF4Pe_6ILXFcWMf9BT4lCTK1zelLGOjiUdQKMzxirtFzQTvZJmObmw5jaIUo6My=w985-h368-no?authuser=0)
 \
 &nbsp;
 - If <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_1}"> is at ***distance r*** from the **`origin`**, its coordinates can be expressed as <img src="https://render.githubusercontent.com/render/math?math=[rcos(\alpha), rsin(\alpha)]^T">.
@@ -47,7 +47,7 @@ and <img src="https://render.githubusercontent.com/render/math?math=[t_x, t_y]^T
 - After the rotation, point <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_2}"> can be expressed as <img src="https://render.githubusercontent.com/render/math?math=[rcos(\alpha %2B \theta), rsin(\alpha %2B \theta)]^T">.
 - From `basic trigonometry`, we know that:
 
-![enter image description here](https://lh3.googleusercontent.com/8djZuT_eS_kpyl_4gU6Wn35_SlO-nQi_cnsuuDr5wncPi_2WvunM6167qizWtA5MbNThuuZ_jP-x)
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3esURbdqFDskMd_cg-QKTzggwuF3otH04uPf45OuL_9xdmlHqHWuY6P7U4sAYC1kjtIpSJPuzAWpfmF4x_1Y2NE4U_5GxoJ-qcPLfLevVyTvNzhqDw-aZcESFYWGN8e3EAKo5lJhTZ3Vm0PHPkYfMW_=w919-h112-no?authuser=0)
 - Applying equation 3.3 to the coordinates of the point after rotation, we get the following where:
     1. **R** is a **2 x 2** matrix representing the `rotation operation` for `inhomogeneous points in 2D space`.
     2. And <img src="https://render.githubusercontent.com/render/math?math=\theta"> is the angle of rotation.
