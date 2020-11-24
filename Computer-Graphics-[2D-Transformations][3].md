@@ -212,7 +212,7 @@ Where **S** is the `scaling matrix`.\
 <img src="https://render.githubusercontent.com/render/math?math=\textbf{p_2}"> is the point after scaling.
 
 
-![enter image description here](https://lh3.googleusercontent.com/ceDx1WS6XpShbuas8oCh6TxhnjYZEw7ya6zB1lggD3EASRZ3WHhxuqIDATkvSTf5_OrdLOCqAzQP)
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3ftYq007Txhb2pxKppeBb8Kux_kuNuQVBESnjlj_D-HzJLEutbFVJsXrPOFDTr283M0b92rbG_zmGh4txdaUl98kamgv9srcvuBqDs5xDWIS5yxjSCdTBHyLgPDAtWUrYoFB44LZNiYKDoEhwu8cHMr=w797-h482-no?authuser=0)
 ***
 	Homogeneous Coordinates
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cwCMVXUmbis2IOl52MqREd4SwxjrtGImWm0bdjqUbx8q9sxr2Eo_6726OmPYoVPSpm9EP7jgY3zYKdSJAVeUnhvW4EFrVZDkwuta5lgnVpqzcV0zUKgXnA4qj4s5EXn-0CSD1YOQvWXMyKwPQIyVIQ=w703-h236-no?authuser=0)\
