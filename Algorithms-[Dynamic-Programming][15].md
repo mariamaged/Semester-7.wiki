@@ -3,12 +3,12 @@
 > 1. Divide-and-conquer algorithms [1] partition the problem into ***disjoint subproblems***,  [2] solve the subproblems recursively, and then [3] combine their solutions to solve the original problem.
 > 2. In contrast, dynamic programming applies when the ***subproblems overlap***- that is, when ***subproblems share subsubproblems***.
 >    - In this context, a divide-and-conquer algorithm <u>does more work than necessary</u>, repeatedly solving the common subsubproblems.
->    A dynamic programming algorithm solves each subsubproblem just once and then saves **`answer in a table`**, thereby avoiding the work of **`recomputing the answer`** every time it solves each subsubproblem.
+>     - A dynamic programming algorithm solves each subsubproblem just once and then saves **`answer in a table`**, thereby avoiding the work of **`recomputing the answer`** every time it solves each subsubproblem.
 ***
 - We typically apply dynamic programming to ***`optimization problems.`***
-    - Such problems can have many possible solutions.
+    - Such problems can have `many possible solutions`.
     - Each `solution` has a `value`, and we wish to find a solution with the `optimal (minimum or maximum) value`.
-    - We such solution ***an optimal*** solution to the problem, as opposed to ***the optimal*** solution, since there may be several solutions that achieve the optimal value.
+    - We call such solution ***an optimal*** solution to the problem, as opposed to ***the optimal*** solution, since there may be several solutions that achieve the optimal value.
 ***
 - When developing a dynamic-programming algorithm, we follow a sequence of four steps:
    1. Characterize the structure of an optimal solution.
@@ -28,7 +28,7 @@
 &nbsp;
 - **Assumption:** 
    - For *i = 1, 2, ...*, the price <img src="https://render.githubusercontent.com/render/math?math=p_i"> in dollars that Serling Enterprises charges for a rod of length *i* inches.
-   - Rod lengths are ***always*** and **`integral number of inches`**.
+   - Rod lengths are ***always*** an **`integral number of inches`**.
 
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fEs9DNvubSqjeUivB3IOrBEYFGvJvplk1cBlUAyb4KDT_QKy4KoQm_ZmW0wzR0kBuoEzBtFMcGm7PgiLGRnqZXQQT5j_f4-RNiExvEYEEHYHe-5_dSoHeiP_ZAkGG-DL9-itXwSBKMCF3q6ccyXgSM=w904-h196-no?authuser=0)
 - **Rod cutting problem:**
@@ -44,6 +44,8 @@
 - We can cut up a rod of length *n* in <img src="https://render.githubusercontent.com/render/math?math=2^{n - 1}"> different ways.
 - We denote a decomposition into pieces using **`ordinary additive notation`**, so that 7 =  2 + 2 + 3 indicates that a rod of length 7 is cut into three pieces.
    - Two of length 2 and one of length 3.
+***
+	A few observations
 - If an optimal solution cuts the rod into ***k*** pieces, for some ***1<=k<=n***, then an optimal decomposition 
 
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3csTCncn6grfVXMwVQePXoaGqoOjOXtp-_U5eck8oz2fjhVP8oEUsdd_AlIiRF42Dahe3EUCoVBc6U-IREVq9m0ufeDlIq0nhj0YvbM2eiUb2UHISRxzlQSla4gft8vZnWFLfMuEqDS_ybEa_1fDXxC=w225-h51-no?authuser=0)\
@@ -54,3 +56,80 @@ of the rod into pieces of lengths <img src="https://render.githubusercontent.com
 - For our sample problem, we can determine the optimal revenue figure <img src="https://render.githubusercontent.com/render/math?math=r_1, r_2, ..., r_10"> by inspection, with the corresponding optimal decompositions.
 
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dojkVc5aS3_oe02Yja5ZeaNCUhr0D5E0WgQvJaeije3Y7h9ff67U4KYpyqrMmhRFPd0roWFnvpCLstRhXFY3j0P8ZVxrvgaeTXG7zoHOLqDD0X6laDi3O0Xjs-PtbGqtqNgKWcvTVrrVZX6MLJGggA=w560-h274-no?authuser=0)
+- More generally, we can frame the values <img src="https://render.githubusercontent.com/render/math?math=r_n"> for n >= 1 in terms of **`optimal revenues`** from shorter rods:
+
+![enter image description here](https://lh3.googleusercontent.com/db1SVkBQxSkiA-MhXmdyiu_o_pfcPMaTs8lapPQ3oRbTqW8t2WKdkDCCGYTfY3xa6asZbB7u0mPV)
+- The `first argument`, <img src="https://render.githubusercontent.com/render/math?math=p_n">, corresponds to making `no cuts at all` and selling the rod of length ***n*** as is.
+- The `other n - 1` arguments to max correspond to the **`maximum revenue`** obtained by making an **`initial cut`** of the rod into **`two pieces`** of `size i` and `n - i` for each `i = 1, 2, ..., n - 1`.    
+    - And then optimally cutting up those pieces further, obtaining revenues <img src="https://render.githubusercontent.com/render/math?math=r_i"> and <img src="https://render.githubusercontent.com/render/math?math=r_{n - i}">.
+> Since we don't know ahead of time which value of *i* optimizes revenue, we have to consider ***all possible values*** for ***i*** and pick the one that maximizes the revenue.
+> > We also have the option of picking no ***i*** at all if we can obtain more revenue by selling the rod uncut.
+***
+	More observations
+- Note that to solve the original problem of size ***n***, we solve <u>smaller problems</u> of the <u>same type</u>, but of <u>smaller sizes</u>.
+- Once we make the first cut, we may consider the two pieces as **independent instances** of the rod-cutting problem.
+- The **overall optimal solution** incorporates **optimal solutions**  to the two related subproblems, maximizing revenue from each of those two subproblems.
+> We say that the rod-cutting problems exhibits **`optimal substructure`**: 
+> - Optimal solutions to a problem incorporate optimal solutions to related subproblems, which we may solve <u>independently</u>.
+- In a related, but slightly simpler, way to arrange a **<u>recursive structure</u>** for the rod-cutting problem, we view a **<u>decomposition</u>** as consisting of:
+    1. A first piece of length ***i*** cut off the left-hand end.
+    2. And then a right-hand remainder of length ***n - i***.
+- Only the `remainder`, and *not* the *first piece*, may be `further divided`.
+- We may view every decomposition of a length-*n* rod in this way:
+   1. As a first piece.
+   2. Followed by some decomposition of the remainder.
+
+> When doing so, we can couch the `solution with no cuts` at all as saying that the first piece has size `i = n` and revenue <img src="https://render.githubusercontent.com/render/math?math=p_n"> and that the remainder has size 0 with corresponding revenue <img src="https://render.githubusercontent.com/render/math?math=r_0"> = 0.
+> - We thus obtain the following simpler version of equation (15.1):
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eBQEYv_0d03MRh9qHgp1emS2K7CAyEXbCY2qtDd-vmiP2zfxowk6UssWRaIopqA_YACTuvQfdvHx-g6hUHyJh97wGlPf4vH9UbRj57ao8L5xCvuvd6OaxMghtMdjjv5Ln8nDgM2rDXuEVfdlHYm4iz=w988-h94-no?authuser=0)
+- In this formulation, an optimal solution embodies the solution to ***only one*** related subproblem-the- `remainder` -rather than two.
+
+#### Recursive top-down implementation
+- The following procedure implements the computation implicit in **equation (15.2)** in a straightforward, top down, recursive manner.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3ei79fUFpnxu1zMfL_mh_kYnP-1nbGPhSTnJEAdqovST1O3Z5Rbnd9bf3n5Gs9MywUEgBxq0nGlylk2Q5-s2NWEfgAp01EMyqCFYTdnpTPlMh9hfSWqbOPbbdhxYE8zfh2fCUlzGz-8EiDptulROo1F=w665-h252-no?authuser=0)
+> **Input:**  Procedure **CUT-ROD** takes as input an array `p[1..n]` of prices and an `integer n`.
+
+> **Output:** It returns the maximum revenue possible for a rod of length ***n***.
+
+> **Base case:** If n = 0, no revenue is possible, and so **CUT-ROD** returns 0 in **`line 2`**. 
+- **`Line 3`** initializes the maximum revenue *q* to <img src="https://render.githubusercontent.com/render/math?math=-\inf">, so that the for loop in **`lines 4-5`** correctly computes <img src="https://render.githubusercontent.com/render/math?math=q = max_{1 <= i <= n}(q, p_i %2B CUT_ROD(p, n - i)">;
+- **`Line 6`** then returns this value.
+***
+	Time
+> If you were to code up CUT_ROD in your favorite programming language and run it on your computer, you would find that once the `input size` becomes `moderately large`, you program would take a <u>long time to run</u>.
+- For **n = 40**, you would find that your program takes `at least several minutes`, and most likely `more than an hour`.
+  - In fact, you would find that each time you increase ***n*** by ***1***, your program's running time would <u>approximately double</u>.
+
+> Why is **CUT_ROD** is so inefficient?
+> > The problem is that **CUT_ROD** calls itself `recursively` over and over again with the <u>`same parameter values`</u>.
+> - It solves the same problems repeatedly.
+- To analyze the `running time` of **CUT_ROD**,    
+   - Let **T(n)** denote the <u>total number of calls</u> made to **CUT_ROD** when called with its second parameter equal to n.
+   - This expression equals the `number of nodes` in a `subtree` whose `root` is labeled **n** in the **`recursion tree`**.
+   - The count includes the initial call at its root.
+   - Thus, T(0) = 1.
+   - And  <img src="https://render.githubusercontent.com/render/math?math=T(n) = 1 %2B \sum_{j = 0}^{n - 1}T(n)">.
+   - The initial 1 is for the call at the root.
+   - The term **T(j)** counts the number of calls (including recursive calls) due to the call **CUT-ROD(p, n - i)**, where j = n - 1.\
+&nbsp;
+- **Conclusion:** 
+   - <img src="https://render.githubusercontent.com/render/math?math=T(n) = 2 ^ n">.
+   - And so the running time is exponential in n.
+> In retrospect, this exponential running time is not surprising.
+> > **CUT-ROD** explicitly considers all the <img src="https://render.githubusercontent.com/render/math?math=2^{n-1}"> possible ways of cutting up a rod of length *n*.
+> - The tree of recursive calls has <img src="https://render.githubusercontent.com/render/math?math=2^{n-1}"> **`leaves`**, one for each possible way of cutting up the rod.
+> - The labels on the simple path from the root to a leaf give the sizes of each remaining right-hand piece before making each cut.
+>     - That is, the labels give the corresponding cut points, measured from right hand end of the rod.
+
+### Using dynamic programming for optimal rod cutting
+> Having observed that a naive recursion solution is inefficient because it solves the same subproblems repeatedly, we arrange for each subproblem to be solved ***only once***, saving its solution.
+> - If we need to refer to this subproblem's solution again later, we can just `look it up` rather than `recompute it`.
+
+- Dynamic programming thus uses **`additional memory`** to save **`computation time`**.
+   - It serves as an example of ***time-memory tradeoff***.
+   - The savings may be dramatic: an <u>exponential time solution</u> may be transformed into a <u>polynomial time solution</u>..
+   - A dynamic programming approach runs in polynomial time when:
+       - The `number of distinct subproblems` involved is polynomial in the input size.
+       - We can solve each such subproblem in polynomial time.
