@@ -58,7 +58,7 @@ of the rod into pieces of lengths <img src="https://render.githubusercontent.com
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dojkVc5aS3_oe02Yja5ZeaNCUhr0D5E0WgQvJaeije3Y7h9ff67U4KYpyqrMmhRFPd0roWFnvpCLstRhXFY3j0P8ZVxrvgaeTXG7zoHOLqDD0X6laDi3O0Xjs-PtbGqtqNgKWcvTVrrVZX6MLJGggA=w560-h274-no?authuser=0)
 - More generally, we can frame the values <img src="https://render.githubusercontent.com/render/math?math=r_n"> for n >= 1 in terms of **`optimal revenues`** from shorter rods:
 
-![enter image description here](https://lh3.googleusercontent.com/db1SVkBQxSkiA-MhXmdyiu_o_pfcPMaTs8lapPQ3oRbTqW8t2WKdkDCCGYTfY3xa6asZbB7u0mPV)
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cTA7hOLHTI4D5rE1nNeupKF8ChHlEwaUvx6MOPoKBaQ2H9OaDCn8FsCHCjLtLsYDj1EExOWaivJdFLlTe_5DMN2blNhcUPP6I-JVhEfvHTGItQ_A8odtQHZf0KxbUn5B8pUqUnlXMtPEmJj6fLe398=w757-h45-no?authuser=0)
 - The `first argument`, <img src="https://render.githubusercontent.com/render/math?math=p_n">, corresponds to making `no cuts at all` and selling the rod of length ***n*** as is.
 - The `other n - 1` arguments to max correspond to the **`maximum revenue`** obtained by making an **`initial cut`** of the rod into **`two pieces`** of `size i` and `n - i` for each `i = 1, 2, ..., n - 1`.    
     - And then optimally cutting up those pieces further, obtaining revenues <img src="https://render.githubusercontent.com/render/math?math=r_i"> and <img src="https://render.githubusercontent.com/render/math?math=r_{n - i}">.
