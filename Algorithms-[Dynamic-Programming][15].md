@@ -208,6 +208,8 @@ of the rod into pieces of lengths <img src="https://render.githubusercontent.com
   - Thus, the **`total number of iterations`** of this **for loop**, over all recursive calls of **MEMOIZED-CUT-ROD**, forms an `arithmetic series`, giving a total of <img src="https://render.githubusercontent.com/render/math?math=\Theta(n^2)"> iterations.
 
 ### Subproblems graphs
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3e6dHeYYuEeslTZ0tx8jZBdj7KpWtGNPUHfaLH5SEIcqgXCwDXt0jCrm81GDN09Sauz6AM4OJlPKy0A7spq3Fta_iuG5HiPQz-zIpR-6iFBs704EbX8x9vuANi4j1lEf122TiqLnkZnJNNoQP6gRqr_=w856-h438-no?authuser=0)
+
 > When we think of a dynamic programming problem, we should understand
 >    - The set of subproblems involved.
 >    - How subproblems depend on each other.
@@ -266,3 +268,85 @@ of the rod into pieces of lengths <img src="https://render.githubusercontent.com
 - But a call to n = 7 would:
    - Print the cuts 1 and 6\
    corresponding to the first optimal decomposition for <img src="https://render.githubusercontent.com/render/math?math=r_7"> given earlier.
+
+## 15.2 Elements of Dynamic Programming
+> Although we have just worked through two examples of the dynamic-programming method, you might still be wondering just when the method applies.
+- From an engineering perspective, when should we look for a dynamic-programming solution to a problem?
+
+### Optimal Substructure
+- The <u>first step</u> in solving an **optimization problem** by dynamic programming is to **`characterize`** the **`structure`** of an **`optimal solution`**.
+- Recall that a problem exhibits ***optimal substructure*** if an `optimal solution` to the `problem` contains within it `optimal solutions` to `subproblems`.
+> Whenever a problem exhibits optimal substructure, we have a `good clue` that dynamic programming might apply.
+> - Consequently, we must take care to ensure that the range of subproblems we consider includes those used in an optimal solution.
+- In **Section 15.1**, 
+   - We observed that the optimal way of cutting up a rod of length ***n*** (if we may any cuts at all) involves:
+      - Optimally cutting up the two pieces resulting from the first cut.
+***
+	You will find yourself following a common pattern in discovering optimal substructure:
+1. You show that a solution to the problem consists of making a ***choice***:
+   - **Such as:**
+      - Choosing an initial cut in a rod.
+     - Choosing an index at which to split the matrix chain.
+   - Making this choice leaves one or more subproblems to be solved.
+2. You suppose that for a given problem, you are given the choice that leads to an optimal solution.
+   - You do not concern yourself yet with how to determine this choice.
+   - You just assume that it has been given you.
+3. Given this choice, you determine which subproblems ensue and how to best characterize the resulting space of subproblems.
+4. You show that the solutions to the subproblems used within an optimal solution to the problem must themselves by optimal by using a **"cut-and-paste"** technique.
+   - You do so by **`supposing`** that each of the **`subproblem solutions`** is **`not optimal`** and then **`deriving a contradiction`**.
+   - In particular, 
+       - By ***"cutting out"*** the nonoptimal solution to each subproblem.
+       - And ***"pasting in"*** the optimal one, 
+       - You show that you can get a better solution to the original problem,
+       - thus contradicting your supposition that you already had an optimal solution.
+       > If an optimal solution gives rise to more than one subproblem, they are typically so similar that you can modify the cut-and-paste argument for one to apply to the others with little effort.
+***
+	Space of subproblems
+- A good rule of thumb says to try to keep the space `as simple as possible`.
+   - And then `expand` it as `necessary`.
+- For example, the space of subproblems that we considered for the rod-cutting problem contained the problems of optimally cutting up a rod length ***i*** for each size ***i***.
+
+> Optimal substructure varies across problem domains in two ways:
+>   1. How many subproblems an optimal solution to the original problem uses.
+>   2. How many choices we have in determining which subproblem(s) to use in an optimal solution.
+- In the rod-cutting problem, an optimal solution for cutting up a rod of ***size n*** uses ***just one subproblem (of size n - i).***
+   - But we must consider ***n*** choices for ***i*** in order to determine which one yields an optimal solution.
+***
+	Running time of a dynamic-programming algorithm
+- It depends on the **product** of **two factors**:
+   - The number of subproblems overall.
+   - How many choices we look at for each subproblem.
+- In rod cutting, we had:
+   - <img src="https://render.githubusercontent.com/render/math?math=\Theta(n)">  subproblems overall.
+   - And ***at most n*** choices to examine for each.
+   - Yielding an <img src="https://render.githubusercontent.com/render/math?math=O(n^2)"> running time.\
+&nbsp;
+- Usually, the subproblem graph gives an alternative way to perform the same analysis.
+   - Each vertex corresponds to a subproblem.
+   - The choices for a subproblem are the edges incident to that subproblem.
+> Recall that in rod-cutting, the subproblem graph had ***n*** vertices and at most ***n*** edges per vertex, yielding an <img src="https://render.githubusercontent.com/render/math?math=O(n^2)"> running time.
+
+
+## 15.4 Longest Common Subsequence
+> Biological application often need to *compare* the **DNA** of two (or more) **different organisms**.
+- A **`strand of DNA`** consists of a `string` of `molecules` called ***bases***, where the possible bases are:
+   - Adenine.
+   - Guanine.
+   - Cytosine.
+   - Thymine.
+- Representing each of these bases by its initial letter, we can express a strand of DNA as a string over the finite set **`{A, C, G, T}`** .
+- For example, the DNA of one organism may be:
+  - **S1 = ACCGGTCGAGTGCGCGGAAGCCGGCCGAA**.
+  - **S2 =  GTCGTTCGGAATGCCGTTGCTCTGTAAA**.
+>**Purpose:** One reason to compare two strands of DNA is to determine how "similar" the two strands are.
+>    - As some measure of how <u>closely related</u> the two organisms are.
+- **Similarity 1:** For example, we can say that two DNA strands are similar if one is a **<u>substring of the other</u>**.
+   - In our example, neither <img src="https://render.githubusercontent.com/render/math?math=S_1"> nor <img src="https://render.githubusercontent.com/render/math?math=S_2"> is a substring of the other.
+- **Similarity 2:** Alternatively, we could say that two strands are similar if the `number of changes` needed to turn `one` into the `other` is `small`.
+- **Similarity 3:** By finding a strand <img src="https://render.githubusercontent.com/render/math?math=S_3"> in which the bases in <img src="https://render.githubusercontent.com/render/math?math=S_3"> appear in each of <img src="https://render.githubusercontent.com/render/math?math=S_1"> and <img src="https://render.githubusercontent.com/render/math?math=S_2">.
+   - These bases must appear in the ***same order***.
+   - But not necessarily ***consecutively***.
+   - The `longer` the strand <img src="https://render.githubusercontent.com/render/math?math=S_3"> we can find, the more similar <img src="https://render.githubusercontent.com/render/math?math=S_1"> and <img src="https://render.githubusercontent.com/render/math?math=S_2"> are.
+   - In our example, the longest strand <img src="https://render.githubusercontent.com/render/math?math=S_3"> is **GTCGTCGGAAGCCGGCCGAA**.
+***
+	We formalize this notion of similarity as the longest-common-subsequence problem.
