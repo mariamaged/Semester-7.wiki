@@ -212,3 +212,57 @@ of the rod into pieces of lengths <img src="https://render.githubusercontent.com
 >    - The set of subproblems involved.
 >    - How subproblems depend on each other.
 >> ***The subproblem graph*** for the problem embodies this exact information.
+- **Figure 15.4** shows the subproblem graph for the `rod-cutting problem` with `n = 4`.
+   - It is a <u>directed graph</u>, containing <u>one vertex</u> for <u>each distinct subproblem</u>.
+   - The subproblem graph has a <u>directed edge</u> `from the vertex for subproblem x to the vertex for subproblem y` if:
+      - Determining an <u>optimal solution</u> for ***subproblem x*** involves directly considering an <u>optimal solution</u> for ***subproblem y***.
+      - For example, the sub-problem graph contains an edge from x to y if if a top-down recursive procedure for solving *x* directly calls itself to solve *y*.
+
+> We can think of the subproblem graph as a **`"reduced" or "collapsed"`** version of the `recursion tree` for the top-down recursion method.
+>    - In which we **coalesce** all nodes for the same subproblem into a `single vertex` and ***direct all edges from parent to child***.
+- The `bottom-up method for dynamic programming` considers the `vertices` of the `subproblem graph` in <u>such an order</u> that we solve the subproblems y adjacent to a given subproblem x **`before we solve subproblem x`**.
+> In a <u>bottom-up dynamic programming algorithm</u>, using the terminology in Chapter 22, we consider the vertices of the subproblem graph in an order that is:
+>    - **A "reverse topological" sort**.
+>    - **A "topological sort of the transpose"** of the subproblem graph.
+>    > In other words, no subproblem is considered until `all of the subproblems it depends upon` have been solved.
+
+>  In a <u>top-down dynamic programming algorithm</u>, using the terminology in the same chapter, we can view the top-down method (with memoization) for dynamic programming as:
+>    - **A "depth first search"** of the subproblem graph.
+***
+	Time analysis using the subproblem graph
+- The size of the subproblem graph ***G = (V, E)*** can help us determine the running time of the dynamic programming algorithm.
+- Since we solve *each subproblem just once*, the running time is the **sum** of **the times** needed to solve each subproblem.\
+&nbsp;
+- Typically, the ***time*** to compute the solution to a subproblem is ***proportional*** to the ***degree (number of outgoing edges)*** of the corresponding vertex in the in the subproblem graph.
+- The ***number of subproblems*** is ***equal*** to the ***number of vertices*** in the subproblem graph.
+
+> In the common case, the running time of dynamic programming is `linear` in the number of vertices and edges.
+
+#### Reconstructing a Solution
+- Our dynamic-programming solutions to the rod-cutting problem return the the value of an optimal solution, but they do not return an `actual solution`:
+   - A list of piece sizes.
+- We can extend the dynamic-programming approach to record not only the optimal value computed for each subproblem, but also a ***choice*** that led to the optimal value.
+> With this information, we can readily print an optimal solution.
+***
+> Here is an extended version of **BOTTOM-UP-CUT-ROD** that computes, for each rod size ***j***, 
+>   - Not only the maximum <img src="https://render.githubusercontent.com/render/math?math=r_j">, 
+>    - But also <img src="https://render.githubusercontent.com/render/math?math=s_j">, the optimal size of the first piece to cut off:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fWe-9PYp5QEM2ghe5FCYCXgo01CmkYlz8u7WhTY0p3Qpe0XVCi8VPwCsxhgt_eh-RJ0qevXdl54whljLT6eKRd351SSfMJuTsELgucJ8iSleqjsWLMgoHD1cgmxE0bi5jbMD0scDBh0wT8gfKIdkUO=w797-h364-no?authuser=0)
+- The procedure is similar to **BOTTOM-UP-CUT-ROD**, except that it:
+   - Creates the array ***s*** in **` line 1`**.
+   - It updates ***s[j]*** in **`line 8`** to hold the optimal size ***i*** of the first piece to cut off when solving a subproblem of size ***j***.\
+&nbsp;
+- The following procedure takes a price table ***p*** and a rod size ***n***, 
+   - And it calls **EXTENDED-BOTTOM-UP-CUT-ROD** to compute the array **s[1..n]** of optimal first-piece sizes.
+   - Then prints the complete list of piece sizes in an optimal decomposition of a rod of length ***n***.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3f-Zs8kl8-OIURyorjShT9bcsLt4pMxRh6lvcp6GJ0L7mkAg551X6R6KL4p4sC-6dy4qfbHC5CLPKIMVmRIpAlYs7fQ0_jhWfizSQiQWjYC2V1MyHlRbNXI0K2k-1biOAI2C7poQ3iZJ229XvCvfJJI=w804-h191-no?authuser=0)
+- In our rod-cutting example, the call **EXTENDED-BOTTOM-UP-CUT-ROD(p, 10)**  would return the following arrays:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3f5BInVFx4mi5DPyRd94WLpHndt7NTCVbAp7oPKhV2mZDuxtvv6R3HVSLT94_Y6QWfD0DaY-wbcnGMjWy2zm8Q6Oa4JuRVXPxrztES2bzNplC1rz3jnwlo1S2z7f-eVSY-JLcf5jG_lSC0O2v2poFvs=w832-h114-no?authuser=0)
+- A call to **PRINT-CUT-ROD-SOLUTION(p, 10)** would:
+  - Print just 10.
+- But a call to n = 7 would:
+   - Print the cuts 1 and 6\
+   corresponding to the first optimal decomposition for <img src="https://render.githubusercontent.com/render/math?math=r_7"> given earlier.
