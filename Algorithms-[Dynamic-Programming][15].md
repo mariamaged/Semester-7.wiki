@@ -453,3 +453,51 @@ of the rod into pieces of lengths <img src="https://render.githubusercontent.com
 >    -  <img src="https://render.githubusercontent.com/render/math?math=X_{i-1}"> and <img src="https://render.githubusercontent.com/render/math?math=Y_j">.
 - In the previous dynamic-programming algorithms we have examined - for **rod cutting** and **matrix-chain multiplication** - we `ruled out no subproblems` due to conditions in the problem.
 > Finding an LCS is not the only dynamic-programming algorithm that rules out subproblems based on conditions in the problem.
+
+### Step 3: Computing the Length of an LCS
+> Based on equation (15.9), we could easily write an **`exponential-time recursive algorithm`** to compute the length of an LCS of two sequences.
+- Since the LCS problem has <img src="https://render.githubusercontent.com/render/math?math=\Theta(mn)"> distinct subproblems, however, we can use dynamic programming to compute the solutions bottom up.
+##### *Procedure*
+- **Procedure LCS-LENGTH** takes two sequences
+   - <img src="https://render.githubusercontent.com/render/math?math=X = <x_1, x_2, ..., x_m>">.
+   - <img src="https://render.githubusercontent.com/render/math?math=Y = <y_1, y_2, ..., y_n>">.\
+   as inputs.
+- It stores the **c[i, j]** values in a table **c[0..m, 0..n]**.
+- It computes the entries in ***row-major order***. That is, the procedure:
+   - Fills in the first row of ***c*** from left to right.
+   - Then the second row.
+   - And so on.
+- The procedure maintains that tables **b[1..m][1..n]** to help us construct an optimal solution.
+   - Intuitively, **b[i, j]** points to the table entry corresponding to the optimal subproblem solution.
+- The procedure `returns` the ***c*** and ***b*** tables.
+   - **c[m, n]** contains the **`length`** of an **`LCS`** of *X* and *Y*.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fLTghZzCFn4cjgS0PPKrWNzN3off54XYAKCQ7_Bz_XXWI085sC2RhtxMoh1E4W3M9u1Pr7XKDtRlUcPBwFWcLr1rCCQwyz8_qN9fLYqIvWGA630E7URijDhMoWd71Opp7kkXmbFGEthZiKqLn1_wNR=w678-h428-no?authuser=0)
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3d-I5hbELRw-KZC-oyP8_EFU1u6gn8XUD-ZDAjUNQ44Yy8t5NeTNxMGpbnNni4z7HpqRE0LKpsxfs_TEWk1HAcFEHa9UCmNO8ayqfl4NcLj4I25yaeBFmiuVk2PiYcmWfIP_Po6iqwoUqS1ANo8S8Vd=w659-h509-no?authuser=0)
+
+> The running time of the procedure is <img src="https://render.githubusercontent.com/render/math?math=\Theta(mn)">, since <u>each table entry</u> takes <img src="https://render.githubusercontent.com/render/math?math=\Theta(1)"> time to compute.
+
+### Step 4: Constructing an LCS
+- The *b* table returned by **LCS-LENGTH** enables us to quickly construct an LCS of:
+  - <img src="https://render.githubusercontent.com/render/math?math=X = <x_1, x_2, ..., x_m>">.
+  - <img src="https://render.githubusercontent.com/render/math?math=Y = <y_1, y_2, ..., y_n>">.
+- We simply begin at **b[m ,n]** and trace through the table by `following the arrows`.
+   - Whenever we encounter a `diagonal one` in entry **[b, j]**, it implies that <img src="https://render.githubusercontent.com/render/math?math=x_i = y_j"> is an element of the LCS that LCS-LENGTH found.
+- With this method, we encounter the elements of this LCS is **`reverse order`**.
+> The following **recursive procedure** prints out an ***LCS*** of ***X*** and ***Y*** in the `proper, forward order`.
+> > The initial call is PRINT-LCS(b, X, X.length Y.length).
+
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3ePnTgJjOGkLdbowFYWd7fj2IMTZhWVdCURMLqzW6Yp0aTi3r0p_bpjwc6VOmV_b5eeKbjOxFCL37HLBl6BzRzPqWKjVmB_N8RY_r3LuYY2GMLYozh_qOxSqXnPMpqnFHW3rusnCUDiINM1zfhCBsT0=w644-h354-no?authuser=0)
+- For the *b* table in **Figure 15.8**, this procedure prints ***BCBA***.
+- The procedure takes <img src="https://render.githubusercontent.com/render/math?math=O(m %2B n)">, since it <u>decrements</u> at least  one of *i*  and *j* in each recursive call.
+
+### Improving the Code
+> Once you have developed an algorithm, you will often find that you can <u>improve</u> the `time` or `space` it uses.
+> - Some changes can:
+>     1. Simplify the code.
+>     2. Improve constant factors.
+>  - By otherwise yield **`no asymptotic improvement in performance`**.\
+> &nbsp;
+> - Others can yield **`substantial asymptotic savings in time and space`**.
