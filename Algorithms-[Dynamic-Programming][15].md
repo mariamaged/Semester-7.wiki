@@ -110,7 +110,7 @@ of the rod into pieces of lengths <img src="https://render.githubusercontent.com
    - This expression equals the `number of nodes` in a `subtree` whose `root` is labeled **n** in the **`recursion tree`**.
    - The count includes the initial call at its root.
    - Thus, T(0) = 1.
-   - And  <img src="https://render.githubusercontent.com/render/math?math=T(n) = 1 %2B \sum_{j = 0}^{n - 1}T(n)">.
+   - And  <img src="https://render.githubusercontent.com/render/math?math=T(n) = 1 %2B \sum_{j = 0}^{n - 1}T(j)">.
    - The initial 1 is for the call at the root.
    - The term **T(j)** counts the number of calls (including recursive calls) due to the call **CUT-ROD(p, n - i)**, where j = n - 1.\
 &nbsp;
@@ -133,3 +133,82 @@ of the rod into pieces of lengths <img src="https://render.githubusercontent.com
    - A dynamic programming approach runs in polynomial time when:
        - The `number of distinct subproblems` involved is polynomial in the input size.
        - We can solve each such subproblem in polynomial time.
+***
+	Approaches
+- The first approach is ***top-down memoization.***
+   - This is not a misspelling. 
+   - The word really is *memoization*, not *memorization*. 
+   - Memoization comes from **`memo,`** since the technique consists of **`recording a value`** so that we can look it up later.
+- In this approach, we write the procedure **`recursively`** in a **`natural manner`**.
+   - But modified to save the the result of each subproblem.
+   - Usually in an `array` or `hash table`.\
+   &nbsp;
+   - The procedure now first checks to see whether it has previously solved this subproblem.
+   - If so, it returns the saved value, saving further computation at this level.
+   - If not, the procedure computes the value in the usual manner.\
+   &nbsp;
+    -  We say that the recursive procedure has been ***memoized***.
+    -  It "remembers" what results it has computed previously.\
+&nbsp;
+- The second approach is the ***bottom-up method***.
+    - This approach typically depends on some `natural notion` of the `"size"` of a `subproblem`.
+    - Such that solving any particular subproblem <u>depends</u> only on solving **`"smaller" subproblems`**.\
+    &nbsp;
+    - We **sort** the subproblems by **size** and solve them in <u>size order</u>, smallest first.\
+    &nbsp;
+    - When solving a particular subproblem, we have already solved all of the smaller subproblems its solution depends on, and we have saved their solutions.
+    - We solve `each subproblem only once`, and when we first see it, we have already solved **all of its preqruisite subproblems**.
+***
+	Top-down vs bottom up
+- These two approaches yield algorithms with the `same asymptotic running time`.
+   - Except in **unusual circumstances** where the top-down approach does not actually recurse to examine all possible subproblems.\
+&nbsp;
+- The bottom-up approach often has `much better constant factors`, since it has `less overhead` for **procedure calls**.
+
+#### Top-down CUT-ROD Procedure, with memoization added:
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3c6Gv1zqrU-YvR7zP0-JZyicYNnQeDxqWmbnLy6GmIneTyJQ6-Ol_Q9LhgGpgycCyyQVgBC3tyNDWiLNd-Lr68PSTDLmwjchYzaHMbiQ1b8su7Je3XZgOpHvrcLeTc02T9LgY0yATstFcq3sFmagepr=w680-h222-no?authuser=0)
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cdtVyDgotN_-lynPBUxtlit1rGuSeRiZ2e5QKKrmmWN169CySBhoYfeoE1M9qk9rW981UB4gQPUegMHt6ef2-WV6NWPtaEA6QZZfoh07jLsKV6DxqDoAyrSS09rTtT43_9-IL1SAHA4AURpaJm2t5n=w994-h389-no?authuser=0)
+- Here, the main procedure **MEMOIZED-CUT-ROD** initializes a new auxiliary array **`r[0..n]`** with the value  <img src="https://render.githubusercontent.com/render/math?math=-\infty">, a convenient choice with which to denote "unknown".
+   - Known revenue values are always nonnegative.
+- It then calls its helper routine, **MEMOIZED-CUT-ROD-AUX**.
+   - The procedure **MEMOIZED-CUT-ROD-AUX** is just the `memoized version` of our previous procedure, **CUT-ROD**.\
+   &nbsp;
+   - It first checks in **`line 1`** to see whether the desired value is already known and, if it is, then **`line 2`** returns it.\
+   &nbsp;
+   - Otherwise, **`lines 3-7`** compute the desired value *q* in the usual manner.
+   - **`Line 8`** saves it in **r[n]**.
+   - **`Line 9`** returns it.
+
+#### Bottom-up CUT-ROD procedure 
+- The bottom-up version is even simpler:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eHSyjBhF6e0fOFi73NQOdxe9TvvLVRBEn5uF4Cj5zrwiFamk_H1zRYqd3XMk4hgf5tEQg5ehI0STCSsGMEEKve_cjAkx5uIE5T10hPotOH82ddagRaxsAPM-HupmEF29G79aO2KE0Sm3w4yVYKFLpW=w923-h356-no?authuser=0)
+- For the bottom-up dynamic-programming approach, **BOTTOM-UP-CUT-ROD** uses the natural ordering of the subproblems:
+   - A subproblem of size ***i*** is **`"smaller"`** than a subproblem of size ***j*** if `i < j`.
+   - Thus, the procedure solves subproblems of sizes j = 0, 1, ..., n in that order.
+- **`Line 1`** of procedure **BOTTOM-UP-CUT-ROD** creates a new array r[0..n] in which to save the results of the subproblems.
+- **`Line 2`** initializes the array r[0] to 0, since a rod of length 0 earns no revenue.
+- **`Lines 3-6`** solve each subproblem of size ***j***, for j = 1, 2, ..., n, in order of increasing size.
+   - The approach used to solve a problem of a particular size ***j*** is the same as that used by **CUT-ROD**.
+      - Except that **`line 6`** now directly references array entry ***r[i - j]*** instead of making a `recursive call` to solve the subproblem of size ***j - i***.
+- **`Line 7`** saves in ***r[j]*** the solution to the subproblem of size ***j***.
+- **`Line 8`** finally returns ***r[n]*** which equals the optimal value <img src="https://render.githubusercontent.com/render/math?math=r_n">.
+***
+	Time analysis again
+- The bottom-up and top-down versions have the **same asymptotic running time**.\
+&nbsp;
+- The running time of procedure **BOTTOM-UP-CUT-ROD** is <img src="https://render.githubusercontent.com/render/math?math=\Theta(n^2)">, due to the `doubly-nested loop structure`.
+   - The **`number of iterations`** of its **inner for loop**, in **`lines 5-6`**, forms an <u>arithmetic series</u>.\
+&nbsp;
+- The running time of its top-down counterpart, **MEMOIZED-CUT-ROD**, is also <img src="https://render.githubusercontent.com/render/math?math=\Theta(n^2)">, although this running time may be a little harder to see.
+  - Because a recursive call to solve a previously solved subproblem returns immediately, **MEMOIZED-CUT-ROD** solves `each subproblem just once`.
+  - It solves subproblems for sizes 0, 1, ..., n.
+  - To solve a subproblem of size ***n***, the **for loop** of **`lines 6 - 7`** iterates ***n times***.
+  - Thus, the **`total number of iterations`** of this **for loop**, over all recursive calls of **MEMOIZED-CUT-ROD**, forms an `arithmetic series`, giving a total of <img src="https://render.githubusercontent.com/render/math?math=\Theta(n^2)"> iterations.
+
+### Subproblems graphs
+> When we think of a dynamic programming problem, we should understand
+>    - The set of subproblems involved.
+>    - How subproblems depend on each other.
+>> ***The subproblem graph*** for the problem embodies this exact information.
