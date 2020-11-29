@@ -350,3 +350,106 @@ of the rod into pieces of lengths <img src="https://render.githubusercontent.com
    - In our example, the longest strand <img src="https://render.githubusercontent.com/render/math?math=S_3"> is **GTCGTCGGAAGCCGGCCGAA**.
 ***
 	We formalize this notion of similarity as the longest-common-subsequence problem.
+- A subsequence of a given sequence is just the **given sequence** with **`zero`** or **`more`** elements **`left out`**.
+- Formally,
+   -  Given a sequence <img src="https://render.githubusercontent.com/render/math?math=X = <x_1, x_2, ..., x_m>">.
+   - Another sequence <img src="https://render.githubusercontent.com/render/math?math=Z = <z_1, z_2, ...., z_k"> is a ***subsequence*** of **X**
+   - If there exists a `strictly increasing sequence` <img src="https://render.githubusercontent.com/render/math?math=<i_1, i_2, ..., i_k"> of indices of **X** such that
+   - For all j = 1, 2, ..., k, we have x_ij = z_j.
+- For example, <img src="https://render.githubusercontent.com/render/math?math=Z = <B, C, D, B>"> is a subsequence of <img src="https://render.githubusercontent.com/render/math?math=X = <A, B, C, B, D, A, B>">.
+   - With corresponding index sequence <img src="https://render.githubusercontent.com/render/math?math=<2, 3, 5, 7>">.
+***
+	The problem formally defined
+- Given two subsequences **X** and **Y**, we say that a subsequence **Z** is a **`common subsequence`**  of **X** and **Y** if **Z** is a `subsequence of both X and Y`.
+- **For example,**
+   - If <img src="https://render.githubusercontent.com/render/math?math=X = <A, B, C, B, D, A, B>">.
+   - And <img src="https://render.githubusercontent.com/render/math?math=Y = <B, D, C, A, B, A>"> .
+   - The sequence <img src="https://render.githubusercontent.com/render/math?math=<B, C, A>"> is a common subsequence of both **X** and **Y**.
+   - The sequence <img src="https://render.githubusercontent.com/render/math?math=<B, C, A>"> is not a ***longest common subsequence (LCS)*** of **X** and **Y**, however, since it has length `3`.
+   - And the sequence  The sequence <img src="https://render.githubusercontent.com/render/math?math=<B, C, B, A>">, which is also common to both **X** and **Y**, has length `4`. 
+
+### Step 1: Characterizing a longest common subsequence 
+> In a **brute force approach** to solve the LCS problem, 
+>    1. We would enumerate all subsequences of **X**.
+>    2. Check each subsequence to see whether it is also a subsequence of Y.
+>    3. Keeping track of the longest subsequence we find.
+- Each subsequence of **X** corresponds to a `subset` of the `indices` **`{1, 2, ..., m}`** of **X**. 
+- Because **X** has <img src="https://render.githubusercontent.com/render/math?math=2^m"> subsequences, this approach requires **`exponential time`**, making it impractical for long sequences.
+> The LCS problem has an **optimal-substructure property**, however, as the following theorem shows.
+> > As we shall see, the natural classes of subproblems corresponds to **pairs of "prefixes"** of the two input sequences.
+> - To be precise, given a sequence <img src="https://render.githubusercontent.com/render/math?math=X = <x_1, x_2, ..., x_m>">.
+> - We define the *i*th prefix of **X**, for i = 0, 1, ..., m.
+> - As <img src="https://render.githubusercontent.com/render/math?math=X_i = <x_1, x_2, ..., x_i>">.
+> - For example, if <img src="https://render.githubusercontent.com/render/math?math=X = <A, B, C, B, D, A, B>">, then <img src="https://render.githubusercontent.com/render/math?math=X_4 = <A, B, C, B>"> and <img src="https://render.githubusercontent.com/render/math?math=X_0"> is the empty sequence.
+
+### Theorem 15.1 (Optimal Substructure of an LCS)
+- Let <img src="https://render.githubusercontent.com/render/math?math=X = <x_1, x_2, ..., x_m>">.
+- And <img src="https://render.githubusercontent.com/render/math?math=Y = <y_1, y_2, ..., y_n>"> be **sequences**.
+- Let <img src="https://render.githubusercontent.com/render/math?math=Z = <z_1, z_2, ..., z_k>"> be any LCS of ***X*** and ***Y***.
+1. If <img src="https://render.githubusercontent.com/render/math?math=x_m = y_n">, then <img src="https://render.githubusercontent.com/render/math?math=z_k = x_m = y_n"> and <img src="https://render.githubusercontent.com/render/math?math=Z_{k-1}"> is an LCS of <img src="https://render.githubusercontent.com/render/math?math=X_{m-1}"> and <img src="https://render.githubusercontent.com/render/math?math=Y_{n-1}">.
+2. If <img src="https://render.githubusercontent.com/render/math?math=x_m \neq y_n">, then <img src="https://render.githubusercontent.com/render/math?math=z_k \neq x_m"> implies that Z is an LCS of <img src="https://render.githubusercontent.com/render/math?math=X_{m-1}"> and <img src="https://render.githubusercontent.com/render/math?math=Y">.
+3. If <img src="https://render.githubusercontent.com/render/math?math=x_m \neq y_n">, then <img src="https://render.githubusercontent.com/render/math?math=z_k \neq y_n"> implies that Z is an LCS of <img src="https://render.githubusercontent.com/render/math?math=X"> and <img src="https://render.githubusercontent.com/render/math?math=Y_{n-1}">.
+
+#### *Proof*
+- **(1)** 
+   - If <img src="https://render.githubusercontent.com/render/math?math=z_k \neq x_m">, then we could append <img src="https://render.githubusercontent.com/render/math?math=x_m = y_n"> to Z.
+   - To obtain a common subsequence of *X* and *Y* of length **`k + 1`**.
+   - Contradicting the supposition that Z is a ***longest*** common subsequence of *X* and *Y*.
+   - Thus, we must have <img src="https://render.githubusercontent.com/render/math?math=x_m = y_n = z_k">.\
+   &nbsp;
+   - Now, the prefix <img src="https://render.githubusercontent.com/render/math?math=Z_{k-1}"> is a length-(k-1) common subsequence of <img src="https://render.githubusercontent.com/render/math?math=X_{m-1}"> and <img src="https://render.githubusercontent.com/render/math?math=Y_{n-1}">.
+   - We wish to show that it is an **LCS**.
+   - Suppose for the purpose of contradiction that there exists a common subsequence *W* of <img src="https://render.githubusercontent.com/render/math?math=X_{m-1}"> and <img src="https://render.githubusercontent.com/render/math?math=Y_{n-1}"> with length **greater than k - 1**.
+   - Then, appending <img src="https://render.githubusercontent.com/render/math?math=x_m = y_n"> to *W* produces a common subsequence of *X* and *Y* with length **greater than k**, which is a <u>contradiction</u>.
+- **(2)** 
+   - If <img src="https://render.githubusercontent.com/render/math?math=x_m \neq z_k">, then **Z** is a common subsequence of <img src="https://render.githubusercontent.com/render/math?math=X_{m-1}"> and Y.
+   - If there were a common subsequence *W* of <img src="https://render.githubusercontent.com/render/math?math=X_{m-1}"> and <img src="https://render.githubusercontent.com/render/math?math=Y"> with length **greater than k**, then *W* would also be a common subsequence of <img src="https://render.githubusercontent.com/render/math?math=X_m"> and <img src="https://render.githubusercontent.com/render/math?math=Y">.
+   - Contradicting the assumption that *Z* is an LCS of *X* and *Y*.
+- **(3)** The proof is symmetric to (2).
+
+> The way that theorem 15.1 characterizes longest common subsequences tells us that an LCS of two sequences contains within it:
+>   - An LCS of prefixes of the two sequences.
+>   > Thus, the LCS problem has an **optimal substructure** property.
+>   - A recursive solution also has the **overlapping-subproblems** property.
+
+### Step 2: A Recursive Solution
+#### Depending on Optimal Substructure
+> **Theorem 15.1** implies that we should examine *either* `one` or `two` <u>subproblems</u> when finding an LCS of:
+>    - <img src="https://render.githubusercontent.com/render/math?math=X = <x_1, x_2, ... , x_m>">.
+>    - <img src="https://render.githubusercontent.com/render/math?math=Y = <y_1, y_2, ..., y_n>">.
+- **Case 1:** <img src="https://render.githubusercontent.com/render/math?math=x_m = y_n"> -->
+   - We must find an LCS of <img src="https://render.githubusercontent.com/render/math?math=X_{m-1}"> and <img src="https://render.githubusercontent.com/render/math?math=Y_{n - 1}">.
+   - Appending <img src="https://render.githubusercontent.com/render/math?math=x_m = y_n"> to this LCS yields an LCS of ***X*** and ***Y***.
+- **Case 2:** <img src="https://render.githubusercontent.com/render/math?math=x_m \neq y_n"> -->
+   - Then we must solve two subproblems:\
+   &nbsp;
+   1. Finding an LCS of <img src="https://render.githubusercontent.com/render/math?math=X_{m-1}"> and <img src="https://render.githubusercontent.com/render/math?math=Y">
+   2. Finding an LCS of <img src="https://render.githubusercontent.com/render/math?math=X"> and <img src="https://render.githubusercontent.com/render/math?math=Y_{n-1}">.
+   - Whichever of these two LCSs is longer is an LCS of ***X*** and ***Y***.
+
+> Because these cases exhaust all possibilities, we known that one of the optimal subproblem solutions must appear within an LCS of ***X*** and ***Y***.
+#### Depending on Overlapping Subproblems
+> We can readily see the overlapping-subproblems property in the LCS problem.
+- To find an LCS of ***X*** and ***Y***, 
+   - We may need to find the LCSs of <img src="https://render.githubusercontent.com/render/math?math=X"> and <img src="https://render.githubusercontent.com/render/math?math=Y_{n-1}">.
+   - We may need to find the LCS of <img src="https://render.githubusercontent.com/render/math?math=X_{m - 1}"> and <img src="https://render.githubusercontent.com/render/math?math=Y">.
+- But each of these subproblems has the subsubproblem of finding an LCS of <img src="https://render.githubusercontent.com/render/math?math=X_{m - 1}"> and <img src="https://render.githubusercontent.com/render/math?math=Y_{n-1}">.
+- Many other subproblems share subsubproblems.
+
+#### Recurrence
+> As in the matrix-chain multiplication problem, our recursive solution to the LCS problem involves establishing a **recurrence** for the value of an optimal solution.
+- let us define **c[i, j]** to be the **`length`** of an LCS of the sequences <img src="https://render.githubusercontent.com/render/math?math=X_i"> and <img src="https://render.githubusercontent.com/render/math?math=Y_j">.
+- If either  i = 0 or j = 0 --> 
+    - One of the sequences has length 0.
+    - And so the LCS has length 0.
+- The optimal substructure of the LCS problem gives the **<u>recursive formula</u>**:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eekOhYPyR8wueLJoHZVpbq8pwDs4j0BldLVK8HOeSJUR01XT83MNgacRVgwOxLQFuolkaC2MAOKj6ssG1Wg6zV150J2b0VrcyGR7WwmiUKfHoFgxob-k-Tr02aPpCbENuQBRFRUGDQRqHssVqj-ZMh=w1005-h158-no?authuser=0)
+
+> Observe that in this recursive formulation, a **condition** in the problem **`restricts`** which **subproblems** we may consider.
+> - **Case 1:** When <img src="https://render.githubusercontent.com/render/math?math=X_{i-1}"> and <img src="https://render.githubusercontent.com/render/math?math=Y{j-1}">.
+> - **Case 2:** Otherwise, we instead consider the two subproblems of finding an LCS of:
+>    -  <img src="https://render.githubusercontent.com/render/math?math=X_i"> and <img src="https://render.githubusercontent.com/render/math?math=Y_{j - 1}">.
+>    -  <img src="https://render.githubusercontent.com/render/math?math=X_{i-1}"> and <img src="https://render.githubusercontent.com/render/math?math=Y_j">.
+- In the previous dynamic-programming algorithms we have examined - for **rod cutting** and **matrix-chain multiplication** - we `ruled out no subproblems` due to conditions in the problem.
+> Finding an LCS is not the only dynamic-programming algorithm that rules out subproblems based on conditions in the problem.
