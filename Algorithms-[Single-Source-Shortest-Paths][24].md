@@ -52,3 +52,59 @@
    - Although we can solve this problem by running a single-source algorithm ***`once for each vertex,`*** we usually can solve it faster.
    - Additionally, its structure is interesting in its own right.
 
+### Optimal Substructure of a Shortest Path
+> **Intuitively**, shortest-paths algorithms typically rely on the property that a shortest path between two vertices contains other shortest paths within it.
+
+- Recall that **optimal substructure** is one of the key indicators that (1) dynamic programming and the (2) greedy method might apply.
+
+#### *Lemma 24.1 (Subpaths of short paths are shortest paths)*
+- Given a weighted, directed graph G = (V, E) with weight function <img src="https://render.githubusercontent.com/render/math?math=w : E --> \mathbb{R}">.
+   - Let <img src="https://render.githubusercontent.com/render/math?math=p = <v_0, v_1, ..., v_k>"> be a shortest path from vertex <img src="https://render.githubusercontent.com/render/math?math=v_0"> to vertex <img src="https://render.githubusercontent.com/render/math?math=v_k">.
+   - For any ***i*** and ***j*** such that 0 <= i <= j <= k, 
+      - Let <img src="https://render.githubusercontent.com/render/math?math=p_{ij}= <v_i, v_{i+1}, ..., v_j>">.
+      - Be the subpath of p from vertex <img src="https://render.githubusercontent.com/render/math?math=v_i"> to vertex <img src="https://render.githubusercontent.com/render/math?math=v_j">.
+      - Then <img src="https://render.githubusercontent.com/render/math?math=p_{ij}"> is a shortest path from <img src="https://render.githubusercontent.com/render/math?math=v_i"> to <img src="https://render.githubusercontent.com/render/math?math=v_j">.
+
+#### *Proof*
+- If we decompose path ***p*** into 
+&nbsp;
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dFSmQQc7wdl6tuGer_1sAz9Pz0T3TKWsPeX0ydttzmoH998XsDmVwucWtHZw6DF1n4l7DFQPtzMTfK2FmdFfi3U1KqOk00bb5Cmln35Vy8ft9qrWdPUTXKxO1_dzHd4Z1GaFuGnZefcV0wvOvz3AAA=w246-h39-no?authuser=0)\
+then we have that <img src="https://render.githubusercontent.com/render/math?math=w(p) = w(p_{0i}) + w(p_{ij}) + w(p_{jk})">.
+- Now, assume that that there is a path <img src="https://render.githubusercontent.com/render/math?math=p_{ij}^'"> from <img src="https://render.githubusercontent.com/render/math?math=v_i"> to <img src="https://render.githubusercontent.com/render/math?math=v_j">  with weight <img src="https://render.githubusercontent.com/render/math?math=w(p_{ij}^') < w(p_{ij})">.
+- Then 
+&nbsp;
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3c9mH_BWY5NTtEbQW9JdBhTYo48iO60v6TEoik7kyYooCGPZsYG4Z1qjryLyWM5i7RvZMAvx-nuV2VO_iYHirYCnuWcKmeHA0YE8ncIM-Zd3r31bi1d06LfFpwxMInTASBtiMT048b6ESUUFPbxWvdf=w223-h50-no?authuser=0)\
+is a path from <img src="https://render.githubusercontent.com/render/math?math=v_0"> to <img src="https://render.githubusercontent.com/render/math?math=v_k"> whose weight <img src="https://render.githubusercontent.com/render/math?math=w(p_{0i} + w(p_{ij}^') + w(p_{jk})"> is less than w\(p\).\
+Which **<u>contradicts</u>** the assumption that ***p*** is the shortest path from <img src="https://render.githubusercontent.com/render/math?math=v_0"> to <img src="https://render.githubusercontent.com/render/math?math=v_k">.
+
+
+#### Negative-weight edges
+> Some instances of the single-source shortest paths may include edges whose **`weights are negative`**.
+- **Case 1:** If the graph G = (V, E) contains **`no negative-weight cycles`** reachable from the source ***s***, then for all <img src="https://render.githubusercontent.com/render/math?math=v \in V">, the shortest-path weight <img src="https://render.githubusercontent.com/render/math?math=\delta(s, v)"> remains <u>well-defined</u>.  
+   - Even if it has a negative value. 
+- **Case 2:** If the graph contains **`a negative-weight cycle`** reachable from *s*, however, shortest-path weights are <u>not well defined</u>.
+   - No path from ***s*** to a vertex on the cycle can be a shortest path.
+   - We can always find a path with `lower weight` by following the proposed "shortest" path.
+   - And then traversing the negative-weight cycle.
+   - If there is a negative-weight cycle on some path from *s* to *v, we define <img src="https://render.githubusercontent.com/render/math?math=\delta(s, v) = -\infty">.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3egfUKMIs5LXXZfQHNkSa4bqUOaQhK9sg7-iOkLxqoU5PjAsrYDClnuIdA-nqpSNirJY9ScuS_lq6DdjGqYsGVM7yYfdynlyRzU0DPmL7tYKtJCQXnFVR5UezxpNU4Mzn2FRKmEEMLcTcKPhevz48B9=w972-h514-no?authuser=0)
+- Because there is **`only one path`** from ***s*** to ***a*** (the path <s, a>), 
+   - We have <img src="https://render.githubusercontent.com/render/math?math=\delta(s, a) = 3">.
+- Similarly, there is **`only one path`** from ***s*** to ***b*** (the path <s, a, b>).
+  - And so <img src="https://render.githubusercontent.com/render/math?math=\delta(s, b) = 3 %2B (-4) = -1">.
+- There are **`infinitely many paths`** from ***s*** to ***c*** (the paths <s, c>, <s, c, d, c>, <s, c, d, c, d, c>, and so on).
+   - Because the cycle <c, d, c> has weight 6 + (-3) 3 >0.
+   - The shortest path ***s*** to ***c*** is <img src="https://render.githubusercontent.com/render/math?math=<s, c>">.
+   - With weight <img src="https://render.githubusercontent.com/render/math?math=\delta(s, c) = weight(s, c) = 5">.
+- Similarly, the shortest path from ***s*** to ***d*** is <s, d, c>, with weight <img src="https://render.githubusercontent.com/render/math?math=\delta(s, d) = weight(s, c) %2B weight(c, d) = 11">.
+- Analogously, there are **`infinitely many paths`** from ***s*** to ***e***: (the paths <s, e>, <s, e, f, e>, <s, e, f, e, f, e>, and so on.
+  - Because the cycle <e, f, e> has weight 3 + (-6) = - 3 < 0, however, there are `no shortest path from s to e`.
+  - By traversing the negative-weight cycle <e, f, e> arbitrarily many times, we can find paths from ***s*** to ***e*** with **`arbitrarily large negative weights`**, and so <img src="https://render.githubusercontent.com/render/math?math=\delta(s, e) = -\infty">.
+- Similarly, <img src="https://render.githubusercontent.com/render/math?math=\delta(s, g) = -\infty">.
+***
+	Which algorithms allow negative weights
+- Some short-path algorithms, such as **Dijkstra' algorithm**, assume that all edge weights in the input graph are **`nonnegative`**, as in the road map example. 
+- Others, such as the **Bellman-Ford algorithm**, allow negative-weight edges in the input graph.
+   - The produce a `correct answer` as long as no negative-weight cycles are reachable from the source.
+   - Typically, if there is such a negative-weight cycle, the algorithm can detect and report its existence.
