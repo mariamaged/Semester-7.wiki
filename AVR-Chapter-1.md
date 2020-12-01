@@ -6,7 +6,7 @@
 >     - **The other x86 microprocessors (8086, 80286, 80386, 80486)**.
 >     - **Motorola's Power PC**.
 
-![enter image description here](https://lh3.googleusercontent.com/ad-02CPiWmLcGtMTdnw6yX8yslXm3nGAVmZ2oarwvVfeRX72dWXKgMZ5Timsq6b8kgfPhAc27i3ZTUF7kq6q5pcqtmW0cv-9FlNDmRuMi-C7cb6l18s1NYkcyjPaEOTYEpv5b-1LRj_xLQncNvZ0osgxlLzVxlFIdfLE7Ig8oxGTQQbkigCtn0xqZJoBavjk_p2G3c9QDvEorDAh7vxDb-IDEd7HDaB8cxoQgdEZo67omfumYUGTMuTPorSEQcmJqfDdqdS31DNsG9sxXY5f5G9CCqk75emXDBWf3JwB-jwTFd9nzy7Ft2GYEfJ8w11U-UxqOaLajV8Q74KPvcw7yA53NTBezMzfxEv4XcvyJQ8Tc8MdB5Dh7f07jp-oXKwiqIfkQCkWiQU5JkQZ01b_InGeg8mriNykxxmN20VBSaJecj6cRrtYTLL0SBucTIjXgA2EUSUK9SAXKdNdy0_1hP1l7Bx07uLGM6vSTZ9Gd5-_uE_iY7rL2qAJHD0FtDzfAz3KDipb5QfAogBE1MQh_lTNG2PxAdha87GLP8Ru06grO8bH-HzAucdQJFNqLc4_quAKfeOHpTS7_1tvZXPOzK8AGTHu2iqM2U2uBzsiUn8K-p9EdtsSCWFrm8Qk0WaWIj4IcQs-1oMwGANVZNg7nc0NWyyQVXP8J1AaDGNIW9Ers953JqCYyd7smUY2=w628-h244-no?authuser=0)
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eFmfavbMFoTpLvKalhukgGI1IM9c7jHqKDL7HZs_OJzchvmJUIM4-ZRvitRsVBXz3TUxO_I47NQLI2Z0_So5DpXLVslBNNjxDn9UTCSfBnop9kZK1EZXUkjuez636R7PmOINYddA6uZ784ZkdoYPGO=w628-h244-no?authuser=0)
 > What is the difference between a microprocessor and a controller?
 ***
 	General purpose microprocessors
@@ -134,7 +134,7 @@
       - **`CAN`**.
       - **`USB`**.
 
-![enter image description here](https://lh3.googleusercontent.com/eXIpuF7cA4CdwmRHgjNu-inukSvKNHV1ymOiC3j555STbCbgJWgb2qBWkvdJO1Hhm3z4g5FyhUcH)
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dHLNml9sBZ6Yx5zasNrjxB4-QsfwwR1U1GvPojlbXH_pTMgjwK8DMQR0MvAX8jeSGs5iJSfb26i1smFQ6JuIC5kZ9EFWY9jhUJIIRB3aMK1MsLqgg8Vei-Rcnr4noa34fwmMl3xc9Bkexo00a0MBRw=w708-h478-no?authuser=0)
 #### *AVR microcontroller program ROM*
 - In microcontrollers, the ROM is used to store **`programs`** and for that reason is called ***program*** or ***code*** ROM.
 - Although the AVR has **`8M (megabytes)`** of program (code) ROM space, not all family members come with that much ROM installed.
