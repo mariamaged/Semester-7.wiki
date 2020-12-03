@@ -1,7 +1,7 @@
 # Microprocessors - Review of Memory Hierarchy 
 - The first section review the following 36 terms:
 
-![enter image description here](https://lh3.googleusercontent.com/zsrERhc6zNUVNFaG-09MajE_jgmxW5yL8YlRNVYflmecgboV93Ibnv3RGgXS8Jyb5Vp-cCbvR9Py)
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3ee9CV2-V7qZj_GxgeiNw69UGBsGyJKTCJraqdxDpUEPTDdTJuaOtSbVRVuYwBeb47KFHipxW2TzcuHRHJbHs8EjyVJENy-GhXGcsZipqNx2uR-DFbLbjxjV6LTbkPVZ-VETAsQfSvKWmF9-UhFAsXw=w881-h525-no?authuser=0)
 1. ***`Cache`*** is the name given to the highest or the first level of the memory hierarchy encountered once the `address leaves the processor`.
     - Since the principle of locality applies at many levels.
     -  And taking advantage of locality to improve performance is popular.
@@ -114,7 +114,7 @@
 - Some designers prefer measuring miss rate as ***misses per instruction*** rather than `misses per memory reference`.
 - These two are related:
 
-![enter image description here](https://lh3.googleusercontent.com/MA7_MLpzV-uLZmBv18koJq5p07jVivtwmpqRqLcuSI9OFUigSsLcDYLt3mlzQBPzJkIvhwgLI3G-)
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3d60q22_wGgF9oMctoP6kdanl5nxBSqXXP43PfI26M5nX-YK_nJHZXV8s7dMm8ISxUWNJfzllkwJ12mD50KaaIVsFOV9gkBTpU4ry_3blvzncuTSuqKLaubgffRGQFtmOXL7T6kQYktwMPEr6l1B2TR=w900-h100-no?authuser=0)
 - The latter formula is useful when you know the average number of memory accesses per instruction because it allows you to convert <u>miss rate</u> into <u>misses per instruction<u>.
 
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fb4D1qXZiIY8fTsZDmKbtTCnob2eVaCWFHxWd_pxl0fBbUeqOUXau47_PezCbtF4WruTWwE427dTe1CfnxtDgBr8aMabjFsSTuRJQG7fNWvkp_dG0TmJ1l_d7ZCfRzIKi8Uv95oWGYJkjFhYfu7k6F=w910-h97-no?authuser=0)
@@ -134,24 +134,31 @@
 	Answer
 - Recomputing the memory stall cycles:
 
-![enter image description here](https://lh3.googleusercontent.com/My-CK0p4Wcu0goE0oKPhE5Ovmow_YkkxiEsxsoTDPqgYJ7vjePAzEnF0VK9lS9HKTq-8pKD4uuZT)
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3c3nQ81A3LyAqYMWWjiYaea8D4jTaqMw767K46XM45k0VqVy23JfpNrEAZ58xSp3x7_clb8HlhAuE9liX7GHKoqjjOyR8xCHioE5XT3XCbgtlRbPI6UeDczier2lPm73GAe4WKxlx7Gal3OTM9T36aN=w973-h288-no?authuser=0)
 > We get the same answer as on page B-5, showing `equivalence` of the two equations.
 
-## Four Memory Hierarchy Equations
+## Four Memory Hierarchy Questions
 - We continue our introduction to caches by answering the four common questions for the first level of the memory hierarchy:
 
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cFlyh87qnyvUyM20nU6iioTbzYvJM02F1S4Zn9Au_AAWPlJpkSppT332EUg45jK3KA2DmXTDumeoOf69BXhWNIrXx6jjKx43KdPIpOBqrfwKV5KeW2xBWzhYqFpmqMviiTkg7q4uX47CkVjj3w-qz4=w913-h219-no?authuser=0)
 
 ### *Q1: Where can a Block Be Placed in a Cache*
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3caCY9pykaVkus-USaw-5PaVu-MMgea71GYuMLLsYkuJqtpgwFaAbyfNAcgFpCcfMMKBxlSMoAA2Oj6fNOIwMdDWenX8vEMtwASZ-rVJ7Wk42DTE-kC0uOf4DfSu6xO2aHeAtTxvaAxZgaZdVJd1kLC=w556-h527-no?authuser=0)
-> **Figure B.2** shows that the restrictions on where a block is placed creates three categories of cache organization:
+> **Figure B.2** shows that the restrictions on where a block is placed creates **`three categories`** of **`cache organization`**:
 1. ***Direct-mapped cache*** --> If each block has `only one place` it can appear in the cache.
      - The mapping is usually:
+   
     ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fqcf-VE0-V6-4IUbrpGw2nIF2uyZl9qCuAWW_dqckU_Njn-KIqiySoSPUJ94C01JR8Ws1N-jFjJUDZmkF_UZUsjianmbqqRmGRm_xNaqFqPxAfubnhTVRUSYA1C3d5J2LOrBADnQFqiLi30BC1f2Yu=w587-h53-no?authuser=0)
 2. ***Fully associative cache*** --> If a block can be placed anywhere in the cache.
 3. ***Set associative cache*** --> If a block can be placed in a restricted set of places in the cache.
    - A `set` is a `group of blocks` in the cache.
    - A block is first mapped into a set.
    - And then the block can be placed anywhere within that set.
+   - The set is usually chosen by ***bit selection***; that is, \
+   &nbsp;\
+   ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3feCGIiOZsbQStGUIpJgv2A2Ix3LFROs-qWkHoSN6LADNzkGU4ZqinCxbiCPxUw9W1z79budUpYT1EM3ztunmgZCLlRxQgNneM1J55WhEdmQXZBWiy4CnSI7doslYKG2oxVEgkkBXdJ4ilJLqM26ovJ=w657-h51-no?authuser=0)
+   - If there are ***n*** blocks in a set, the cache placement is called <u>n-way set associative</u>.\
+   &nbsp;
+   - The range of caches from direct-mapped to fully associative is really a continuum 
 
    
