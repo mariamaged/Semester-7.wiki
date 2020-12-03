@@ -1,0 +1,157 @@
+# Microprocessors - Review of Memory Hierarchy 
+- The first section review the following 36 terms:
+
+![enter image description here](https://lh3.googleusercontent.com/zsrERhc6zNUVNFaG-09MajE_jgmxW5yL8YlRNVYflmecgboV93Ibnv3RGgXS8Jyb5Vp-cCbvR9Py)
+1. ***`Cache`*** is the name given to the highest or the first level of the memory hierarchy encountered once the `address leaves the processor`.
+    - Since the principle of locality applies at many levels.
+    -  And taking advantage of locality to improve performance is popular.
+    - The term ***cache*** is now applied whenever `buffering` is employed to <u>reuse commonly occurring items</u>.\
+    &nbsp;
+    - **Examples:** 
+       - File caches.
+       - Name caches.
+       - So on.\
+ &nbsp;
+2. ***`Cache hit`*** --> when the processor finds a <u>requested data item</u> in the cache.
+3. ***`Cache miss`*** --> when the processor does not find a <u>data item it needs</u> in the cache.
+
+> A fixed-size collection of data containing the requested word, called a ***block*** or ***line run***, is retrieved from the main memory and placed into the cache.
+4. ***`Temporal locality`*** tells us we are <u>likely to need this word again</u> in the <u>near future</u>, so it is useful to place it in the cache where it can be accessed quickly.
+5. ***`Spacial locality,`*** because of it, there is a <u>high probability</u> that the other data in the block will be needed soon.
+***
+	Time required for cache miss
+- Depends on both the:
+   - Latency.
+   - Bandwidth.\
+   of the memory.
+- **Latency** determines the time to retrieve the `first word` of the block.
+- **Bandwidth** determines the time to retrieve the `rest of this block`.
+- A cache miss is handled by **`hardware`**.
+   - And causes processors using `in-order execution` to:
+     - Pause.
+     - Stall.\
+      until the data are available.
+    - With `out-of-order execution`, an instruction using the result must still wait.
+       - Other instructions may proceed during the miss.
+
+#### Cache Performance Review
+> One method to evaluate cache performance is to expand our processor execution time equation from **Chapter 1**.
+- **Memory stall cycles:** We now account for the `number of cycles` during which the `processor is stalled` waiting for memory access.
+- **Performance:** is then the <u>product</u> of the:
+   - Clock cycle time.
+   - Sum of the processor cycles and the memory stall cycles.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dOotPl4dtDZHC4j1tChnRdlhuzIqVBP6GO_GY9CgcBF3uxhhNdY9apW_q-y9H4G5nMtD2-Xv36gxi-bKiBIZEp6dpD5XEXSz8QeSNztOVqm7jpGvpAN4nft600oh8q0O1KFJeZ-Cwt5Zer6yD4ETMT=w862-h55-no?authuser=0)
+- This equation assumes that the CPU clock cycles include the time to handle a cache hit and that the processor is stalled during a cache miss.
+> Section B.2 reexamines this simplifying assumption.
+- The number of memory stall cycles depends on both:
+   1. The number of misses.
+   2. The cost per miss, which is called the ***miss penalty***.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fq7O02MDo4S6yNhm2hDEoit0nKBZxddv0v03S8VyM2rXfwuDHIYQM6BPIuVL_f8wsRrRrxdq7zHi4wVztSRtJ1YJYoEgks9dGVIdFIp8xZvEJ7S_FcnJxRe5jC-IdBofE0x1uxyLPhFXHvsqxxbW5o=w878-h180-no?authuser=0)
+> The advantages of the last form is that the components can be easily measured.
+- **Note 1:**
+   - We already know how to measure **`Instruction Count (IC)`**.
+   - For speculative processors, we only count instructions that commit.\
+   &nbsp;
+   - Measuring the number of memory references per instruction can be done in the same fashion.
+   - Every instruction requires an:
+     - Instruction access.
+     - It is easy to decide if it also requires a data access.
+- **Note 2:**
+   - We calculated miss penalty as an **`average`**, but we will use it below as a **`constant`**.
+   1. The memory behind the cache may be ***busy*** at the time of the miss because of:
+       - Prior memory requests.
+       - Memory refresh.
+   2. The number of clock cycles also varies at interfaces between different (1) clocks of the processor, bus, and memory.
+   - Thus, please remember that using a single number for miss penalty is a <u>simplification</u>.
+- **Note 3:** 
+   - The component ***miss rate*** is simply the fraction of cache accesses that result in a miss (i.e., number of accesses that miss divided by number of accesses.\
+   &nbsp;
+   - Miss rate can be measured with **`cache simulators`** that:
+        - Take an ***address trace*** of the instruction and data references.
+        - Simulate the cache behavior to determine which references hit and which miss.
+        - Then report the **`hit`** and **`miss`** **totals**.\
+     &nbsp;
+    - Many microprocessors today provide <u>hardware</u> to count the number of misses and memory references, which is a much easier and faster way to measure miss rate.
+
+> The formula above is an approximation since (1) **the miss rates** and (2) **miss penalties** are often different for `reads` and `writes`.
+> - Memory stall clock cycles could then be defined in terms of:
+>    - The number of memory accesses per instruction.
+>    - Miss penalty (in clock cycles) for reads and writes.
+>    - Miss rate for reads and writes.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3ec3JpTk0-Qp69C5Ci8t0YflEXU3coMowVpi_on9AEKS_moc4ntRXQ1IgAJvd6r8Tvdetqp76Y_1zLDUkCvdpxXciZPx0uVLgTL_qyCX3vxJdEcoCJtqCAA8AFE4lXJynQ7CF5rfHzhPULEjp-3Chzi=w985-h120-no?authuser=0)
+> The miss rate is one of the most important measures of cache design, but, as we will see in later sections, not the only measure.
+
+### Example
+- Assume we have a computer where the cycles per instruction (CPI) is **1** when all memory accesses hit in the cache.
+- The only data accesses are **loads** and **stores**, and these total ***50%*** of the instructions.
+- If:
+   1. `The miss penalty` --> 25 clock cycles.
+   2. `The miss rate` --> 2%.
+> How much faster would be the computer if all instructions were cache hits?
+***
+	Answer
+- First compute the performance for the computer that always hits:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3ftRL1g12wRIf9EEIEZwRYTxXvd3PsOEW5t2XiKhZLUmpi_tgSMzZqWe22PoF78Lc5mMThzVvBySPfQhl4cWjyjf01CvplWvWpu4KDasJ7P0gzYJDsowaGwYQba7InRw9F-LrndgqK6EH9XcceCS3ku=w894-h121-no?authuser=0)
+- Now for the computer with real cache, first we compute memory stall cycles:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eax30FlHBDYC5Y-xv7ZyUsM1KEJq6OkdWU0G9Trml--bUEfp-kS200tJeuAl--x9Ic4G21KrK8AF8D48Wa5S-x8Ultq226EbHQBZ-8guVgPeDR6zwPzp49KPTzN_uM2_cvqalhFDqF7uB6ul_rXHd-=w856-h149-no?authuser=0)
+- Where the middle term (1+0.5) represents:
+    - One instruction access.
+    - 0.5 data accesses per instruction.
+- The total performance is thus:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3e6TW9-M6qIGNNAKRE9FNOoj_6NRuT_AobSvQG10Xcq59Jd6qU5I7ZS3DA3flSJ9yDwXZ4KQwz2B4xABqmwAnEMRoquKHdB7Rr8eGLuc_yQVHLnwEqgxRWxMrOe3DPBjbFjp7vdfsbgQ7e1cuRP4Fgt=w937-h97-no?authuser=0)
+- The performance ratio is the **inverse** of the **execution times:**
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eng4Pj_jLaXXyxWIlkeO5QjqYqUoPyxEV2Te3jTO_YA785Tx7F-c1khRxE8K9JtTY9wrf3cdSFaIMNyh9NunsLWoVar4C2TTOFBuzFdx-QVyAEEMkWrJ1cuYIqmskGgUIbLkIby_MdYV6e1lTTM6Oz=w878-h121-no?authuser=0)
+
+> The computer with no cache misses is **1.75** times faster.
+***
+- Some designers prefer measuring miss rate as ***misses per instruction*** rather than `misses per memory reference`.
+- These two are related:
+
+![enter image description here](https://lh3.googleusercontent.com/MA7_MLpzV-uLZmBv18koJq5p07jVivtwmpqRqLcuSI9OFUigSsLcDYLt3mlzQBPzJkIvhwgLI3G-)
+- The latter formula is useful when you know the average number of memory accesses per instruction because it allows you to convert <u>miss rate</u> into <u>misses per instruction<u>.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fb4D1qXZiIY8fTsZDmKbtTCnob2eVaCWFHxWd_pxl0fBbUeqOUXau47_PezCbtF4WruTWwE427dTe1CfnxtDgBr8aMabjFsSTuRJQG7fNWvkp_dG0TmJ1l_d7ZCfRzIKi8Uv95oWGYJkjFhYfu7k6F=w910-h97-no?authuser=0)
+
+> By this way, misses per instruction are often reported as `misses per 100 instructions`to show **integer** instead of **fractions**.
+> - Thus, the answer above could also be expressed as `30 misses per 1000 instructions`.
+- **Advantage:** the advantage of misses per instruction is that it is <u>independent</u> of the <u>hardware implementation</u>.
+   - For example, <u>speculative processors</u> fetch about twice as many instructions as are actually committed.
+   - Which can ***`artificially reduce`*** the miss rate if measured as misses per memory reference rather than per instruction.
+- **Drawback:** misses per instruction is ***`architecture dependent.`***
+   - For example, the average number of memory accesses per instruction may very different for an **80x86** versus **MIPS**.
+
+### Example
+> To show equivalency between the two miss rate equations, let's redo the example above, this time assuming a miss rate per 1000 instructions of 30.
+> - What is memory stall time in terms of instruction count?
+***
+	Answer
+- Recomputing the memory stall cycles:
+
+![enter image description here](https://lh3.googleusercontent.com/My-CK0p4Wcu0goE0oKPhE5Ovmow_YkkxiEsxsoTDPqgYJ7vjePAzEnF0VK9lS9HKTq-8pKD4uuZT)
+> We get the same answer as on page B-5, showing `equivalence` of the two equations.
+
+## Four Memory Hierarchy Equations
+- We continue our introduction to caches by answering the four common questions for the first level of the memory hierarchy:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cFlyh87qnyvUyM20nU6iioTbzYvJM02F1S4Zn9Au_AAWPlJpkSppT332EUg45jK3KA2DmXTDumeoOf69BXhWNIrXx6jjKx43KdPIpOBqrfwKV5KeW2xBWzhYqFpmqMviiTkg7q4uX47CkVjj3w-qz4=w913-h219-no?authuser=0)
+
+### *Q1: Where can a Block Be Placed in a Cache*
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3caCY9pykaVkus-USaw-5PaVu-MMgea71GYuMLLsYkuJqtpgwFaAbyfNAcgFpCcfMMKBxlSMoAA2Oj6fNOIwMdDWenX8vEMtwASZ-rVJ7Wk42DTE-kC0uOf4DfSu6xO2aHeAtTxvaAxZgaZdVJd1kLC=w556-h527-no?authuser=0)
+> **Figure B.2** shows that the restrictions on where a block is placed creates three categories of cache organization:
+1. ***Direct-mapped cache*** --> If each block has `only one place` it can appear in the cache.
+     - The mapping is usually:
+    ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fqcf-VE0-V6-4IUbrpGw2nIF2uyZl9qCuAWW_dqckU_Njn-KIqiySoSPUJ94C01JR8Ws1N-jFjJUDZmkF_UZUsjianmbqqRmGRm_xNaqFqPxAfubnhTVRUSYA1C3d5J2LOrBADnQFqiLi30BC1f2Yu=w587-h53-no?authuser=0)
+2. ***Fully associative cache*** --> If a block can be placed anywhere in the cache.
+3. ***Set associative cache*** --> If a block can be placed in a restricted set of places in the cache.
+   - A `set` is a `group of blocks` in the cache.
+   - A block is first mapped into a set.
+   - And then the block can be placed anywhere within that set.
+
+   
