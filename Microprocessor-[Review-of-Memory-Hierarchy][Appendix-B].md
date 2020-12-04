@@ -324,3 +324,13 @@
 > As we will see, I/O and multiprocessors are fickle:
 >    - They want write-back for processor cache to reduce the memory traffic.
 >    - They want write-through to keep the cache consistent with lower levels of memory hierarchy.
+
+> When the processor must wait for writes to complete during **write-through**, the processor is said to ***write stall***.
+> - A common optimization technique to `reduce write stalls` is a ***write buffer***,
+>     - Which allows the processor to continue as soon as the data are written to the buffer.
+>     - Thereby ***overlapping*** <u>processor execution</u> with <u>memory updating</u>.\
+> &nbsp;
+> - As we will see shortly, write stalls can occur even with write buffers.
+- Since the data are not needed on a write, there are two options on a <u>write miss</u>:
+   1. ***`Write allocate:`*** --> 
+        - The block is allocated on a write miss 
