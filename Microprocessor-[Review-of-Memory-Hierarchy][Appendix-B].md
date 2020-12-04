@@ -159,6 +159,95 @@
    ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3feCGIiOZsbQStGUIpJgv2A2Ix3LFROs-qWkHoSN6LADNzkGU4ZqinCxbiCPxUw9W1z79budUpYT1EM3ztunmgZCLlRxQgNneM1J55WhEdmQXZBWiy4CnSI7doslYKG2oxVEgkkBXdJ4ilJLqM26ovJ=w657-h51-no?authuser=0)
    - If there are ***n*** blocks in a set, the cache placement is called <u>n-way set associative</u>.\
    &nbsp;
-   - The range of caches from direct-mapped to fully associative is really a continuum 
+   - The range of caches from direct-mapped to fully associative is really a continuum of levels of set associativity.
+   - **Direct mapped** --> is simply:
+       - One-way set associative.
+       - Having m sets.
+    - **Fully associative** --> is simply:
+       - m-way set associative.
+       - Having one set.
 
-   
+> **Note:** the vast majority of processor caches today are:
+>     1. Direct-mapped.
+>     2. Two-way set associative.
+>     3. Four-way set associative.\
+>     for reasons we will see shortly.
+
+### *Q2: How is a Block Found If It is in the Cache?*
+- Caches have an **address tag** on each **`block frame`** that gives the block address.
+    - The tag of every cache block that might contain the desired information is <u>checked</u> to see if it matches the block address from the processor.
+    - `As a rule`, all possible tags are searched in <u>parallel</u> because **`speed`** is **`critical`**.
+- There must be a way to know that a cache block **`does not have valid information`**.
+   - The most common procedure is to include a ***valid bit*** to the tag to say whether or not this entry contains a valid address.
+   - If the bit is `not set` --> there `cannot be a match on this address`.
+
+> Let's explore the relationship of a processor address to the cache.
+
+> **Figure B.3** shows how an address is divided.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cfCj2i-U6e3bTCytOd1Sa8Urp000weAm3dev6_U6dyEm5v98JvrkVzUQfhR7g2X1IA_UsXTDenLDghJrOTEMlXVqcnO9eYAK6OVi3zSqNxK39qehVuEGZZF7tmFI_srs7tqNlbW_mWJDBbPC4lavd0=w841-h252-no?authuser=0)
+- The first division is between the ***block address*** and the ***block offset***.
+   - The block frame address can be further divided into the ***tag field*** and the ***index field***.
+1. `The block offsetf field` --> selects the desired data from the block.
+2. `The index field` --> selects the set.
+3. `The tag field` --> is compared against it for a hit.
+> Although the comparison could be made on more of the address than the tag, there is no need because of the following:
+- The offset should not be used in the comparison,
+    -  Since the entire block is present or not.
+    - And hence all block offsets result in match by definition.
+-  Checking the **`index`** is <u>redundant</u>, 
+    - Since it was used to select the set to be checked.\
+    &nbsp;
+    - An address stored in set 0, for example, must have 0 in the index field or it couldn't be stored in set 0.
+    - Set 1 must have an index value of 1, and so on.\
+    &nbsp;
+    - This **<u>optimization</u>** saves **hardware** and **power** by reducing the width of memory size for the cache tag.
+
+> If the total cache size is kept the same,
+> - Increasing **associativity**.
+> - Increases the number of blocks per set.
+> - Thereby decreasing the size of the index.
+> - And increasing the size of the tag.
+> > That is, the tag-index boundary in **Figure B.3** moves to the `right` with `increasing associativity`, with the end point of fully associative caches having no index field.
+
+### *Q3: Which Block Should be Replaced on a Cache Miss?*
+> When a miss occurs, the **`cache controller`** must select a block to be replaced with the desired data.
+- A benefit of **direct-mapped placement** is that `hardware decisions` are `simplified`.
+  > In fact, so simple that there is no choice.
+  > - Only one block frame is checked for a hit, and only that block can be replaced.
+
+- With **fully associative** or **set associative placement**, there are many blocks to choose from on a miss.
+- There are three primary strategies employed for selecting which block to replace:
+1. ***`Random`*** -->
+   - To spread allocation uniformly, candidate blocks are randomly selected.
+   - Some systems <u>pseudorandom block numbers</u> to get `reproducible behavior`, which is particularly useful when `debugging hardware`.
+2. ***`Least Recently Used (LRU)`*** -->
+     - To reduce the chance of throwing out information that will be needed soon, <u>accesses to blocks are recorded</u>.
+     - Relying on the past to predict the future, the block replaced is the one that has been **unused** for the **longest time**.
+     - LRU replies on a `corollary` of `locality`:
+          > If recently used blocks are likely to be used again, then a good candidate for disposal is the least recently used block. 
+
+3. ***`First in, first out (FIFO)`*** -->
+   - Because LRU can be <u>complicated to calculate</u>, this `approximates` LRU by determining the ***oldest*** block rather than LRU.
+***
+	Differences between the three replacement techniques
+> A virtue of random replacement is that it is `simple` to `build` in `hardware`.
+- As the number of blocks to keep track of increases, LRU becomes **`increasingly expensive`** and is usually **`only approximated`**.
+- **A common approximation (often called pseudo-LRU):**
+   - Has a `set` of `bits` for each set in the cache.
+   - With each bit corresponding to a `single way` in the cache.
+   - <u>A way</u> --> is bank in set associative cache. There are four ways in four-way set associative cache.\
+   &nbsp;
+   - When a set is accessed, the `bit` corresponding to the way containing the desired block is `turned on`.
+   - If **all the bits** associated with a set are **turned on**, they are **`reset`** with the ***exception*** of the **`most recently turned on bit`**.
+   - When a block must be replaced, the processor chooses a block from the way whose bit is turned off.
+   - This approximates LRU, since the block that is replaced will not have been accessed since the last time that all blocks in the set were accessed. 
+
+> **Figure B.4** shows the difference in miss rates between:
+>    - LRU.
+>    - Random.
+>    - FIFO replacement.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dvDGhN__njXKWwv9tq80J5jDtt_Xe_F_C9pBDinayo6SdQDSiJ5fN9DwFzi45GQLg0kYTeNBdyTK7BdXzBqGOI782yyF71fR9-ZJCn0nhf61Z5tgRALOuXAo3fF0cTlgJ3FazhTCZ6wHIK_Y_eUY0m=w1006-h397-no?authuser=0)
+
+### *Q4: What Happens on a Write?*
