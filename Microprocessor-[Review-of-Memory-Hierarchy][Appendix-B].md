@@ -429,4 +429,81 @@ we have seen the other two terms before.
 
 > **Conclusion:**
 > - Thus, a **32KB unified cache** has `slightly lower effective miss rate` than **two 16KB caches**.
+- The **average memory access time formula** can be divided into:
+   - Instruction accesses.
+   - Data accesses.
 
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dKYNS67Vc763U0KmXMmjhsAgb3hBMnJoBO-WV1MvdirsBJi2-tTtCfK8fd-DLCm0JkIAK1qe3QCrLsUwi-tHbrWCFBs8q0SQxl6W0c0bJtauEew3l0PE78Pev0UQwsYsFsCXvD-SvOozGGfkLe8RMB=w804-h120-no?authuser=0)
+- Therefore, the time for each organization is:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eIzsm9L27IIiy0-4JS_3doxy2yAgMGiE1BR58ewquAb6zqGMqs0IbjnJb7_lGkuZvvzWEdcJIlENgUEUwJHcxox6_4fvOnF6-jBc9eLjSB_yZbJnblgPISy5jpTjvl-sJtHop-cxU90kG6VFNZAgIg=w790-h209-no?authuser=0)
+- **Note:** 
+   - Hence, the split caches in this example-which offer `two memory ports` per clock cycle, thereby avoiding the <u>structural hazard</u>- have a `better average memory access time` than the single-ported unified cache.
+   - ***Despite*** having a `worse effective miss rate`.
+
+## B.3 Six Basic Cache Optimizations
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eQUIuPGE4m1YRAo7ZpbThbMySQHvEANKe_NFSm5Gc5NzqxFkDhzglzPSemy_XrNysCzwxbw2mUamht-1uXdN3cTCFsuSQ78k4FVNbsHuxjpnTTpbyyhNdvFqpr4szACGF1IyE_VoM9KBNSjufDL45y=w746-h43-no?authuser=0)
+- Hence, we organize six cache optimizations into three categories:
+1. ***Reducing the miss rate*** --> 
+    - Larger block size.
+    - Larger cache size.
+    - Higher associativity.
+2. ***Reducing the miss penalty*** -->
+   - Multilevel caches.
+   - Giving reads priority over writes.
+3. ***Reducing the time to hit in the cache*** -->
+   - Avoiding address translation when indexing the cache.
+***
+	Miss rate
+- The classical approach to improving cache behavior is to `reduce miss rates`, and we present <u>three techniques</u> to do so.\
+&nbsp;
+- To gain better insights into the causes of misses, we first start with a **`model`** that sorts all misses into **`three categories`**:
+    - ***<u>Compulsory:</u>*** The very first access to a block *cannot* be in the cache.
+         - So the block must be brought into the cache.
+         - These are also called ***cold-start misses*** or ***first-references misses***.
+    - ***<u>Capacity</u>:*** If the cache cannot contain all blocks needed during execution of a program, 
+        - Capacity misses (in addition to compulsory misses) will occur because of blocks `being discarded` and `later retrieved`.
+    - ***<u>Conflict:</u>*** If the block placement strategy is set set associative or direct-mapped,
+        - Conflict misses (in addition to compulsory and capacity misses) will occur.
+        - Because a block may be `discarded` and `later retrieved` **`if too many blocks map to its set`**.
+        - These misses are also called ***collision misses***.
+        - The idea is that `hits` in a <u>fully associative cache</u> that become `misses` in an ***n***-way <u>set-associative cache</u> are due to more than ***n*** requests on ***some popular sets***.
+
+> **Figure B.8** shows the `relative frequency` of `cache misses`, broken down by the three C's.
+- **Recap:**
+   - `Compulsory misses` are those that occur in an `infinite cache`.
+   - `Capacity misses` are those that occur in a `fully associative cache`.
+   - `Conflict misses` are those that occur going from **fully-associative** to **eight-way associative**, **four-way associative**, and so on.
+
+> **Figure B.9** presents the same data graphically.
+> - **The top graph:** shows absolute miss rates.
+> - **The bottom graph:**  plots the percentage of all the misses by type of miss as a function of cache size.
+- To show the `benefit` of **`associativity`**, conflict misses are divided into misses caused by each decrease in associativity.
+- Here are the four divisions of conflict misses and how they are calculated:
+   - ***Eight way*** --> Conflict misses due to going from `fully associative` (no conflicts) to `eight-way associative`.
+   - ***Four way*** --> Conflict misses due to going from `eight-way associative` to `four-way associative`.
+   - ***Two way*** --> Conflict misses due to going from `four-way associative` to `two-way associative`.
+   - ***One way*** --> Conflict misses due to going from `two-way associative` to `one-way associative (direct-mapped)`.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3c02UZeXprGxH7JcCplgv4SUd7HCtBkaNSH15TnEUA4F8xp8cWTCaV5UH6T1Y_4fIZqeoiZ4Q5Sa4WBVeCkd3wJo9qgP0FqX0ydqRPcCgS6zcFvRZV4FcQ4huFw88OLU70VfQOTDtEAGpxnFECEEKsR=w509-h569-no?authuser=0)
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cFFbxDtCPUN-HlLfaW1ugiFkzmN-_s3bD48NtfLgBK0KO_dGxEx9jrt17bdCGfP_Q4hCrW4UnPMpHnZunLefZ0cA3yoOYQ5fh1OtsYDLb6UkAcHUJwaZfnArlxAfmHnJahpaWSfTxtpfosKD7f4e4g=w559-h500-no?authuser=0)
+> As we can see from the figures, the **compulsory miss rate** of the **SPEC200** programs is <u>very small</u>, as it is for many long-running programs.
+
+- **Question:** Having identified the three C's, what can a computer designer do about them?
+- **Note 1:** Conceptually, conflicts are the <u>easiest</u>.
+    - Fully associative placement avoids all conflict misses.
+    - Full associativity is `expensive` in `hardware`, however, and may slow the `processor clock rate`, leading to **`lower overall performance`**.
+- **Note 2:** There is little to be done about capacity except to enlarge the cache.
+   - If the upper-level memory is **`much smaller`** than **`what is needed`** for a program.
+   - And a **`significant percentage of time`** is spent moving data between two levels in the hierarchy.\
+   &nbsp;
+   - The memory hierarchy is said to be ***thrash***.\
+   &nbsp;
+   - Because so many replacements are required, thrashing means the computer runs close to the speed of the lower-level memory, or maybe even slower because of the miss overhead.
+***
+	Final notes
+- The three C's give insights into the cause of misses, but this simple model has its ***limits***:
+   - It gives you `insight` into <u>average behavior</u> but may not explain an <u>individual miss</u>.
+   - For example, `changing` **cache size** `changes` **conflict misses** as well as **capacity misses**, since a larger cache spreads out references to more blocks.
+   - Thus, a miss might move from a capacity miss to a conflict miss as cache size changes.
