@@ -260,7 +260,7 @@
    - 10% stores.
    - 26% loads.\
    for MIPS programs.
-   - Making writes 10%(100% + 26% + 10%) or about 7% of the overall memory traffic.
+   - Making writes 10%/(100% + 26% + 10%) or about 7% of the overall memory traffic.
    - Of the ***data cache traffic***, writes are 10%/(26% + 10%) or about 28%.\
 &nbsp;
 - Making the common case fast means `optimizing caches for reads`.
@@ -332,5 +332,101 @@
 > &nbsp;
 > - As we will see shortly, write stalls can occur even with write buffers.
 - Since the data are not needed on a write, there are two options on a <u>write miss</u>:
-   1. ***`Write allocate:`*** --> 
-        - The block is allocated on a write miss 
+   1. ***`Write allocate`*** --> 
+        - The block is allocated on a write miss, followed by the write hit actions above.
+        - In this natural option, write misses act like read misses.
+   2. ***`Non-write allocate`*** -->
+      - This apparently unusual alternative is write misses ***do not*** affect the cache.
+      - Instead, the block is modified only in the <u>lower-level memory</u>.\
+      &nbsp;
+      - Thus, blocks stay out of the cache in no-write allocate until the program tries to read the blocks.\
+      &nbsp;
+      - But even blocks that are only written will still be in the cache with write allocate.
+
+#### Example
+> Assume a **fully associative write-back cache** with many cache entries that starts empty.
+> - Below is a sequence of five memory operations (the address is in square brackets):
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dJqGeGITOSMjSEFXcSaZS0N4vVtSv4ClrqA2Y46P-4K2AguZkOOXWvZJKPePfy20ralXUJ4LApwowiBlk9aMxa2rkJ_-h3ml8jMvU_hgMV5esV6O5LkPkOrNGOu_sTMGoD_K-KD-B8QKKtuUZ5TQ91=w908-h171-no?authuser=0)
+
+> What are the number of hits and misses when using `no-write allocate` vs `write allocate`?
+***
+	Answer
+1. ***For no write allocate*** -->
+   - The address 100 is not in the cache.
+   - There is no allocation on write.
+   - So the first two writes will result in a miss.\
+   &nbsp;
+   - Address 200 is also not in the cache, so the read is also a miss.
+   - The subsequent write to address 200 is a hit.\
+   &nbsp;
+   - The last write to 100 is still a miss.\
+   &nbsp;
+   - **`Conclusion:`** the result for no-write allocate is <u>four misses</u> and <u>one hit</u>.
+2. ***For write allocate*** -->
+   - The first accesses to 100 and 200 are misses.
+   - The rest are hits since 100 and 200 are both found in the cache.
+   - **`Conclusion:`** the result for write allocate is <u>two misses</u> and <u>three hits</u>.\
+&nbsp;
+- ***Finally*** -->
+   - Either **`write miss policy`** could be used with `write-through` or `write-back`.
+   - Normally, `write-back caches` use **write allocate**, hoping that subsequent writes to that block will be captured by the cache.
+   - Often, `write-through caches` use **no write allocate**.
+      - The reasoning is that even if there are subsequent writes to that block, the writes must still go the `lower level memory`, so what's to be gained?
+
+## B.2 Cache Performance
+> Because **instruction count** is <u>independent</u> of the <u>hardware</u>, it is tempting to evaluate processor performance using that number.
+> - Such **indirect** performance measures have waylaid many a computer designer.
+> > The corresponding temptation for evaluating memory hierarchy performance is to concentrate on **miss rate** because, it, too, is <u>independent</u> of the <u>speed</u> of the <u>hardware</u>.
+> - As we will see, miss rate can be just as misleading as instruction count.
+- A better measure of memory hierarchy performance is the average ***average memory access time***.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fN2PSPsb22_MJD1Met-BiLCeODRrPeQD6Ia6jylhSfi4N5o5vGIJ-6wP6b93AFTLy5diWpE-9sQTb3oNu0-4OOAslUalqw9JCsQnyVdmQMSvH6NvK1UehlF1IyWJ7oxW9OM0L0NY2o6vI9n0NEQI4j=w763-h65-no?authuser=0)\
+where ***hit time*** is the time to hit in the cache.\
+we have seen the other two terms before.
+- The components of average access time can measured either in:
+    1. `Absolute time` --> say, 0.25 to 1.0 nanoseconds on a hit.
+    2. `Number of clock cycles that the processor waits for the memory` --> such as, a miss penalty of 150 to 200 clock cycles.
+
+> Remember that average memory access time is still an `indirect measure of performance`.
+> - Although it is a much better measure than miss rate, it is not a substitute for **execution time**.
+
+> This formula can help us decide between split caches and a unified cache.
+
+#### Example
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cGa1yquuBeUoevCR9WYoG6sHqOcJdsDZ9UeyY9GRZH0lVTi9c9y-c58GxAQEAYjhDacI0EWTe3lDKifgD3S1-pL6klvg_ZZAFnQkk83ThEf4w1-r4_bBr7PlZ8YtCQwHcg9d6GzcWgz9M_ga__BCfp=w826-h419-no?authuser=0)
+- Which has a lower miss rate:
+   - A 16 KB instruction cache with a 16 KB data cache.
+   - Or a 32KB unified cache.
+> Use the miss rate in **Figure B.6** to help calculate the correct answer, assuming **`36%`** of the instructions are **`data transfer instructions`**.
+- Assume a <u>hit</u> takes <u>1 clock cycle</u>.
+- The <u>miss penalty</u> is <u>100 clock cycles</u>.
+
+> A <u>load or store hit</u> takes <u>1 extra clock cycle</u> on a unified cache if there is only one cache port to satisfy **two simultaneous requests**.
+> - Using the pipelining terminology of **Chapter 3**, the `unified cache` leads to a <u>structural hazard</u>.
+
+> What is the average memory access time in each case?
+> - Assume **write-through caches** with a **write buffer** and **ignore stalls** due to the write buffer.
+***
+	Answer
+- First, let's convert misses per 1000 instructions into **`miss rates`**.
+- Solving the general formula from above, the miss rate:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fiLTwRK-L3jnuGkYbPUqfktLUKptlojlpoHdVr9W9F662U4pqt4xAkVS3Znc6aDDmfUyEHgNxzUvokVj_nLL4Y7uq_0G9gvkLelJz1EfVv9Rq6tKbD3e-EaY-WMC0Ux2ZwttV72eyLmpsWaRTAVrEd=w829-h109-no?authuser=0)
+- Since every instruction access has exactly one memory access to fetch the instruction, the **`instruction miss rate`**:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fHJlJTzShOswO7Bh7cvAzkWNvJJ6OwlrqCmh075ErGkYcFqL6fCmNntqz7Lgq1ooh0W9l227Py98ANJRvooVkNjV-Q1XvrEcCAus57n38__3VxjtAEhT0yCkRsBugtPvGu0bKnT5MXxx_nXZXgywWk=w886-h96-no?authuser=0)
+- Since **36%** of the instructions are **data instructions**, the **`data miss rate`**,
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3d0dEqAGUhcADvlaTN8NFNZctA_xhaIVjr6SiWK8-i2ll0PpwVd3ep9ZvcEWWqOdLNSQlA3Xjv6zo3yd98id5yUYG4BDYwq6E5WgHB0BudpKzdSTRFbfYoT1FbnLiCqRQILA5gMRXlo-pU5lNLGtmgr=w774-h101-no?authuser=0)
+- The **`unified miss rate`** needs to account for instruction and data accesses:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cuKiZyLPp9kj0w0QN8JpdNIPuAPw_m5FJoPjoz9E-nCV8K3hPR_GKv9JfLv2_h62w9dKSZMnqx5eewFQUmHISjqYPSJWHVFhyouuXwitqFszsEb0mBUfK4QC5qqk2Lc68M6gwCSMCBwMdZ7aSJAeSV=w769-h92-no?authuser=0)
+- As stated above, about **74%** of the memory accesses are instruction references.
+- Thus, the **`overall miss rate`** for the <u>split caches</u> is:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cuSZFLXY4jgTSqXQnhhBY34l5xN-T_zrdg39HzIsz9pU7PUypJjPJonTBIESiumK8FaiEW73gvYqdFcfTt0wsq6R88R_BPRP2lzcmso6-KXaLd9YfEovC_vuR9HRvCTbyJsPC6PYSlzmSaPS5nJ1p1=w791-h51-no?authuser=0)
+
+> **Conclusion:**
+> - Thus, a **32KB unified cache** has `slightly lower effective miss rate` than **two 16KB caches**.
+
