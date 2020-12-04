@@ -251,3 +251,76 @@
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dvDGhN__njXKWwv9tq80J5jDtt_Xe_F_C9pBDinayo6SdQDSiJ5fN9DwFzi45GQLg0kYTeNBdyTK7BdXzBqGOI782yyF71fR9-ZJCn0nhf61Z5tgRALOuXAo3fF0cTlgJ3FazhTCZ6wHIK_Y_eUY0m=w1006-h397-no?authuser=0)
 
 ### *Q4: What Happens on a Write?*
+> Some statistics:
+- Reads dominate processor cache accesses.
+- All instruction accesses are reads.
+- And most instructions don't write to memory.\
+&nbsp;
+- **Figure A.32** and **Figure A.33** in **`Appendix A`** suggest a mix of:
+   - 10% stores.
+   - 26% loads.\
+   for MIPS programs.
+   - Making writes 10%(100% + 26% + 10%) or about 7% of the overall memory traffic.
+   - Of the ***data cache traffic***, writes are 10%/(26% + 10%) or about 28%.\
+&nbsp;
+- Making the common case fast means `optimizing caches for reads`.
+   - Especially since processors traditionally wait for reads to complete but not wait for writes.
+   - ***Amdahl's law*** reminds us, however, that high-performance designs cannot neglect the speed of writes.
+
+> Fortunately, the common case is also the easy case to make fast.
+> - The **block** can be **`read`** from the cache <u>at the same time</u> that the **tag** is **`read`** and **`compared`**.
+> - So the block read begins as soon as the block address is available.\
+> &nbsp;
+> - <u>If the read is a hit</u>, the requested part of the block is passed on to the processor immediately. 
+> - <u>If it is a miss</u>, there is no benefit.
+>    - But also no harm.
+>    - Except more power in desktop and server computers.
+>    - Just ignore the value read.
+
+> Such optimism is not allowed for writes.
+> - Modifying a block cannot begin until the **tag** is **`checked`** to see if the **address** is a **`hit`**.
+> - Because tag checking cannot occur in parallel, writes normally take longer than reads.\
+> &nbsp;
+> - Another complexity is that the processor also specifies the <u>size of the write</u>, 
+>     - Usually between **`1 and 8 bytes`**.
+>     - Only that `portion` of a `block` can be `changed`.
+> - In contrast, reads can access more bytes than necessary without fear.
+***
+	Write Policies
+- The write policies often distinguish cache designs.
+- The are two basic options when writing to the cache:
+1. ***`Write-though`*** -->
+   - The information is written to both the block in the cache.
+   - *And* to the block in the lower level memory.
+2. ***`Write-back`*** -->
+   - The information is written only to the block in the cache.
+   - The modified cache block is written to main memory only when it is replaced.\
+&nbsp;
+- To `reduce` the `frequency` of `writing back blocks` on `replacement`, a ***feature*** called the ***dirty bit*** is commonly used.
+   - This ***status bit*** indicates whether the block is:
+       - Dirty --> modified while in the cache.
+       - Clean --> not modified while in the cache.
+    - If it is clean, --> the block is not written back on a miss.
+    - Since identical information to the cache is found in lower levels.
+***
+	Write back vs Write through
+> Both write back and write through have their advantages.
+- With **write back** -->
+   - Writes occur at the speed of the cache memory.
+   - **`Multiple writes`** writes **`within a block`** require **`only one write`** to the lower-level memory.\
+   &nbsp;
+   - Since some writes don't go to memory, write-back uses <u>less memory bandwidth</u>, making write-back attractive in <u>multiprocessors</u>.
+   - Since write-back uses the **`rest`** of the **`memory hierarchy`** and **`memory interconnect`** less than write through, it also `saves power`, making it attractive for `embedded applications`.\
+&nbsp;
+- With **write-through** -->
+    - Implementation is easier.
+    - The cache is always clean, so unlike write-back read misses never result in writes to the lower level.\
+    &nbsp;
+    - Write-through also has the advantage that the next lower level has the **`most current copy of the data`**, which simplifies ***data coherency***.
+    - Data coherency is important for **`multiprocessors`** and for **`I/O`**, which we examine in **Chapter 4** and **Appendix B**.\
+    &nbsp;
+    - <u>Multi-level caches</u> make write-though more viable for the **`upper-level caches`**, as the writes need only propagate to the next lower level rather than all the way to the main memory.
+
+> As we will see, I/O and multiprocessors are fickle:
+>    - They want write-back for processor cache to reduce the memory traffic.
+>    - They want write-through to keep the cache consistent with lower levels of memory hierarchy.
