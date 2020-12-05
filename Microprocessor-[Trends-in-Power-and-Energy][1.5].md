@@ -132,6 +132,8 @@ have become increasingly difficult challenges.
        2. 1.8GHz.
        3. 1 GHz.
    - The overall power savings is about **10%** to **15%** for each of the two steps.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cZ2rqHdy6gm3IXoKF6sDMtvWYGLrSAGwSMYX5vjTuF6eiJyaAg0OZYa-zZtleyCLGQrdfDaaDDEY8ucxN3Jz3J7T__AJP1v3Cqynrtp_IzDYunJsRZ-ngf2DsgD967FgPG5CClhzeggYuJjNc2P5YW=w686-h319-no?authuser=0)
 3. ***Design for a typical case*** -->
    - Given that PMDs and laptops are often idle, <u>memory</u> and <u>storage</u> offer ***low power modes*** to save energy.
    - For example, **DRAMs** have a series of increasingly lower power modes to `extend battery life` in PMDs and laptops.\
