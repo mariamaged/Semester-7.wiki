@@ -504,6 +504,159 @@ we have seen the other two terms before.
 ***
 	Final notes
 - The three C's give insights into the cause of misses, but this simple model has its ***limits***:
-   - It gives you `insight` into <u>average behavior</u> but may not explain an <u>individual miss</u>.
+   1. It gives you `insight` into <u>average behavior</u> but may not explain an <u>individual miss</u>.
    - For example, `changing` **cache size** `changes` **conflict misses** as well as **capacity misses**, since a larger cache spreads out references to more blocks.
-   - Thus, a miss might move from a capacity miss to a conflict miss as cache size changes.
+   - Thus, a miss might move from a capacity miss to a conflict miss as cache size changes.\
+   &nbsp;
+   2. Note that the three C's also ignore **replacement policy**.
+   - Since it is difficult to model.
+   - Since, in general, it is less significant.
+   - In specific circumstances the replacement policy can actually lead to **`anomalous behavior`**, such as <u>poorer miss rates</u> for <u>larger associativity</u>, which contradicts the three C's model.
+
+> Alas, many of the techniques that reduce miss rates also increase **hit time** or **miss penalty**.
+> - The desirability of reducing miss rates using the three optimizations must be balanced against the goal of making the whole system fast.
+
+## First Optimization: Larger Block Size to Reduce Miss Rate
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3c6REm5gJQonXxzs6qgAmJhXhtFNRmSryX2bEmzUFQeHoF6VywjFiiwHJcVtJy52_ZMtPeJ5hJ-ebIAArmHMEQqQebcWiC-tyHLxJ2ZX638vfWjW468vYggN9284uUBLBiBik1itsQqI_3Kr8fZmjUH=w856-h545-no?authuser=0)
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dRi9XX-dok287HMhjSWLnvYnJNYa0qKM-l5f9dl0daB_jlmjv9NQlSPObRoH-8zIDu4eXUpMm047MD8XF1AGs5bndMxRgUe7tTZla03vyemqfEFry7fFLGmPdGdYyEPdX3lKm3_t_RDXoiLACyoiOw=w853-h462-no?authuser=0)
+
+
+> **Figure B.10** shows the trade-off of block size versus miss rate for:
+>    - A set of programs.
+>    - Cache sizes.
+
+> **Figure B.11** shows the actual miss rates plotted in **Figure B.10**.
+- **Advantage:** 
+  - Larger block sizes will also reduce **compulsory misses**.
+   - This reduction occurs because the principle of locality has two components:
+      - Temporal locality.
+      - Spatial locality.
+      - Larger blocks take advantage of spatial locality.
+- **Disadvantage:** 
+   - Larger blocks increase the miss penalty.
+   - Since they reduce the number of blocks in the cache, larger blocks may increase **conflict misses** and even **capacity misses** if the cache is small.
+> Clearly, there is little reason to increase the block size to such a size that it ***increases*** the miss rate.
+
+> There is also no benefit to reducing miss rate if it increases the average memory access time.
+> - The increase in miss penalty may outweigh the decrease in miss rate.
+
+### Example
+- Assume the memory system takes 80 clock cycles of overhead.
+- And then delivers 16 bytes every 2 clock cycles.\
+&nbsp;
+- Thus, it can supply:
+   - 16 bytes in **82 clock cycles**.
+   - 32 bytes in **84 clock cycles**.
+   - And so on.
+
+> Which block size has the smallest average memory access time for each cache size in **Figure B.11**?
+***
+	Answer
+- Average memory access time is:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3f4EJc2h3gLkjeOa7E1Rk5QM8vC-g8jxyr3w_XvvaiqwiwGrVQWXTL_Hpyze4CsZoUM_Rk4YOyLePoO2wEtYphPEh3D8vDT8H3bkIVkesWNsk2NexrExkoIUFkdaEUx28pH2kiz90ShiXf_GaKIwBy3=w916-h61-no?authuser=0)
+- If we assume the hit time is **1 clock cycle** independent of block size, then the access time for a **16-byte block** in a **4KB cache** is:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fLav5ou1ctL-4T7bLM8nDob9kQ_mRSmxV0y886pVWGHXMuvTHnBl4609UjnS4MIgVfGyHokPSN0iPOW-ab7m8Bfp2aLImqIHQweODS7HB4ohnkMptvIMzHtmob5O_mFvn96j24O3uH8TVW57joPaue=w791-h53-no?authuser=0)
+- And for a **256-byte block** in a **256KB cache** the average memory access time:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dm3HR7SMnVpOR_k8vajCrAHNvCGVtTz7v3q3DVN6HUGFv804HtiwgO0re-_0petbNM0WL0sxpnOM3jxFGGv2-bAcHGh6u3dOLhf7lC7DnilC0XYw1YT1uLFW86gfnynJZiaqPOTSbwayDONw4hWGgt=w795-h72-no?authuser=0)
+
+> **Figure B.12** shows the average memory access time for all block and cache sizes between those two extremes. 
+> - The **`boldfaced entries`** show the **`fastest block size`** for a **`given cache size`**:
+>     - 32 bytes for 4KB.
+>     - 64 bytes for the larger caches.
+
+> These sizes are, in fact, popular block sizes for processor cache today.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dT4Puk3ZztQppLl7YnJc2Ke4t2Nsf-PVrN7aRHLo22zSn7gSvWTLKYkFs0u0T3c5Zt0tB3xZWnRciJC0vA7e7WNxoemZKnVt0wQnvehPndfAURAsi8lJAWa5DWoS--IuapG3C4XmTj7242gpSweaIh=w875-h390-no?authuser=0)
+
+> As in all of these techniques, the cache designer is trying to minimize both the miss rate and the miss penalty.
+- The selection of block size depends on both the:
+   - **Latency**.
+   - **Bandwidth**.\
+   of the lower-level memory.
+> **`High latency`** and **`high bandwidth`** encourage large block size since the cache gets many more bytes per miss for a small increase in miss penalty.
+
+> Conversely, **`low latency`** and **`low bandwidth`** encourage smaller block sizes since there is little time saved from a larger block.
+
+## Fourth Optimization: Multilevel Caches to Reduce Miss Penalty
+> Reducing cache misses has been the traditional focus of cache research, but the cache performance formula assures us that:
+>    - <u>Improvements</u> in **`miss penalty`** can be just as beneficial as <u>improvements</u> in **`miss rate`**.
+
+> Moreover, **Figure 2.2** on page **74** shows that technology trends have improved the speed of processors faster than DRAMs, making the `relative cost` of `miss penalties` ***increase over time***.
+
+> This performance gap between performance and memory leads the architect to **this question**:
+>    - Should I make the cache faster to keep pace with the speed of processors?
+>    - Or make the cache larger to overcome the widening gap between the processor and main memory?
+
+> **One answer** is, do both.
+> - Adding another level of cache between the original cache and memory simplifies the decision.
+> - The `first-level cache` --> 
+>    - Can be small enough to match the clock cycle time of the fast processor.
+> - The `second-level cache` -->
+>    - Can be large enough to capture many accesses that would go to main memory, thereby lessening the ***effective miss penalty***.
+
+- Although the concept of adding another level in the hierarchy is straightforward, it complicated **`performance analysis`**.
+  - Definitions for a second level of cache are not always straightforward.
+***
+> Let's start with the definition of ***average memory access time*** for a `two-level cache`.
+- Using the subscripts **L1** and **L2** to refer, respectively, to a **first-level** and a **second-level** cache, the original formula is:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fhSYOXKuAQf7cxDfjt17Ci3VzSOqhVB6SQWfp4kKTP4tYvFwjWQSWxTuTwIX9vwVS-RqLRRcCEw4QYQZ00JFUxgMyYhtwilEQprTy7HnbtOMY0sqoJQ4hRMUoOkjP8neQJW866MZ4gunGrcE6IC_4n=w768-h46-no?authuser=0)\
+and\
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3crwBwM6haIcJicrmLCrSEE8M5OflOwaUQOftS_vIYgJndlbGxC-qFShstLgRAL_rflPKSHhimaYp4TKBXX3EP9kPZEDALduQIenKNfICSu9NMNqgp6OtIGADNboRaK-49CFrvOKy0kgW1c08dr1nmm=w734-h41-no?authuser=0)\
+so\
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dGBIHm5fUbTSoqLVfwdvDQvPGwBIbvnWNqotq8Uq0xf9CpM7hU0ujOQLqKWEvaDfL6QGm2dTr8mW-hK33NXY0OFjWZS3SILLvcuCJ6_DaWDGDvYkkdhv-Q5Ps1iun_NyoIdzEqN0VsYFUq2nahnUHz=w704-h80-no?authuser=0)
+- In this formula, the second-level miss rate is measured on the leftovers from the first-level cache.
+> To avoid ***ambiguity***, these terms are adopted here for a two-level cache system:
+- ***Local miss rate:*** 
+   - This rate is simply the number of misses in a cache divided by the total number of memory accesses to this cache.
+   - As you would expect, 
+      - For the first-level cache it is equal to Miss rate_L1.
+      - For the second-level cache it is Miss rate_L2.
+- ***Global miss rate:***
+   - The number of misses in the cache divided by the total number of memory accesses generated by the processor.
+   - Using the terms above, 
+       - The global miss rate for the `first-level cache` --> Miss rate_L1.
+       - The global miss rate for the `second-level cache` --> Miss rate_L1 x Miss rate_L2.
+
+> The local miss rate is **large** for **second-level** caches because the first-level cache skims the cream of the memory accesses.
+- This is why the **global miss rate** is the more useful measure:
+    - It indicates what fraction of the memory accesses that ***leave the processor*** go ***all the way to the memory***.
+
+> Here is a place where the misses per instruction metric shines.
+- Instead of confusion about local or global miss rates, we just expand **`memory stalls per instruction`** to add the impact of a **`second-level cache`**.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fhwnfPMvHeUAaXKmdRI350tXnltecC0SuJn6hi9LzTGzdDyScjDv8y2OpHh1YbfYQ0TVpzwhM-RBcWEJoF0CO4vgBLX1rCL7Z5Vkjm14LtOjhDVCxbs1Jijk-e-z0tYvfssadoYIMJTIAqbHIQQXiW=w1006-h98-no?authuser=0)
+
+### Example
+- Suppose that in 1000 memory references there are:
+   - 40 misses in the first level.
+   - 20 misses in the second cache.
+> What are the various miss rates?
+- Assume:
+   - The miss penalty from the L2 cache to memory is **200 clock cycles**,
+   - The hit time of the L2 cache is **10 clock cycles**.
+   - The hit time of L1 is **1 clock cycle**.
+   - There are **1.5 memory references per instruction**.
+> What is the average memory access time and average stall cycles per instruction>
+> - Ignore the impact of writes.
+***
+- The miss rate (either local or global) for the `first-level cache` is **40/1000** or **4%**.
+- The local miss rate for the `second-level cache` is **20/40** or **50%**.
+- The global miss rate for the `second-level cache` is **20/1000** or **2%**.\
+&nbsp;
+1. **Average memory access time:**
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fEUGkZcwmRtcAfbUAREo-xkXhwA-0G8L9X_qdQkLeFXHNnrjpQXY30WYHzhdesptB52x6RZ66P3kQZ7nG-EDc5UtfpQx9w4QMGdYQtixCYNUnxz7ZyH19qsE7_qtqwI247Fl_Xx3FDTOedoDYgUN1H=w926-h77-no?authuser=0)
+- To see how many misses we get per instruction, 
+    - We divide **1000 memory references** by **1.5 memory references** per instruction, which yields 667 instructions.
+    - Thus, we need to multiply the misses by **1.5** to get the number of **misses per 1000 instructions**.
+    - We have 40 x 1.5 or 60L1 misses per 1000 instructions.
+    - And 20 x 1.5 or 30L2 misses per 1000 instructions.
+
+> For average memory stalls per instruction, assuming the misses are distributed uniformly between instructions and data:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fBM-P5C5QjWn6t0IgploAUZOb8Dwl-6trOeXZ6TYMbJZ3AmMCJeifWSa7SB0K82odG3Nqfw7sX3HdRLLLm-zdyw50RMWL9pjZ-fE_l-ui9yYWaIElyaKFa2yT7jPpYfZgf2B05e1wPbfFDdbO4TFJQ=w946-h132-no?authuser=0)
