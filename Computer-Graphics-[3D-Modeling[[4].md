@@ -235,3 +235,69 @@
 > Generally, we can write any `sequence` of `operations` performed on a `solid` as a ***CSG expression***.
 
 > ***CSG operations*** extend to cover **`Boolean operations`** as well as **`transformation operations`** as clarified in the following examples. 
+
+#### *Example 4.3: [CSG Expressions]*
+> Suppose that you have three primitives as shown in **Figure 4.9**.
+>  - A sphere A.
+>  - A cylinder B.
+>  - A torus C.
+
+> It is required to have the result shown in **Figure 4.9d**.
+> - Determine the steps to follow and derive the CSG expression.
+
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3ej7P0BOU4TWhG6s59QIKF0syc7UWprHfLIWdjMi0jIdTonmrNObIn9cI5Lxj1ZF-IOppWJoJqxrzEMR1W1fwKEB8SZwihZnTnkO8rAi87sbstM7sr0zZiLgCw19J7SkE8ayv1wJyCVJa_xvToqdUbt=w632-h192-no?authuser=0)
+
+#### *Solution 4.3:*
+- The result of **figure 4.9d** is achieved by unionizing ***A*** and ***B*** and subtracting ***C*** from them.
+- This can be written as a CSG expression:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eruDMwqzytpKig09adRD456fr1foxQ5aHg-3vLS2O7D0K6biSyO4FQ_-SA8_1VOaH32zso-Xb6WliNagcM1ZkUBd1KNLk0CTsH9FePN3PFLH3zkGcm1EE5WpWIG_vuKeRmmZ9SHrykoKIXjbTWl2oX=w952-h69-no?authuser=0)\
+or
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eBgMf8TODwB8J4YOd0IWfIQV-vorT7Xf3wL0iwmxbjvHZV5aGvSiBZ-jShYqXZ4iiJpS0nyG7dC-9uhtEgqrCmkjS9lR381beDJZFQao8HfQmM1ERMS3l1GcG9vlaDTjB-nxRFg7hUVSbXxLNo7O8T=w889-h50-no?authuser=0)
+- The **CSG** represents the final structure of the solid.
+> Any solid can be expressed as a CSG expression
+> - In turn, every CSG expression is associated with a ***CSG tree***, which also represents the solid.
+> - A CSG tree may be implemented as a **`tree data structure`** with:
+>     - `Operators` at the <u>internal or branch nodes</u>.
+>     - `Simple primitives` at the <u>leaves</u>.\
+>    &nbsp;
+>    - Some internal nodes represent **Boolean operators** while other represent **transformation (translation, rotation, scaling) operators**.
+
+> The CSG tree representing the solid of **Figure 4.9d** is shown in **Figure 4.10**.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fbCgy64i_CPLUzafA01Ks_Yby1AXg946680NNNACMSM0jQbnOChUvSX5Jg1fhhOkbDsMF9ISSn3i7bp40HUf1CKgn542t239_eYZ73Ghk9ONeVAuErmU-nRj5njwIIrvRMjl1aCCHLa_QbjExhAY0_=w595-h219-no?authuser=0)
+
+#### *Example 4.4: [CSG expressions and trees]*
+> Suppose that you are asked to build a **3D modeling software**.
+> - This software can create two types of solid primitives:
+>     - Cylinders.
+>     - Cubes.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fUePwGmMA5noR29AI8o7qC-H3051USd0iemBc0PA0DsJGSp0_CO-flNH2UDmqvIYy051WcE-vlXM2g9PXG8twHIJy1RwO5XlvG1-nTYIoPjDAmFiozlgAhDubrInuIn8NqkoswDxxTCQuyCUDBe4ZF=w660-h483-no?authuser=0)
+- Every primitive instance is initially created at the **`origin`** of the 3D coordinate space as shown in **Figure 4.11a and b** with **`length`** equal to the **`unit`**.
+
+> You will use these primitives to build a **`3D model`** for a **`table`** as shown in **Figure 4.11c**.
+- **Goal 1:** Create the CSG expression required to represent the solid.
+- **Goal 2:** Build the CSG tree representing the previous expression.
+
+#### *Solution 4.4:*
+- **Step 1:** The top of the table is created as a cube and transformed as follows:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3d3TbbALfb7TqWrCjx8ft4iPdD90V-k6WogSnTB1UsXKAczqTeoknaYX8tA4IDvO4A6ARUBoNfvUWtXQaQAu7q-5QrwKSU0n5mMolvp65etz9eL1tNsZhJMVrkUGWk4DrY910Pv7qF_UTLQhywv3Prb=w505-h44-no?authuser=0)
+
+- **Step 2:** Then the four legs are created as cylinders and transformed. This is expressed as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dUbfXnDlb3874LUDl0twg4eSXSFwR9_s3LOwRkUMg7LDY7hzrGRWy_xs2LOWeWzTr7ffBXrVLRQnyVJ-iN3ifIezwhF-J05HuSdE5lo7QPKAxE-qbHl8W4JNCBKadBH8gsB3YY6_vRszRuaXJM9XVr=w582-h94-no?authuser=0)
+- **Step 3:** All five solids are then unionized.
+- Thus, the CSG expression can be written as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cgdQF466WuKOD1Qd9Okp4REsXLrKw40ybeZ17epShv7I1lMitJCO7A7qrbV-DndI-dhTzUHO73iKz0CM-6xy9-h3Rp-a0oGZxUKHiKbQpZM0RrpS1k-6ZQ4vpb_O7nILtbGnfiT6ClrPy5tJsSHYUU=w570-h65-no?authuser=0)
+- The corresponding CSG tree is shown in **Figure 4.12**.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dhvb6T-0WbAHEajI0PetjeDiZg4YPd0LEvcCdvfBnDYQakSEdYsoI6acZG9x2AkKWFJhLt36fz_e0g70SzHMoIqkbxCA64FC-o1Iaj8vTL9FXBtps1XJSbKFFO4ozu-TNV1V1M9HNKKzrdjYRyeK37=w645-h372-no?authuser=0)
+> Pay that the order of performing operations affects the nodes in the tree.
+
+> **Note:** In some implementations, intersection and union nodes may have `any number of children`.
+>   - If this is the case in our example, the tree will contain <u>one union node</u> that has **`five children`** representing the **`transformed primitives`**.
