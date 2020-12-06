@@ -101,6 +101,8 @@
 >   - Once while traversing face **"A"**.
 >   - Another time while traversing face **"B"**.
 > - However, this is done in <u>different directions</u> as shown in **Figure 4.5b**.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fXOGyZB1-i6Pd5ym0m_PZJwiv1LoN14lHgLXjexc6E3dgtm1b0B-LMU4paSCKd_t1owNhDTgIG9-__4Utz1FEkAysUvrUzMffW2hDfS0jn_VYPqqOUDbFk608TddIAMYZlx6f2VCYJmDAT7gK1PVbf=w761-h496-no?authuser=0)
 - In order to represent an edge, we need:
    1. The vertices it connects.
    2. Its left and right faces.
@@ -110,10 +112,126 @@
 >   - Because the four edges **"2"**, **"3"**, **"4"**, and **"5"** form `wings` for edge **"1"**, edge **"1"** is said to be ***winged***.
 - `Queries` about which `vertices, edges, and faces` are <u>adjacent</u> to an `edge` can be answered in <u>constant time</u> by using the edge table.\
 &nbsp;
-- In order to query about other adjacency relationships (i.e., which `vertices, edges, or faces` are adjacent to which `vertex` or `face`),
+- In order to `query` about other adjacency relationships (i.e., which `vertices, edges, or faces` are adjacent to which `vertex` or `face`),
     - Baumgart's winged-edge data structure has, in addition to the edge table, two more tables.
     - One for **vertices** and another one for **faces**.\
 &nbsp;
 - In the ***vertex table***, each vertex is associated with an ***edge*** passing through it.
 - In the ***face table***, each face is associated with an ***edge*** surrounding it.
 > Different choices of edges in both cases may result in different tables.
+
+#### *Example 4.2: [Baumgart's winged-edge data structure]*
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fR7QBpgJCr_ocFql_w8ZGE-xvg3r-ogH2qR9snhmpGdB-8yCHuXMLpi27JyECYD2Iyoh8tLPU386MtbxLI0GxCPVqozmkw_DsU4YylQ8a7tlTv7wTQPJaTTsvbAMfmrO-JtwiIl2cUJbgyTl9pcyqf=w906-h278-no?authuser=0)
+> Consider the **`tetrahedron`** shown in **Figure 4.3**, where
+> - The vertices are indicated by <u>lowercase letters</u> (i.e., "a", "b", "c", and "d").
+> - The faces are indicated by <u>uppercase letters</u> (i.e., "A", "B", "C", and "D".
+> - The edges are indicated by <u>digits</u> (i.e., "1", "2", "3", "4", "5", "6").
+- Write down the entries of the `edge table` of `Baumgart's winged-edge data structure` for this `model`.
+
+#### *Solution 4.2: The entries are listed in the following table:*
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eX8Ymx5yhREdczQ5wAQBqV0pCKuzDzI3SD4DjZowuHyQ_Z0ZNtaxaaQEbqs8FMicxfs0BqTaxpoDyT_zxcU8acj4kTku0cMlAYSk-MeMpyB6lBBYFvsA4KT4QlCJQo4g7SQvHyMETRY2YE0LBMUF3z=w921-h252-no?authuser=0)
+
+## 4.3 Constructive Solid Geometry
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dn28M-vh7OGtXllvx3FFFvkC7ODVeJK7lEBqQSt5GimLtq0HrE2Ex9S2LMAG9laEQgNmbsxfq2_94EDXgvLHlVBYFZ4_fFwminf5Ozop6voNAOfscxr7FqXDsdU7MXjaquzRUWXvq_1XwIixFlbufM=w637-h153-no?authuser=0)
+
+> ***Constructive Solid Geometry (CSG)*** is a technique used in solid modeling.
+
+> The `simplest` solids used for the 3D modeling are called `primitives`.
+- A ***solid primitive***:
+   -  Is an object of simple shape (e.g., cube, cylinder, sphere, etc.).
+   - Is often created through a ***number*** of ***parameters***.
+   - `For example`, a sphere is created by passing the (1) **`location`** of its **`center point`** in addition to its (2) **`radius`**.
+
+> Once a primitive is **instantiated**, it can be **transformed** (e.g., translated, rotated, or scaled).
+- A ***complex object***:
+   - Can also be created using CSG.
+   - This is done by `combining` **`two or more primitives`** through `boolean operations`.
+   - The final complex 3D object or 3D model depends on:
+       1. The primitives used.
+       2. Their transformations (if any).
+       3. The Boolean operations applied.
+       4. Their order of execution.
+
+### 4.3.1 Boolean Operations
+- Boolean operations used with solids are similar to those used in **set theory**.
+- These operations include:
+   - Union.
+   - Subtraction.
+   - Intersection.
+> Processed solids for all operations may lie in <u>any number</u> of <u>arbitrary planes</u>.
+
+### 4.3.1.1 Solid Union
+> In **set theory** --> the union of sets is a set that contains all the elements in ***all unionized sets***.
+- Thus, if ***A*** and **B** are two sets, the union of ***A*** and ***B*** (denoted by <img src="https://render.githubusercontent.com/render/math?math=A \cup B">) is a single set that contains all the elements from A or B.
+- An element ***x*** is an element in <img src="https://render.githubusercontent.com/render/math?math=A \cup B"> `if and only if` it is an element in ***A*** or ***B***.
+- For example, the union of the sets **A = {1, 3, 5}** and **B = {2, 4, 7}** is <img src="https://render.githubusercontent.com/render/math?math=A \cup B = \{1, 2, 3, 4, 5, 7\}">.
+
+> In **solid modeling** --> the *union operation* combines two or more different solids into <u>one composite solid</u>.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cWgavPTjgq9C20LRPMyofdt5cWh-CjXLEqsTnnmM0sCoe79o2EnQnBmWjPj2LOOjaYIbPmwwlo7YykpN20dF9DO46EAA_dNsLDcIMKFhYfOpWTQJ5yMVk3HsCK1hbO2Fk35NnOSD9MTFQ8oNYk6sZG=w632-h424-no?authuser=0)
+- **Figure 4.7b** shows the union of two solids; A and B.
+- The resulting solid <img src="https://render.githubusercontent.com/render/math?math=A \cup B"> includes the ***total volume*** enclosed by both solids (i.e., A and B).
+
+> It should be mentioned that the resulting solid is ***not affected*** by the `order of processing` the solids as the **`overall volume`** remains **`unchanged`** by changing the order.
+
+#### 4.3.1.2 Solid Intersection
+> In **set theory** --> the intersection of two sets is a set that contains all the elements that belong to both intersected set.
+- Thus, if ***A*** and ***B*** are both sets, the intersection of ***A*** and ***B*** (denoted by <img src="https://render.githubusercontent.com/render/math?math=A \cap B">) is a single set that contains all elements that appear both in ***A*** and ***B***.
+- An element ***x*** is an element in <img src="https://render.githubusercontent.com/render/math?math=A \cap B"> `if and only if` it is an element in ***A*** `and` in ***B*** as well.
+- For example, the intersection of the sets **A = {1, 3, 5}** and **B = {3, 5, 7}** is <img src="https://render.githubusercontent.com/render/math?math=A \cap B = \{3, 5\}">.
+
+> In **solid modeling** --> the *intersection operation* calculates the common (overlapping) volume of two or more solids.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cWgavPTjgq9C20LRPMyofdt5cWh-CjXLEqsTnnmM0sCoe79o2EnQnBmWjPj2LOOjaYIbPmwwlo7YykpN20dF9DO46EAA_dNsLDcIMKFhYfOpWTQJ5yMVk3HsCK1hbO2Fk35NnOSD9MTFQ8oNYk6sZG=w632-h424-no?authuser=0)
+- **Figure 4.7c** shows the intersection of two solids; ***A*** and ***B***.
+> It is important to note that the resulting solid is ***not affected*** by the `order of processing` the solids as the **`overlapping volume`** remains **`unchanged`** by changing the order.
+
+#### 4.3.1.3 Solid Subtraction
+> In **set theory** --> the subtraction of two sets is a set that contains all the elements that belong to the first set but not the second set.
+- Thus, if ***A*** and ***B*** are two sets, the subtraction of ***A*** and ***B*** (denoted by A\B or A - B) is a single set that contains all the elements that appear in ***A*** but not in ***B***.
+- An element ***x*** is an element in A\B (or A - B) `if and only if` it is an element in ***A*** but *not* in ***B***.
+- For example, the subtraction of the sets **A = {1, 3, 5}** and **B = {3, 5, 7}** is <img src="https://render.githubusercontent.com/render/math?math=A - B = \{1\}">.
+
+> Unlike the previous two operations, the order in set subtraction is important as <img src="https://render.githubusercontent.com/render/math?math=A - B \neq B - A"> or <img src="https://render.githubusercontent.com/render/math?math=A\B \neq B\A">.
+> - For the previous sets, <img src="https://render.githubusercontent.com/render/math?math=B - A = \{7\}">.
+
+> In **solid modeling** --> the *subtraction* or the *difference operation* calculates the <u>difference volume</u> resulting from subtracting two or more solids.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cWgavPTjgq9C20LRPMyofdt5cWh-CjXLEqsTnnmM0sCoe79o2EnQnBmWjPj2LOOjaYIbPmwwlo7YykpN20dF9DO46EAA_dNsLDcIMKFhYfOpWTQJ5yMVk3HsCK1hbO2Fk35NnOSD9MTFQ8oNYk6sZG=w632-h424-no?authuser=0)
+
+> The difference or subtraction operator is **`order-dependent`**.
+> - In other words, the order of processing the solid under consideration is very important as it results in quite different solids.
+
+### 4.3.2 CSG Expressions and Trees
+> Consider the cube shown in **Figure 4.8**.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eF3VlubsYjG66u6aelqAh7thDi_vJL55Hj6zpi_kFODPJnNdjTUKBmjbJPOYvIHKTjNXJ3Ebgzm6UG9aaUXu9P8Mz-scIAWB8iJdsC8aRqTPULb_2i0h8MnQD-AfE5BQ24drcNl4UBJegAHCyBRq36=w632-h221-no?authuser=0)
+- It extends from <img src="https://render.githubusercontent.com/render/math?math=[-1, -1, -1]^T"> to <img src="https://render.githubusercontent.com/render/math?math=[1, 1, 1]^T"> (i.e., each side is **2 units long**).
+- The cube is to be transformed into a ***rectangular block***:
+   - Centered at <img src="https://render.githubusercontent.com/render/math?math=[1, 2, 3]^T">.
+   - Whose side lengths are ***2***, ***3***, ***3*** units long along the ***x***, ***y***, and ***z*** directions respectively.\
+&nbsp;
+- In order to achieve this, the following operations are performed:
+    1. Scale the cube 1.5 times along the ***y*** and ***z*** directions.
+       - The scale along the ***x*** direction should remain unchanged.
+    2. Translate it using a translation vector <img src="https://render.githubusercontent.com/render/math?math=[1, 2, 3]^T">.
+
+> These operations can be written as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3e3lAghv8azo1nDcq1NSoj3O3eZtfTqxa60YXCUT-RfCnKSrI2NRYeqUHD5rsdQTbAgFCJuvkwko66u4FaZWzcjNgUin93nMIykBR3qMY_auP5zajkcz29a8yt_-DhB-9fXH9Re_Q85bsDNx0eYo46X=w1006-h69-no?authuser=0)
+
+> The previous representation is called a ***CSG expression***.
+- This expression indicates that:
+   - There is a solid called **`"Block"`**.\
+   &nbsp;
+   - Which is scaled using scaling factors of 1, 1.5, 1.5 along the x-, y-, x- directions respectively.\
+   &nbsp;
+   - After scaling, this solid gets translated using a translation vector <img src="https://render.githubusercontent.com/render/math?math=[1, 2, 3]^T">.\
+   &nbsp;
+   - Notice that each of the "scale" and "translate" operations takes two arguments each:
+      - The solid to be operated on.
+      - The parameters of the operation.
+
+> Generally, we can write any `sequence` of `operations` performed on a `solid` as a ***CSG expression***.
+
+> ***CSG operations*** extend to cover **`Boolean operations`** as well as **`transformation operations`** as clarified in the following examples. 
