@@ -52,4 +52,12 @@ POP(S) pops the top of the stack S and returns the popped object. Calling POP on
 - The <u>worst-case time</u> of any stack operation is therefore ***O(n),*** and hence a sequence of ***n*** operations costs ***O(n^2),*** since we may have ***O(n)*** MULTIPOP operations costing ***O(n)*** each.
 
 > Although this analysis is correct, the ***O(n^2)*** result, which we obtained by considering the worst-case cost of each operation individually is `not tight`.
-
+> - Using aggregate analysis, we can obtain a better upper bound that considers the entire sequence of ***n*** operations.
+> > In fact, although a single multipop operation can be expensive, any sequence of ***n*** PUSH, POP, and MULTIPOP operations on an <u>initially empty stack</u> can cost ***at most O(n).***
+> - Why?
+- We can pop each object from the stack at most once for each time we have pushed it onto the stack.
+- Therefore, the number of times that POP can be called on a nonempty stack, including calls within MULTIPOP, is at most the number of PUSH operations, which is at most n.
+- **Conclusion:**
+   - For any value of n, any sequence of n PUSH, POP, and MULTIPOP operations takes a total of **O(n)** time.
+   - `The average cost of an operation:` is **O(n)/n = O(1)**.
+   - In aggregate analysis, we assign the **`amortized cost of each operation`** to be the **`average cost`**.
