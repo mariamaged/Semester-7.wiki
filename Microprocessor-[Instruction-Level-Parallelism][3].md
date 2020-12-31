@@ -89,4 +89,50 @@
 ***
 > As we will see, `RAW` hazards are avoided by executing an instruction only when its operands are available.
 
-> `WAW` and `WAR` dependencies, which arise form name dependences are eliminated by register renaming.
+> `WAW` and `WAR` dependencies, which arise from **name dependences** are eliminated by register renaming.
+- **Register renaming** eliminates these hazards by renaming all `destination registers`, 
+   - Including those with a `pending read or write` for an earlier instruction.
+   - So that the out-of-order write does not affect any instructions that depend on an earlier value of the operand.
+
+> To better understand how register renaming eliminates WAR and WAW hazards, consider the following example code sequence that includes potential WAR and WAW hazards:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fZS1WHk4m6UsjX7ljomUqCQQvQkQH5pU2plNIiu_y7yVMkmArBhZXtgYhc9rZgDAeY3KzTiHQj6Wbm8UmCDLEGF2VeICH1zo8TMxae0DRnEWK9NaJ_KwdJ_Tkvi318Y3ihDW5jJbWrAUPzPwUGmIfR=w888-h176-no?authuser=0)
+1. ***Antidependences:***
+   - Between the ADD.D and the SUB.D.
+   - Between the S.D and the MUL.D.
+2. ***Output dependence:***
+   - Between the ADD.D and MUL.D.
+
+> Leading to three possible hazards.
+1. ***WAR hazards:***
+   - On the use of F8 by ADD.D.
+   - One the use of F6 by S.D.
+4. ***WAW hazard:***
+   - Since the ADD.D may finish later than the MUL.D.
+
+
+> There are also three true data dependences:
+- Between the two DIV.D and the ADD.D.
+- Between the SUB.D and the MUL.D.
+- Between the ADD.D and the S.D.\
+&nbsp;
+> These three name dependences can all be eliminated by register renaming.
+- For simplicity, assume the existence of two temporary registers, **S** and **T**.
+- Using **S** and **T**, the sequence can be rewritten without any dependences as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fV5thedPa-uifv919k2leltGY6Z4D5-fj2_3C0EAzN95LUx7cte3lucSHC35I5XVUsu8W4wvK_1SMpku-IfxEQ0xOuMiD_5UVEiS7ow8vLOQ2RStaoSW9uzh3i1tltASxG6ty_M_7zTOZa4qn88Q_k=w404-h177-no?authuser=0)
+- In addition, any subsequent uses of **F8** must be replaced by the register **T**.
+- In this code segment, the renaming process can be done <u>statically</u> by the <u>compiler</u>.
+- Finding any uses of **F8** that are later in the code requires either:
+    1. Sophisticated compiler analysis.
+    2. Or hardware support.\
+    Since there may be intervening branches the above code segment and a later use of **F8**.
+
+> As we will see, Tomasulo's algorithm can handle renaming across branches.
+- In Tomasulo's scheme, register renaming is provided by ***reservation stations***, which `buffer` the `operands` of `instructions` waiting to `issue`.
+- The basic idea is that a reservation station fetches and buffers an operand <u>as soon as it is available</u>, eliminating the need to get the operand from a register.\
+&nbsp;
+- In addition, pending instructions designate the reservation station that will provide their input.\
+&nbsp;
+- Finally, when **successive writes** to a register overlap in execution, only the `last one` is actually used to `update the register`.
+- As instructions are issued, the register specifiers for pending operands are renamed to the names of the reservation station, which provides register renaming.
