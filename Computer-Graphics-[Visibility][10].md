@@ -105,3 +105,161 @@ Where **|| ||** denotes the norm.
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fsgktvjEqGfD3Mf_1ylVcMn72M2YE_gYDHDj4FQJPdxLL8w4tr6Kd9EmZHgQb0UOlUWm56u3zXqMbzq_Q46ObJSfiDSnZ7H-YicShXRMVnk7aJhrP8aITnOHObxR_NgwHVKwiDTAPGc_LadKhFdcup=w897-h135-no?authuser=0)
 
 > This face is front-facing as the dot product results in a **negative result**.
+
+## 10.4 Z-Buffering
+- The ***z-buffer*** or ***depth-buffer*** algorithm (Catmull 1975) is an easy algorithm used to solve the visibility problem by maintaining the `nearest depth coordinates`.
+
+> Assume that the 3D points are projected onto the ***xy***-plane that corresponds to the ***image plane***.
+
+- The ***z***-buffer algorithm stores the ***z***-coordinate of **`each generated point`** in a **2D array**.
+   - i.e., the ***z***-buffer or the depth buffer.
+   - Where each element of the array corresponds to one image pixel.
+
+> In case a new object projects onto a visited pixel, the `new` and `stored` ***z***-coordinates are compared and the `old value` is <u>replaced</u> by the `new value` if the **`new one is closer to the viewer (or at the same depth)`** with respect to the stored one.
+>    - Consequently, farther objects are hidden behind closer ones.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cijcVn_2rgZ4wQemWl6axkWp94Fey5SXFzULgPz69GGVNVV__H6IzKdjtPY1DNAspAEw5a_yljk8G56iHTjBJQ_dw69JQDIs6bc-szBI5qE_xlkuRqrnq8QVV-ykQmvTinQYaqVgxicNxuhv2hEHkM=w735-h521-no?authuser=0)
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eOqkrtGzP0ilu5EC5OqxQG2hnDadNk26cDa526PUjM6_OqV9fNucq4ZEtGZC0ENf4QEZuaUtil2aTo3kvM5Eyqr08RE-sT8LqZUjQBb15BMWxEa7dIR3qvlIgpagjdvitsm1G3s6jmvxzSIbu7EWcT=w744-h324-no?authuser=0)
+
+### Example 10.2: [Z-*buffering*]
+> Consider a *z*-buffer of **size 8 x 8 pixels** where each of the **64 slots** is `initialized to 0` as shown in Fig.10.6 (a).
+
+- If the planar quadrilateral of Fig.10.6 (b) (where the numbers indicate the *z*-values) is to be added to the *z*-buffer, determine the final state of the *z*-buffer.
+
+### Solution 10.2
+ > Applying Algorithm 10.1 to this *z*-buffer results in the final state shown in Fig.10.6 \(c\).
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fxvsTnrAb3012YaK3FjTFmbQ4Lx3l25xn6EBlQC3GGM8ewNlbMT7P1LesBf4_2CT8e34Q55aXg-Ntt-uZ3Tya8wUJpW_XW2BIZ3IcjZY6ZJKZLBNw4-IKSdQszA3-omU2jhbM9N7IVGquxZ-Ei0h9S=w700-h319-no?authuser=0)
+
+### Example 10.3: [Z-*buffering* and Painter's Algorithm]
+- In Example 10.2, if the painter's algorithm is used instead, will the results change?
+
+### Solution 10.3
+- In Example 10.2, the farthest depth (i.e., the background depth of 0) will be considered before the quadrilateral depth (i.e., 2).
+- In other words, there is **`no depth overlapping`**.
+
+> Hence, the results should not change.
+
+### Example 10.4: [Z-*buffering*]
+- Consider the *z*-buffer shown in Fig.10.7 (a) where the numbers indicate *z*-values.
+- If the square shown in Fig. 10.7 (b) is to be added to the *z*-buffer, determine the final state of the *z*-buffer.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cI0_wPkZmXOB9SOjUDy5J4hTKY9Y9qipXm13zH1dfqhEIOlgaErZjBt-6LzfRIwHYK56NHRuZUP4fe_UE6VfOwrrcfEZKAZ01bIQh69Ui3BYVsas_7SsbqCJHwf6OAs2xlCif5LOYmC_esTgLcL4qN=w802-h349-no?authuser=0)
+
+### Solution 10.4:
+- The final state of the *z*-buffer is shown in Fig. 10.7 \(c\).
+- Adding various depths to the *z*-buffer will only change its state if the depths values are **`greater than or equal to`** the `stored z-values`.
+
+> Note that the *z*-values of the pixels <img src="https://render.githubusercontent.com/render/math?math=[4, 3]^T"> and <img src="https://render.githubusercontent.com/render/math?math=[4, 4]^T"> were replaced by those of the new polygon although they have the same values (i.e., 2) due to the existence of the equality on Line 9 of Algorithm 10.1.
+
+### Example 10.5: [Z-*buffering*]
+- Algorithm 10.1 assumes that the coordinate system used is **`right-handed`**.
+
+> What change should be made to the algorithm to accommodate **`left-handed coordinate systems`**? 
+
+### Solution 10.5: 
+- In a <u>right-handed coordinate system</u>, the depth values (i.e., the *z*-values) **`increases`** **`outwards`** the screen that is represented by the *xy*-plane as shown in Fig. 10.5.
+- In case of using a <u>left-handed system</u>, the depth values (i.e., the *z*-values) should **`increase`** **`inward`** the screen.
+
+> Consequently, the condition appearing on Line 9 of Algorithm 10.1 should change to:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3f40WE9o5xBCZ9YmNCBnrGfkrYnlkCh2iJYg0wKeSFzRjNo3vuULou2weG1Tm0ECDvcJybbvLCZM1hj2gYqSzJ4MmvaKF9mpEB5ZiTEA719HrPllMS9eRgCS-qhutv0onH8qQPos7U3lFxN3zh4BlL9=w785-h67-no?authuser=0)
+
+> Notice that in case of a left-handed system, the *z*-buffer should be `initialized` to the **`largest possible value`** rather than **`0`** on **Line 3** of Algorithm 10.1.
+
+### Example 10.6: [Z-*buffering*]
+- In Algorithm 10.1 and in case two points having the same depth, which point should be maintained? How may we choose another point?
+
+### Solution 10.6:
+- According to Algorithm 10.1, and since that the condition on **Line 9** is *z* >= *zBuffer(x, y)*, the `contribution` of the `second object` will overwrite that of the `first one`.
+
+> In case we want to always keep the first contribution in case of **equal depth**, we change the condition appearing on **Line 9** to:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3f40WE9o5xBCZ9YmNCBnrGfkrYnlkCh2iJYg0wKeSFzRjNo3vuULou2weG1Tm0ECDvcJybbvLCZM1hj2gYqSzJ4MmvaKF9mpEB5ZiTEA719HrPllMS9eRgCS-qhutv0onH8qQPos7U3lFxN3zh4BlL9=w785-h67-no?authuser=0)
+
+
+## 10.5 Space Partitioning
+- ***Space partitioning*** is a `process` that `partitions` the `space` into <u>two</u> or <u>more</u> **`disjoint`** **`non-overlapping`** **`adjacent`** **`parts`** or **`sub-spaces`**.
+
+> Each part or sub-space can be split recursively again into other parts.
+> - These parts can be organized into a tree that is referred to as a ***space partitioning tree***.
+> > Such a tree can be `traversed easily` to obtain the `correct order` of the parts in space.
+- A ***hyperplane*** is used to partition the space.
+   - Points on one side of the hyperplane belong to one of the sub-spaces resulted out of the partitioning process.
+   - While points on the other side belong to the other sub-space.
+- Practically, points residing on the hyperplane are assigned arbitrarily to any of the sides.
+
+> A hyperplane may be a:
+>    1. Point dividing a line into two rays.
+>    2. A line dividing a plane into two half-planes.
+>    3. A plane dividing a dividing a 3D space into two half-space.
+
+> A hyperplane is defined as listed in Table 10.1.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dS3jrsXdYt6uearffjvNjhr51i5Sgi8avhe3DcWRT7jEHHIfl-B5rc7D5JFsYUDssu-yq0yRpPs2YtT0tJtUmKKYtf42HzXr5ZaeH_A1miI25pQ25QBX9dAkrN6RdOmr8e5U4U71Ykt6u2sGD-YHtY=w1006-h208-no?authuser=0)
+- Different space partitioning trees (.e.g, **BSP trees**, **quadtrees**, and **octrees**) are the outcome of different space partitioning techniques where:
+   - The `number` of `dividing hyperplanes`.
+   - The `number` of `sub-spaces` formed differ as listed in Table 10.2.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dS3jrsXdYt6uearffjvNjhr51i5Sgi8avhe3DcWRT7jEHHIfl-B5rc7D5JFsYUDssu-yq0yRpPs2YtT0tJtUmKKYtf42HzXr5ZaeH_A1miI25pQ25QBX9dAkrN6RdOmr8e5U4U71Ykt6u2sGD-YHtY=w1006-h208-no?authuser=0)
+
+> In the following section, we will discuss BSP trees as an example of **`list-priority algorithms`** that can be used to determine:
+>    - Which surfaces are displayed in the beginning.
+>    - And which may overdraw them.
+
+### 10.5.1 Binary Space Partitioning Trees
+- As listed in Table 10.2, any space can be split or partitioned using a single plane into sub-spaces.
+  - This **splitting process** can be expressed as a **`binary tree`** where a <u>root node</u> representing the `whole space` has <u>two children</u> representing the `two sub-spaces after splitting`.
+
+> This binary tree is referred to as a ***binary space partitioning tree*** or a ***BSP tree***.
+- The BSP tree algorithm (Fuchs et al. 1979a, b, 1980a, b) is an efficient approach to solve the visibility problems for ***static scenes*** where objects ***do not move*** (while viewpoint moves).
+
+#### 10.5.1.1  Constructing BSP Trees
+- The algorithm of constructing the BSP tree starts with picking up a **surface** or a **polygon** to represent the root of the tree.
+
+> Note that the <u>BSP tree generated may differ</u> according to the polygon selected to represent the root.
+> > However, rendering the scene should be the same regardless of the choice of the root polygon.
+> - The plane of the root polygon is used to split or partition the scene into two sub-spaces.
+
+- One sub-space is in **`front`** of the root polygon according to its **`surface normal`** while the other one is **`behind it`**.
+
+> In some cases, polygons may lie on <u>both sides</u> of the partitioning plane.
+> - In such cases, those polygons get split into parts by the root partitioning plane.
+> - Each part is assigned to the corresponding sub-space.
+
+> The same procedure is applied again to the front and back sub-spaces.
+> - Thus, for each sub-space, a **`polygon`** is picked to be a **`child`** of the previous tree root.
+> - This child's plane is used to partition this sub-space again into two sub-spaces.
+
+> The procedure is repeated recursively until each sub-space contains only `one polygon`.
+
+- This algorithm for creating the BSP tree is listed in Algorithm 10.2.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fq9nZtKZdJGduKCO-mVqfOvaSeTNOZcUov8u49sCFQ0HW5zG7nOdyXqFtWvWCbdqMYe5i1ftX-UKxjb8Jre3DeLaJEd5Br6z0Q-kNg2vPHxH-n201FVYghcwKcdIpCT8bY1zT5yeQBZOnm0_D0jGPw=w583-h464-no?authuser=0)
+
+### Example 10.7: [Partitioning using BSP trees]
+- Figure 10.8 shows a top view of a 3D scene that contains **`six polygons/surfaces`** where the **`normal vectors`**  to those surfaces are shown as ***arrows***.
+   - It is required to partition this scene using a BSP tree.
+   - Use polygon `"3"` as a root for the tree.
+
+### Solution 10.7: 
+- The partitioning process starts with splitting the space along polygon "3" as shown in Fig. 10.9 (a).
+   - This step corresponds to creating the root of the BSP tree as shown in Fig. 10.9 (b).
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fwhQd4OHgaDWVvFltnrNWR3PLklK23Z8Ysz5hKsXPw8fOnYtqgocBi_TrRfnilZXd627DrwH6Xn0mAxR7yhp_pRxOK-v3CGVdwJ2vzd7o2nL_LhSeG5rih8pu2o0mkW6017E9U3IjNg-uUi9NB6VoG=w435-h481-no?authuser=0)
+
+> Now, the whole space is split into two sub-spaces.
+>    - ***Front***.
+>    - ***Back***.\
+>    with respect to the normal to polygon "3" that represents the root.
+
+> We can split the front sub-space along polygon "1" as shown in Fig.10.9\(c\).
+> - This step creates node "1" as a <u>front child node</u> under the root as depicted in Fig. 10.9 (d).
+> - Notice that polygon "2" is in the <u>back of polygon "1"</u>; hence a back  child is created for "node 1".
+> - Also, notice that no surfaces exist in front of "node 1"; hence, <u>no front child</u> is created for this node.
+
+> Working with <u>back sub-space</u> of the root "3", we split along **`polygon "5"`** as shown in Fig. 10.9 (e) where there are **`polygon "4"`** in `front` and **`polygon "6"`** in the `back`.
+>   - This step creates node "5" as a <u>back child</u> of the root and nodes "4" and "6" as its front and back nodes respectively.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fwhQd4OHgaDWVvFltnrNWR3PLklK23Z8Ysz5hKsXPw8fOnYtqgocBi_TrRfnilZXd627DrwH6Xn0mAxR7yhp_pRxOK-v3CGVdwJ2vzd7o2nL_LhSeG5rih8pu2o0mkW6017E9U3IjNg-uUi9NB6VoG=w435-h481-no?authuser=0)
