@@ -263,3 +263,129 @@ Where **|| ||** denotes the norm.
 >   - This step creates node "5" as a <u>back child</u> of the root and nodes "4" and "6" as its front and back nodes respectively.
 
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fwhQd4OHgaDWVvFltnrNWR3PLklK23Z8Ysz5hKsXPw8fOnYtqgocBi_TrRfnilZXd627DrwH6Xn0mAxR7yhp_pRxOK-v3CGVdwJ2vzd7o2nL_LhSeG5rih8pu2o0mkW6017E9U3IjNg-uUi9NB6VoG=w435-h481-no?authuser=0)
+
+### Example 10.8: [Partitioning using BSP trees-choosing different root]
+- Resolve Problem 10.7 using **`polygon "5"`** as a root for the BSP tree.
+
+### Solution 10.8
+- The steps of partitioning the space and creating the BSP tree are shown in Fig. 10.10.
+  - Notice that the **`final tree`** created is **`different`** from that created in Fig. 10.9 (f).
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eFWFJRnr9gsfTJ1od2wDk2hBZARFrUS5YpM6rrAXzbMk4G1FPYZ0hNa2-26U6wcbaYtsQyzYQ1YxO76yapE-UvplSrWo0ShqqMBVxsy41Tv_ZiCTY5TUb8Ojl0pnhXxFBWfaxHqwxej1ueG3s_ehTx=w459-h492-no?authuser=0)
+
+### Example 10.9: [Partitioning using BSP trees]
+- A 3D game is designed as consisting of a number of rooms specified by their walls.
+
+> One of those rooms is shown as a <u>top view</u> in Fig. 10.11 (a) and as a <u>3D model</u> in Fig. 10.11 (b).
+- The **`normal vectors`** to the `planes of these walls` are pointed to the inside of the room as shown in Fig. 10.11 (a).
+
+> It is required to partition this space using a BSP tree.
+> > You may use **`"wall 3"`** as a root for the tree.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dflJTPGMgUUS8Nzvdh-dq_8TATVgG9e9Yn-DE4XCi_B0uGi5mADuXFATGD-zneuXxP9SBP8a6GPJmPZ-Ti0ieWZit7TiyNZb2wiKh0Vu3X37D7dyL8ZJCoLcAUnAoPt7Duq8-xGn9ixV0_O6yqJhtj=w1006-h403-no?authuser=0)
+
+### Solution 10.9:
+- The partitioning process starts with splitting the space along wall "3" as shown in Fig. 10.12 (a).
+  - This step corresponds to creating the root of the BSP tree as shown in Fig. 10.12 (b).
+  - This also creates two sub-spaces; one in front of **`wall "3"`** and the other behind it.\
+&nbsp;
+- Complying with this partitioning, **`wall "6"`** is split into two parts; **"6a"** and **"6b"** that go with the back and front sub-spaces respectively.\
+&nbsp;
+- Now, partitioning the front sub-space along **`wall "6b"`** (Fig. 10.12 \(c\)) creates the front child **`"6b"`** for the root as shown in Fig. 10.12 (d).
+  - There are no walls in back of **`wall "6b"`**; hence, no back child is generated for node "6b".
+  - On the contrary, a front child is generated for **`node "6b"`** to refer to wall **`"7"`**.\
+&nbsp;
+- The same procedure is applied to the back sub-space of the root represented by **`node "3"`**.
+  - This is by partitioning along **`"4"`**, **`"5"`** and **`"1"`** as shown in Fig. 10.12 (e), (g) and (i).
+
+> These steps generate nodes **`"4"`**, **`"5"`**, **`"6a"`**, **`"1"`** and **`"2"`** as shown in Fig. 10.12 (f), (h) and (j) respectively.
+> - The later represents the final BSP tree.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3f-EuXhzGBn-Q-Q7mFfozTUHHI2kDDMluDh8h1gXnXksb_0js2iRPORpDSXYXDK2PNLtp0WP8Ncik7M5Wb69NtEWF2ZVGIE7a4VVN4Sq1jfcUkCRfZxZ1tz1JBS_watUcJOmPaIZrcQmAKa4zDUfyLt=w338-h479-no?authuser=0)
+
+
+### 10.5.1.2 Rendering Using BSP Trees
+> Once a BSP has been built for a given static scene, it can be used to **`render`** the scene from an **`arbitrary viewpoint`**.
+> - The BSP tree can be <u>traversed</u> to lead to an <u>priority-ordered polygon list</u> according to the viewpoint.
+- Considering the root of the tree, if the `viewpoint` is in the `front side` of the `root's plane`, then polygons in the `back side` should be displayed first.
+   - This is followed by displaying the `root` that may hide polygons in the back side.
+   - Then displaying the polygons in the `front side`, which may hide the root.
+
+> The **order** of **displaying polygons** is reversed if the viewpoint is in the back side of the root.
+> - In other words, polygons in the front side are displayed before the root, which is displayed before the polygons in the back side of the root.
+- **Finally,** the algorithm is applied ***recursively*** to the root's children.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cSUUQNC1zkTQxCFbzZXFhz7DCrxC8zL42q0Yf51M02unDKDOhzqF5JpwlnNwTR3z-P_8Dr6eOss4DkRny4dskE5Qgs49N5VcbII4FVvVqW44-HIwVgLpxIJNwVg5FufSxFF31-OJvEYFPdTSla24K-=w614-h383-no?authuser=0)
+
+### Example 10.10: [Order of displaying polygons given a BSP tree]
+- Figure 10.13 shows a top view for a scene while Figure 10.12 (j) shows the BSP tree to partition this space.
+- Using the BSP tree, determine the order of displaying the polygons of the scene according to the **location** of the **viewpoint** as well as the **viewing direction** as indicated in Fig. 10.13.
+
+### Solution 10.10: 
+- The <u>first step</u> in the solution is to determine the **`relative position`** of the viewpoint with respect to the root node.
+
+> In our case, the viewpoint is in the <u>front sub-space</u> of the root node.
+> - Hence, the back sub-space should be displayed followed by the root followed by the <u>front sub-space</u>.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cN-8MavzLycwG1c6wXe4iwToHctszFdFYXYVEksseIKjb40ToMH9q2KKMg5daHJyW5eMby368blEkOL3D79QvamEwpnqn1L-g6gl5VcOdeA7iWJZLf7W1DUZYudKk_ygrHgOn_HCsAllt4TaHPSgFA=w749-h420-no?authuser=0)
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fKSij_2Yuk6zJGxOupFjExP5zp2D-hjtG-xa4UMOaJ7-xhm0H8RuEVPDNJgqEj2wRAfYPWSMzfZEaqBthtUjE0Jlv1-_AifjRNz9ezoAkGAxa2WQKADNnv8iSC2QAognkmKXFUGm8vlu5RxHmGupo6=w750-h300-no?authuser=0)
+1. The back sub-tree rooted at **`node "4"`**:
+   - The viewpoint is in back of **`node "4"`**
+   - Hence, the front sub-space rooted at **`"node 5"`** should be displayed followed by 4.\
+   &nbsp;
+       - The back sub-space contains nothing.
+       - Display **`node 5`**.
+       - The front sub-tree rooted at **`node "6a"`**: The sub-tree is the leaf node "6a". Thus, display node "6a".\
+     &nbsp;
+    - The back sub-tree rooted at **`node "1"`**: The viewpoint is in front of **`node "1"`**. Hence, the back sub-space should be displayed followed by the root followed by the front sub-space.\
+    &nbsp;
+       - The back sub-space contains nothing.
+       - Display **`node "1"`**.
+       - The front sub-tree rooted at **`"2"`**: The sub-tree is the leaf node "2". Thus display **`node "2"`**.
+2. Display the main root; **`node "3"`**.
+3. The front sub-tree rooted at **`node "6b"`**:   
+   - The viewpoint is in front of **`node "6b"`**.
+   - Hence, the back sub-space should be displayed followed by the root followed by the front sub-space.
+       - The back sub-space contains nothing.
+       - Display **`node "6b"`**.
+       - The front sub-tree rooted at **`node "7"`**: The sub-tree is the leaf node "7". Thus, display node "7".\
+&nbsp;
+- **Conclusion:** the sequence of displaying the nodes is **"5"**, **"6a"**,**"4"**, **"1"**, **"2"**, **"3"**, **"6b"** and **"7"**.
+
+> The projects of these nodes onto the image plane are shown in **`Fig. 10.14`**.
+> > Notice that these are the same projections displayed in **`Fig. 10.11 (b)`**.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3co2lRwDDT_y5FFefDb3LTz1LtxuwHLTUTrqhuGUeZhTH68wD1yedT1yKCIWC_VZsdJTASL_WLyWlL4G28jq543WvDzusZHN7M157LoEAvsxCWT1NvPKfqSWi7M3aLguru3nREOP4Skg58YKaVkmNFZ=w715-h451-no?authuser=0)
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3d90xaS8xtiBc5CO9GGw1AlUvEOfeAc0BHU_3WLQzFALj5bUu46ltc0B62p-Y8vdwfgQnFncRGmSZdLdL83Glb2cYcbo7Dz2TaO4zweBmz90yhoyl4cM2L7DlJ14Bphb5dwom2yOQInKysHNTCq_LHY=w352-h220-no?authuser=0)
+
+## 10.6 Ray Casting
+- ***Ray casting*** is a `technique` used to determine the **`objects`** seen in an **`image`** through a **`camera`** by detecting objects intersected by **`rays`**.
+
+> You may think of an image as a window that you use to see what is in the scene.
+- Emit a <u>ray</u> from the <u>camera location</u> (i.e., center of projection) to intersect <u>each and every pixel</u> in the image and <u>extend it</u> until it hits an object in the scene. 
+   - The point of intersection is the location of what should be seen through that pixel.
+   - The color assigned to the pixel under consideration depends on the ***radiance*** emanating from the ***surface*** of the ***object*** at the ***point of intersection***.
+
+### 10.6.1 Ray Through Pixels
+> As mentioned above, a ray is constructed for each pixel.
+- In order to determine the equation for the ray, you need to specify:
+   - The location of the camera in space, which is <u>known</u> (i.e., <img src="https://render.githubusercontent.com/render/math?math=\textbf{P_0}">).
+   - And the location of the pixel in space (i.e., <img src="https://render.githubusercontent.com/render/math?math=\textbf{P}">) , which can be <u>estimated</u>.
+
+> Figure 10.15 (a) shows the location of the camera at <img src="https://render.githubusercontent.com/render/math?math=\textbf{P_0}"> along with three vectors;
+>    - **up**, which points **upwards**.
+>    - **towards** which points towards the image plane.
+>    - **right** which is perpendicular to both **up** and **towards**; i.e., **right = towards x up**.
+
+> Do not get confused between `these axes` and the `view reference coordinate system` discussed in Sect. 9.1.1.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eNRtcnD_Qx0zpS8arIUQ5sWe6VxnN8vH3OecC4m9PN0gfWPa310v3x-xt9AWDblwcl0PFz9fM920NqygZjuoz_OK_fDkioefdagpFe4yvHAH91Y4yaZ-63uQ1_C_dr4R6tmXWA1-wH9ylsJQcOl3U-=w485-h498-no?authuser=0)
+- Figure 10.15c shows the dotted triangle <img src="https://render.githubusercontent.com/render/math?math=\bigtriangleup\textbf{P_0P_1P_2}"> that appears in Fig. 10.15 (a) from the relationships depicted, we can write:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dGAOTs3m_k8sAjiHcm9lc8XXbvD_PV4SXyc8ekiw49rqDCaXeA-h_bXsP1ZdgrUfe-hHlnMLl8x4OFLO8YR5oxFbb1VQmgRDkCB60eQsmrCCJK71U2VKufQeK24JVFNrx9aIBSwGEeRqVaIno8q0eq=w824-h87-no?authuser=0)\
+where <img src="https://render.githubusercontent.com/render/math?math=\textbf{P_0}"> is the 3D location of the camera.\
+<img src="https://render.githubusercontent.com/render/math?math=\textbf{P_1}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{P_2}"> are the 3D locations of the `first` and `last` pixels in the `current image pixel row`.\
+<img src="https://render.githubusercontent.com/render/math?math=\textbf{up}"> is a **`3D unit vector`** that points upwards.\
+<img src="https://render.githubusercontent.com/render/math?math=\textbf{towards}"> is a **`3D unit vector`** that points perpendicularly to the image plane.\
+<img src="https://render.githubusercontent.com/render/math?math=\textbf{right}"> is a a **`3D unit vector`** that is perpendicular to both <img src="https://render.githubusercontent.com/render/math?math=\textbf{up}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{towards}">.
