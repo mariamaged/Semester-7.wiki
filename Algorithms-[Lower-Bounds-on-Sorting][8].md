@@ -1,0 +1,73 @@
+# Algorithms - Sorting in Linear Time
+> We have now introduced several algorithms that can `sort` ***n numbers*** in <img src="https://render.githubusercontent.com/render/math?math=O(nlog(n))"> time.
+> - **`Merge sort`** and **`heapsort`** achieve this `upper bound` in the `worst case`.
+> - **`Quicksort`** achieves it on `average`.
+
+> Moreover, for each of these algorithms, we can produce a sequence of ***n input numbers*** that causes the algorithm to run in <img src="https://render.githubusercontent.com/render/math?math=\Omega(nlog(n))"> time.
+- These algorithms share an <u>interesting property</u>: *the sorted order they determine is based only on comparisons between the input elements*.
+> We call such sorting algorithms ***comparison sorts***.
+> - All the algorithms introduced thus far are comparison sorts.
+
+## 8.1 Lower bounds for sorting
+- In a comparison sort, we use only comparisons between elements to gain order information about an input sequence <img src="https://render.githubusercontent.com/render/math?math=<a_1, a_2, ..., a_n>">.
+- That is, given two elements <img src="https://render.githubusercontent.com/render/math?math=a_i"> and <img src="https://render.githubusercontent.com/render/math?math=a_j">, we perform one of the tests <img src="https://render.githubusercontent.com/render/math?math=a_i < a_j, a_i <= a_j, a_i = a_j, a_i >= a_j, a_i > a_j"> to determine their **relative order**.
+
+> We may not inspect the values of the elements or gain order information about them in any other way.
+- **Assumption:** In this section, we assume without ***loss of generality*** that ***all*** input elements are ***`distinct.`***\
+&nbsp;
+- Given this assumption, comparisons of the form <img src="https://render.githubusercontent.com/render/math?math=a_i = a_j"> are useless, so we can assume that no comparisons of the form are made.
+- We also note that the comparisons <img src="https://render.githubusercontent.com/render/math?math=a_i <= a_j, a_i >= a_j, a_i > a_j"> and <img src="https://render.githubusercontent.com/render/math?math=a_i < a_j"> are all <u>equivalent</u> in that they yield <u>identical information</u> about the **relative order** of <img src="https://render.githubusercontent.com/render/math?math=a_i"> and <img src="https://render.githubusercontent.com/render/math?math=a_j">.
+> We therefore assume that all comparisons have the form <img src="https://render.githubusercontent.com/render/math?math=a_i <= a_j">.
+
+### The decision-tree model
+> We can view comparison sorts **`abstractly`** in terms of **`decision trees`**.
+- A ***decision tree*** is a ***full binary tree*** that represents the comparisons between elements that are performed by a particular sorting algorithm on an input of a given size.
+
+> **`Control`**, **`data movement`**, and **`all other aspects`** of the algorithm are ignored.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cGcFZof_HtM8E1_GpMFoDQBz2gZTl8HtgEyUv8VWhqIX8f06CFHLqqPsbDLL-uvZpXoq1qZJtHfgVsPALDWLfi40kF9UyIrT4SfpVcELcfw0ZSnpB10SloVT43RPU2kZ4c_FH1q0WQ-yFbtCmjTMhi=w934-h480-no?authuser=0)
+- Figure 8.1 shows the decision tree corresponding to the **insertion sort algorithm** from Section 2.1 operating on an input sequence of three elements.\
+&nbsp;
+- In a decision tree, 
+    - We annotate each <u>internal node</u> by ***i:j*** for some ***i*** and ***j*** in the range ***1 <= i, j <= n***, where ***n*** is <u>number of elements</u> in the input sequence.
+    - We also annotate each <u>leaf</u> by a <u>permutation</u> <img src="https://render.githubusercontent.com/render/math?math=<\pi(1), \pi(2), ..., \pi(n)>">.
+
+> **<u>The execution</u>** of the sorting algorithm corresponds to tracing a `simple path` from the root of the decision tree down to a leaf.
+- Each internal node indicates a comparison <img src="https://render.githubusercontent.com/render/math?math=a_i <= a_j">.
+   - **The left subtree** then dictates subsequent comparisons once we know that <img src="https://render.githubusercontent.com/render/math?math=a_i <= a_j">.
+   - **The right subtree** dictates subsequent comparisons knowing that <img src="https://render.githubusercontent.com/render/math?math=a_i > a_j">.
+- When we come to a leaf, the sorting algorithm has established the ordering <img src="https://render.githubusercontent.com/render/math?math=a_{\pi(a)} <= a_{\pi(2)} <= ... <= a_{\pi(n)}">.
+   - Because any `correct sorting algorithm` must be able to produce each permutation of its input, each of the **n!** permutations on **n** elements must appear as one of the leaves of the decision tree for a `comparison sort to be correct`.
+   - Furthermore, each of these leaves must be reachable from the root by a downward path corresponding to `an actual execution of the comparison sort`.
+
+> We shall refer to such leaves as **"reachable"**.
+>   - Thus, we shall consider only decision trees in which each permutation appears as a **reachable tree**.
+
+### A lower bound for the worst case
+- The `length` of the `longest simple path` from the `root` of a decision tree to any of its `reachable leaves` represents -->
+   - The **worst-case number of comparisons** that the corresponding sorting algorithm performs.
+   - Consequently, the **worst-case number of comparisons** for a given comparison sort algorithm equals the **`height`** of its **`decision tree`**.
+
+> A **`lower bound`** on the heights of all decision trees in which each permutation appears as reachable leaf is therefore a **`lower bound`** on the **`running time`** of any comparison sort algorithm.
+
+### *Theorem 8.1*
+- Any comparison sort algorithm requires  <img src="https://render.githubusercontent.com/render/math?math=\Omega(nlog(n))"> comparisons in the worst case.
+
+### *Proof*
+- From the preceding discussion, it suffices to determine the **`height`** of a **`decision tree`** in which each permutation appears as a reachable leaf.
+
+> Consider a **decision tree** of height ***h*** with ***l*** reachable leaves corresponding to a comparison sort on ***n*** elements.
+> - Because each of the **n!** permutation of the input appears as some leaf, we have **n! <= l**.
+> - Since a binary tree of height ***h*** has no more than ***2^h*** leaves, we have:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3e4hiM-EKEgucWaIk5bUQxZ1jw5I5w_N6bKMtn9hEiaSOBR0PFbTbIdvnrioIQfJwVF8XorQkFOXt54jLjGaJhuiur7xcNVEdFZ033DmKi5TlxY2596WjLbKk7djTUlCIZnGCFPF3EkEMpFMIt_wCiC=w171-h60-no?authuser=0)\
+which, by taking logarithms, implies
+
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3czm6JzSN090P8HWvKr64IyZJWkvNb6G4UJYT6qOOsLm3aqX3Ec8tfNygkjxffbgvjeTEyZoS3acBBJ4EmGGiW8J5_8pDWcpPU9qq32Be0aaGWr1httIk-D1vCcggl6WTuNy8DN28FKjz1Dz1ZgqYTS=w881-h113-no?authuser=0)
+
+### *Corollary 8.2*
+- **Heapsort** and **mergesort** are ***asymptotically optimal comparison sorts***.
+
+### *Proof*
+- The O(nlog(n)) **`upper bounds`** on the **`running times`** for **heapsort** and **mergsort** match the <img src="https://render.githubusercontent.com/render/math?math=\Omega(nlog(n))"> **`worst-case lower bound`** from Theorem 8.1.
