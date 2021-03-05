@@ -39,3 +39,30 @@
    - For example, the trie shown in Figure. 23.14 has several **`internal nodes`** with <u>only one child</u>.
 
 > We can implement a trie with a tree storing characters at its nodes.
+
+### Theorem 23.4 
+- *A standard trie storing a collection S of s strings of total length n from an alphabet size of d has the following properties:*
+   - Every internal node of *T* has at most *d* children.
+   - *T* has *s* external nodes.
+   - The height of *T* is equal to the length of the longest string in *S*.
+   - The number of nodes of *T* is O(n).
+
+> The **worst case for the number of nodes** of a trie occurs when no two strings share a ***common nonempty prefix***-that is, except for the root, all internal nodes have `one child`.
+- A trie *T* for a set *S* of strings can be used to implement a **`dictionary`** whose **`keys`** are the strings of *S*.
+   - Namely, we perform a search in *T* for a string *X* by tracing down from the root the path indicated by the characters in *X*.
+   - If this path can be (1) **`traced`** and (2) **`terminates`** at an external node, then we know ***X*** is in the ***dictionary***.
+	> For example, in the trie in Figure 23.14, tracing the path for "bull" ends up at an external node.
+	- If this path (2) **`cannot be traced`** or (2) the path **`can be traced but terminates at an internal node`**, then ***X*** is ***not in the dictionary***.
+	> In the example in Figure 23.14, the path for "bet" cannot be traced and the path for "be" ends at an internal node.
+	>> Neither such word is in the dictionary.
+- Note that in this implementation of a dictionary, **`single characters`** are compared instead of the **`entire string (key)`**.
+
+#### Analysis
+> It is easy to see that the **`running time`** of the <u>search</u> for a string of size ***m*** is ***O(dm),*** where d is the size of the alphabet.
+- Indeed, we visit `at most m + 1 nodes`of *T* and we spend ***O(d)*** time at each node.
+
+> For some alphabets, we may be able to improve the time spent at a node to be ***O(1)*** or ***O(log(d))*** by using a dictionary of characters implemented in a <u>hashtable</u> or <u>lookup table</u>.
+> - However, since ***d*** is constant in most applications, we can stick with the simple approach that takes ***O(d)*** time per node visited.
+
+#### Application to Word Matching
+- From the above discussion, it follows that we can use a trie to perform a **`special type`** of ***pattern matching***, called ***word matching***, where we want to determine whether a given pattern matches one of the words of the text exactly.
