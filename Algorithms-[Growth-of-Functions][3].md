@@ -241,3 +241,68 @@ there is only a `single anonymous function` (a function of *i*).
 > Thus, our example means that for ***`any`*** function <img src="https://render.githubusercontent.com/render/math?math=f(n) \in \Theta(n)">, there is ***`some`*** function <img src="https://render.githubusercontent.com/render/math?math=g(n) \in \Theta(n^2)">, such that <img src="https://render.githubusercontent.com/render/math?math=2n^2 %2B f(n) = g(n)"> for all ***n***.
 > > In other words, the right-hand side of an equation provides a <u>coarser level of detail</u> than the left-hand side.
 
+
+### *o*-notation
+- The ***asymptotic upper bound*** provided by *O*-notation may or may not be ***asymptotically tight***.
+- The bound <img src="https://render.githubusercontent.com/render/math?math=2n = O(n^2)"> is ***asymptotically tight***.
+   - But the bound <img src="https://render.githubusercontent.com/render/math?math=2n = O(n^2)"> is not.
+
+> We use *o*-notation to denote an `upper bound` that is `not asymptotically tight`.
+- We formally define o(g(n)) as the set: <img src="https://render.githubusercontent.com/render/math?math=o(g(n)) = {f(n): \text{for any positive constant c>0, there exists a constant} n_0>0 \text{such that} 0 <= f(n) < cg(n) \text{for all} n >= n_0}">
+- **Example:** 
+   - <img src="https://render.githubusercontent.com/render/math?math=2n = o(n^2)">.
+   - <img src="https://render.githubusercontent.com/render/math?math=2n^2 \neq o(n^2)">.
+
+> The definitions of *O*-notation and *o*-notation are similar.
+> - The <u>main difference</u> is that in ***f(n) = O(g(n))*** --> the bound ***0 <= f(n) <= cg(n)*** holds for `some constants c > 0`.
+> - But in ***f(n) = o(g(n))*** --> the bound ***0 <= f(n) < cg(n)*** holds for `all constants c > 0`.
+- Intuitively, in *o*-notation, the function ***f(n)*** becomes insignificant relative to ***g(n)*** as ***n*** approaches `infinity`.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fwaPYEVFiwMYA6eoh0yzfKv7ELTBQ0htVUgFTC7_enKKcjf6m5-inlv9kdkmqyGQDGsVwyRSpZT9an1mxpsm-9RIUKyAzjOEgmrF_VZ1bDW6x7dAYOjGD6R_SaR3fDrsg-S98l8utATpK8c4PW6kqQ=w990-h95-no?authuser=0)
+
+> Some authors use this limit as a **definition** of the *o*-notation.
+> - The definition in this book also restricts the **anonymous functions** to be **asymptotically nonnegative**.
+
+### <img src="https://render.githubusercontent.com/render/math?math=\omega">-notation
+- By analogy, <img src="https://render.githubusercontent.com/render/math?math=\omega">-notation is to <img src="https://render.githubusercontent.com/render/math?math=\Omega">-notation as *o*-notation is to *O*-notation.
+> We use <img src="https://render.githubusercontent.com/render/math?math=\omega">-notation to denote a **lower bound** that is **not asymptotically tight**.
+- One way to define it is by:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3faxf5MNBUo8_xs18DK-McSD-CRcrmhemmm4CeOldGth1kc2T-8nDtrORDMe_7TNNbwnxkW-sYJ0m0ocPsv3aESN-qTHe8fWePXRM_Yaf2whcJAhRhfv9YgsQiED_1eN3LlfJ5Ug5dxO8jlPXw6dK6W=w606-h50-no?authuser=0)
+- Formally, however, we define <img src="https://render.githubusercontent.com/render/math?math=\omega(g(n))"> as the set:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3d0VvaDdIHfEWR224U4EHRxHvQME3g4rlyg5ulnhXO1v87CqCg1g6Izj8w0JrHJcA0X_gjWpkX5etzYdR3tQmOXgMc5dpxTuyW7UwJcRKXl0IhSTSOutO7-0J1Jum9zM5DbbjiXoP66Xa8T_6ZjXmq1=w982-h90-no?authuser=0)
+
+- For example, <img src="https://render.githubusercontent.com/render/math?math=n^2/2 = \omega(n)">.
+- But <img src="https://render.githubusercontent.com/render/math?math=n^2/2 \neq \omega(n^2)">.
+- The relation <img src="https://render.githubusercontent.com/render/math?math=f(n) = \omega(g(n))"> implies that:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dWv1PO3tQ4wiBS2GYoxL9ZPMOFcj4h5C1r7oU6-mfXj64fjTGoX6FEXZl5DvITBCbe-5X-vUUNR1D82_jXD2euPjptuvO1ylIuvxrIMRnT5QYmgGvLzzBgElSc0xnKA8MLSMjnAS1kPNcYIOiC5xfQ=w281-h90-no?authuser=0)\
+if the limit exists.
+- That is, ***f(n)*** becomes ***arbitrarily large*** relative to ***g(n)*** as ***n*** approaches ***infinity***.
+
+### Comparing Functions
+> Many of the <u>relational properties</u> of **`real numbers`** apply to ***asymptotic comparisons*** as well.
+- For the following, assume that ***f(n)*** and ***g(n)*** are **`asymptotically positive`**.
+
+#### Transitivity
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fa3UeD5dEQxLdmj6mZYGMGY382pUEB0Wnlgkkor7zPb3GcZD4L4QiljRyTmPCgQeJ76W_ctRbQwTMigU96ij4_wgj_d87adYn40Eo3KzIbzoe1yTyWpwVbJxT7117Yb_-tNdIw3s3KS9T7REAr05mP=w904-h246-no?authuser=0)
+
+#### Reflexivity
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dpih9sjx1Bmj-HdGKMK9uaG53Tk680YISfVb4SXK0woLOpchrQyfK_WoBr-9oN1e1-umZmWgMAR2A1Os47XLm2419VELxW4jtsnrqA_LN-vJShb3PSPAbqgeOnwLrQohexgRd46T1uYqEfNfoxLATw=w354-h173-no?authuser=0)
+
+#### Symmetry
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3c3Q0SwOF2KbiwhfepWf-m1OFQsImOmEGMWuqTo9eADNSBBBdSFa3Nsk99Csu1QRquKApj_53ucR_2uNPMFBGGJrRPtFBCbFhYl_MGv_gQ_IhK2ovSpCDlimF7Wb-ob3DhxLGwN6vStCWSnauZjQJGg=w687-h67-no?authuser=0)
+
+#### Transpose Symmetry
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dGZtYQ0zi_vOUtxQVD1bDlZOB7xkHXkC1ggTWYlvj9C0rvdSRzTLaCTS9p4UCWLMjnR-gF48FTCDWWcP-qOJKKK3s0xtYwieQW8JNAPAvkcjx9QdAp0zN4eTiBScZw38EIUms8hmWKVFmfPj3bOWt-=w958-h119-no?authuser=0)
+- Because these properties hold for asymptotic notations, we can draw an analogy between:
+   - The asymptotic comparison of `two functions` ***f*** and ***g***.
+   - The comparison of two `real numbers` ***a*** and ***b***.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dMOJujrMYgPqOx2rquNb29FcV9L0FMy_6WddS6mcS-yVWaa3OBKBBWMQdG1XABM2DvBh3ZDuzX_jYSxG0d1Ujpg9_Q9AuAAlUg7o1braoUF7E3iRPTjkbPAzsWXWTcJBpmwTpbe7EgCco13LTKe-Yf=w694-h230-no?authuser=0)
+
+- We say that ***f(n)*** is ***asymptotically smaller*** than ***g(n)*** if:
+   - <img src="https://render.githubusercontent.com/render/math?math=f(n) = o(g(n))">.
+- We say that ***f(n)*** is ***asymptotically larger*** than ***g(n)*** if:
+   - <img src="https://render.githubusercontent.com/render/math?math=f(n) = \omega(g(n))">.
