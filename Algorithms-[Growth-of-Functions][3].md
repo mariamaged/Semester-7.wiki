@@ -1,27 +1,30 @@
 # Chapter 3 - Growth of Functions
 - The `order` of `growth` of the `running time` of an algorithm:
-   - Gives a simple **characterization** of the algorithm's **efficiency**.
-   - Ans also allows us to `compare` the **relative performance** of **alternative algorithms**.
+   - Gives a **simple characterization** of the algorithm's **efficiency**.
+   - And also allows us to `compare` the **relative performance** of **alternative algorithms**.
 > Once the input size *n* becomes large enough, 
->   - <u>Merge sort</u>, with its <img src="https://render.githubusercontent.com/render/math?math=\Theta(nlog(n))"> worst case running time beats <u>insertion sort</u>, whose worst case running time is <img src="https://render.githubusercontent.com/render/math?math=\Theta(n^2)">.
+>   - <u>Merge sort</u>, with its <img src="https://render.githubusercontent.com/render/math?math=\Theta(nlog(n))"> **`worst case running time`** beats <u>insertion sort</u>, whose **`worst case running time`** is <img src="https://render.githubusercontent.com/render/math?math=\Theta(n^2)">.
 
 > Although we can sometimes determine the **`exact running time`** of an algorithm, as we did for <u>insertion sort</u>, 
->    - The ***extra precision*** is ***not usually worth*** the ***effort*** of computing it.
+>    - The ***extra precision*** is ***not usually worth*** the ***effort*** of ***computing*** it.
 >    - For large enough inputs, the
->       -  (1) Multiplicative constants and 
->       - (2) Lower-order terms of an exact running time are dominated by the effects of the input size itself.
+>       -  (1) Multiplicative constants.
+>       - (2) Lower-order terms of an exact running time.\
+>       Are dominated by the effects of the input size itself.
 
 > When we look at input sizes large enough to make only the order of growth of the running time relevant, 
 >   - We are studying the ***asymptotic*** efficiency of algorithms.
->  - That is, we are concerned with how the running time of an algorithm increases with the size of the input ***`in the limit,`*** as the input size increases without bound.
+>  - That is, we are concerned with how the running time of an algorithm increases with the size of the input ***`in the limit,`*** as the input size increases ***`without bound.`***
 >  - Usually, an algorithm that is asymptotically more efficient will be the best choice <u>for all but very few inputs</u>.
 
 ## 3.1 Asymptotic Notation
 - The notations we use to describe the asymptotic running time of an algorithm are defined in terms of **functions** whose **domains** are --> **`the set of natural numbers`** <img src="https://render.githubusercontent.com/render/math?math=\mathbb{N} = \{0, 1, 2,...\}">.
 > Such notations are convenient for describing the `worst-case running time` function ***T(n)*** which usually is defined only on `integer input sizes`.
 > > We sometimes find it convenient, however, to ***abuse*** asymptotic notation in a variety of ways.
->    - For example, we might extend the notation to the **domain** of **real numbers**.
->    - Or, alternatively, restrict it to a subset of the natural numbers.
+>    - **Option 1:** For example, we might extend the notation to the **domain** of **real numbers**.
+>    - **Option 2:** Or, alternatively, restrict it to a subset of the natural numbers.
+
+> We should make sure, however, to understand the precise meaning of the notation so that when we abuse, we ***do not misuse it***.
 
 
 #### Asymptotic notations, functions, and running times
@@ -29,8 +32,8 @@
 
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3duzlEWlaGXAf1HOVk6h7iI3z_5oVxFk4YRz6VMrHPmIRiALl0NVooSInLZdbwW8-VqjrkbxB-QGRyCrYwlcpx9ZdFTCczdeSi_wZawAlqKksHx_U_Yjuug3oaK_ri0QJKmxcevnDq8nx1q1t4Jnrt-=w852-h484-no?authuser=0)
 
-- Recall that we characterized insertion sort's worst-case running time as <img src="https://render.githubusercontent.com/render/math?math=an^2 %2B bn^2 %2B c">, for some constants ***a***, ***b***, and ***c***.
-- By writing that insertion sort's running time is <img src="https://render.githubusercontent.com/render/math?math=\Theta(n^2))=">, we `abstracted away some details of this function`.
+- Recall that we characterized insertion sort's **`worst-case running time`** as <img src="https://render.githubusercontent.com/render/math?math=an^2 %2B bn^2 %2B c">, for some constants ***a***, ***b***, and ***c***.
+- By writing that insertion sort's running time is <img src="https://render.githubusercontent.com/render/math?math=\Theta(n^2)">, we `abstracted away some details of this function`.
 > Because **`asymptotic notation`** applies to **`functions`**, what we were writing as <img src="https://render.githubusercontent.com/render/math?math=\Theta(n^2)"> was the function <img src="https://render.githubusercontent.com/render/math?math=an^2 %2B bn %2B c">, which in this case happened to characterize the worst case running time of insertion sort.
 - **Note 1:**
    - The functions to which we apply asymptotic notation will usually characterize the `running times of algorithms`.
@@ -52,6 +55,8 @@
    - Instead, we will usually write <img src="https://render.githubusercontent.com/render/math?math=f(n)= \Theta(g(n))">.
    - We shall see later in this section that doing so has its advantages.\
 &nbsp;
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3erzRynD0EZStGEOCX-MJtxZsLTWk7T9zplHdUpbAJxv8k6xgKCiYUqxw7f44mI50WdjK-EyCQ5K5v9Sjk11ElafF4s-5SHNin3KlH9Tg8hFooz7Ha2Mk3MvEcRuhGcmjhwWSKk6l1iUID8LYxwK0Of=w381-h426-no?authuser=0)
 - For all values of ***n*** at and to the right of <img src="https://render.githubusercontent.com/render/math?math=n_0">, the value of <img src="https://render.githubusercontent.com/render/math?math=f(n)"> lies:
    - At or above <img src="https://render.githubusercontent.com/render/math?math=c_1g(n)">.
    - At or below <img src="https://render.githubusercontent.com/render/math?math=c_2g(n)">.
@@ -78,7 +83,7 @@ for all <img src="https://render.githubusercontent.com/render/math?math=n >= n_0
 
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3f1YkMJp_XM6BjguWsk3wbW4KyYWzukKZ2AcedVqdheQkOSWxZ_kvQNTA7GJ3wHZATrJN2RHxlsfhRzNjAAKjgbF6QK8iIq9NAi7nlImZaoVnDl2mX9wWy-dcKNK7c7q3xSUfK5AxI6gCd6bGSs8Nct=w333-h85-no?authuser=0)
 1. We can make the **right-hand inequality** hold for:
-   - Any value of **`n >=1`**.
+   - Any value of **`n >= 1`**.
    - By choosing constants <img src="https://render.githubusercontent.com/render/math?math=c_2 >= 1/2">.
 2. Likewise, we can make the **left-hand inequality** hold for:
    - Any value of **`n >= 7`**.
@@ -96,4 +101,35 @@ for all <img src="https://render.githubusercontent.com/render/math?math=n >= n_0
 	Counter Example
 - We can also use the formal definition to verify that: <img src="https://render.githubusercontent.com/render/math?math=6n^3 \neq \Theta(n^2)">.
 - Suppose for the purpose of **contradiction** that <img src="https://render.githubusercontent.com/render/math?math=c_2"> and <img src="https://render.githubusercontent.com/render/math?math=n_0"> exist such that <img src="https://render.githubusercontent.com/render/math?math=6n^3 <= c_2n^2"> for all <img src="https://render.githubusercontent.com/render/math?math=n>=n_0">.
-- But then dividing by <img src="https://render.githubusercontent.com/render/math?math=n^2"> yields <img src="https://render.githubusercontent.com/render/math?math=n <= c_2/6">, which `cannot possibly hold` for arbitrarily large ***n***, since <img src="https://render.githubusercontent.com/render/math?math=c_2"> is constant.
+- But then dividing by <img src="https://render.githubusercontent.com/render/math?math=n^2"> and 6yields <img src="https://render.githubusercontent.com/render/math?math=n <= c_2/6">, which `cannot possibly hold` for arbitrarily large ***n***, since <img src="https://render.githubusercontent.com/render/math?math=c_2"> is constant.\
+&nbsp;
+- Intuitively, the `lower-order terms` of an ***asymptotically positive*** function can be `ignored` in determining ***asymptotically tight bounds*** because they are insignificant for ***large n***.
+> **Reasoning:** When n is large, even a tiny fraction of the highest-order term suffices to dominate the lower-order terms.
+> > Thus, setting <img src="https://render.githubusercontent.com/render/math?math=c_1"> to a value that is `slightly smaller` than the <u>coefficient</u> of the `highest-order term`.\
+> &nbsp;
+> > And, setting <img src="https://render.githubusercontent.com/render/math?math=c_2"> to a value that is `slightly larger` than the <u>coefficient</u> of the `highest-order term`.
+> - Permits the inequalities in the definition of <img src="https://render.githubusercontent.com/render/math?math=\Theta">-notation to be satisfied.
+
+> The coefficient of the highest-order term can likewise be <u>ignored</u>, since it only changes <img src="https://render.githubusercontent.com/render/math?math=c_1"> and <img src="https://render.githubusercontent.com/render/math?math=c_2"> by a ***constant factor*** equal to the coefficient.
+***
+	Example
+- As an example, consider any quadratic function <img src="https://render.githubusercontent.com/render/math?math=f(n) = an^2 %2B bn %2B c">, where:
+   - ***a***, ***b***, ***c*** are constants.
+   - ***a > 0***.
+
+> **Informally:** Throwing away the lower-order terms and ignoring the constant yields <img src="https://render.githubusercontent.com/render/math?math=f(n) = \Theta(n^2)">.
+
+> **Formally:** to show the same thing, we take the constants:
+>    - <img src="https://render.githubusercontent.com/render/math?math=c_1 = a/4">.
+>    - <img src="https://render.githubusercontent.com/render/math?math=c_2 = 7a/4">.
+>    - <img src="https://render.githubusercontent.com/render/math?math=n_0 = 2.max(|b|/a, \sqrt{|c|/a})">.
+- You may verify that <img src="https://render.githubusercontent.com/render/math?math=0 <= c_1n^2 <= an^2 %2B bn %2B c <= c_2n^2"> for all <img src="https://render.githubusercontent.com/render/math?math=n >= n_0">.
+- **Rule:** In general, for any polynomial ***p(n)*** = <img src="https://render.githubusercontent.com/render/math?math=\sum_{i = 0}^d{a_in^i}">, where:
+   - The <img src="https://render.githubusercontent.com/render/math?math=a_i"> are **`constants`**.
+   - <img src="https://render.githubusercontent.com/render/math?math=a_d > 0">.\
+   we have ***p(n)*** = <img src="https://render.githubusercontent.com/render/math?math=\Theta(n^d)">.
+
+> Since any constant is a degree-0 polynomial, we can express any **`constant function`** as <img src="https://render.githubusercontent.com/render/math?math=\Theta(n^0) = \Theta(1)">.
+> - This latter notation is a minor abuse, however, because the expression does not indicate what variable is tending to ***infinity***.
+> - We shall often use the notation <img src="https://render.githubusercontent.com/render/math?math=\Theta(1)">  to mean either a **`constant`** or a **`constant function`** ***with respect to some variable***.
+
