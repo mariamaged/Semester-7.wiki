@@ -133,3 +133,53 @@ for all <img src="https://render.githubusercontent.com/render/math?math=n >= n_0
 > - This latter notation is a minor abuse, however, because the expression does not indicate what variable is tending to ***infinity***.
 > - We shall often use the notation <img src="https://render.githubusercontent.com/render/math?math=\Theta(1)">  to mean either a **`constant`** or a **`constant function`** ***with respect to some variable***.
 
+
+### *O*-notation
+- The <img src="https://render.githubusercontent.com/render/math?math=\Theta">-notation asymptotically bounds a function from **`above`** and **`below`**.
+
+> When we have only an ***asymptotic upper bound***, we use *O*-notation.
+- For a given function *g(n)*, we denote *O(g(n))* the set of functions: <img src="https://render.githubusercontent.com/render/math?math=O(g(n)) = {f(n): \text{there exist positive constants c and n0 such that} 0 <= f(n) <= cg(n) for all n >= n0}">
+
+> We use *O*-notation to give an upper bound on a function, to within a constant factor.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eT71xTHGjVWdjToPDUqKK5AAmQ-NaO5v9eT3Emhidr3sRrtwZU_ZTRJrO5SbB6ODmj1y5iaNMiyF5H22Dkzd39lcJihqdlkV2XIDuNZTF3q3HbtSt5gCvhF_oLaNr7iNNUTy-nE4kqGucf6HvfujP1=w409-h456-no?authuser=0)
+- For all values **n** at and to the right of <img src="https://render.githubusercontent.com/render/math?math=n_0">, the value of the function ***f(n)*** is on or below ***cg(n).***
+- We write ***f(n) = O(g(n))*** to indicate that a function ***f(n)*** is a member of the set ***O(g(n)).***
+
+> Note that ***f(n)*** = <img src="https://render.githubusercontent.com/render/math?math=\Theta(g(n))"> implies ***f(n)*** = <img src="https://render.githubusercontent.com/render/math?math=O(g(n))">, since <img src="https://render.githubusercontent.com/render/math?math=\Theta"> is a <u>stronger notation</u> than *O*-notation.
+> - Written set-theoretically, we have <img src="https://render.githubusercontent.com/render/math?math=\Theta(g(n)) \subseteq O(g(n))">.
+> - Thus, our proof that any quadratic function <img src="https://render.githubusercontent.com/render/math?math=an^2 %2B bn %2B c">, where **a > 0**, is in <img src="https://render.githubusercontent.com/render/math?math=\Theta(n^2)"> also shows that such quadratic function is in <img src="https://render.githubusercontent.com/render/math?math=O(n^2)">.
+
+> What may be more surprising is that when **a > 0**, any ***linear function an + b*** is in <img src="https://render.githubusercontent.com/render/math?math=O(n^2)">, which is easily verified by taking:
+>    - <img src="https://render.githubusercontent.com/render/math?math=c = a %2B |b|">.
+>    - <img src="https://render.githubusercontent.com/render/math?math=n_0 = max(1, -b/a)">.
+
+> If you have seen *O*-notation before, you might find it strange we should write, for example, <img src="https://render.githubusercontent.com/render/math?math=n=O(n^2)">.
+> - In the literature, we sometimes find *O*-notation informally describing ***asymptotically tight bounds***, that is, what we have defined using <img src="https://render.githubusercontent.com/render/math?math=\Theta">-notation.
+> - In this book, however, when we write ***f(n) = O(g(n)),*** we are merely claiming that some constant multiple of ***g(n)*** is an **`asymptotic upper bound on f(n)`**.
+>    - <u>With no claim about how tight an upper bound it is</u>.
+
+> Distinguishing **`asymptotic upper bounds`** from **`asymptotically tight bounds`** is standard in the algorithms literature.
+- **Usage:**
+    - Using *O*-notation, we can often describe the `running time` of an algorithm by inspecting the `algorithm's overall structure`.
+- **Example:**
+   - The doubly-nested loop structure of the insertion sort algorithm from Chapter 2 immediately yields an <img src="https://render.githubusercontent.com/render/math?math=O(n^2)"> upper bound on the **`worst-case running time`**:
+      - The cost of each iteration of the inner loop is bounded from above by ***O(1)***
+      - The indices *i* and *j* are at most *n*.
+      - The inner loop is executed at most once for each of the <img src="https://render.githubusercontent.com/render/math?math=n^2"> pairs of values for *i* and *j*.
+***
+	Some notes about O(g(n))
+- Since ***O***-notation describes an upper bound, when we use it to bound the **`worst-case running time`** of an algorithm, we have bound on the running time of the algorithm <u>on every input</u>.
+
+> Thus, the <img src="https://render.githubusercontent.com/render/math?math=O(n^2)"> bound on **`worst-case running time`** of insertion sort also applies to its `running time on every input`.
+
+> Difference
+> - The <img src="https://render.githubusercontent.com/render/math?math=\Theta(n^2)"> bound on the **`worst-case running time`** of insertion sort, however, does not imply a <img src="https://render.githubusercontent.com/render/math?math=\Theta(n^2)"> bound on the running time of insertion sort <u>on every input</u>.
+- For example, we saw in Chapter 2 that when the input is **`already sorted`**, insertion sort runs in <img src="https://render.githubusercontent.com/render/math?math=\Theta(n)"> time.\
+&nbsp;
+- ***Finally:*** 
+  - Technically, it is an abuse to say that the running time of insertion sort is <img src="https://render.githubusercontent.com/render/math?math=O(n^2)">, since for a given *n*, the actual running time ***varies***, depending on the particular input of size ***n***.
+  - When we say "the running time is <img src="https://render.githubusercontent.com/render/math?math=\Theta(n^2)">," we mean that there is a function ***f(n)*** that is <img src="https://render.githubusercontent.com/render/math?math=\Theta(n^2)"> such that (1) for any value of ***n***, (2) no matter what particular input of size n is chosen, the running time on that input is bounded from above by the value ***f(n).***
+
+> Equivalently, we mean that the worst-case running time is <img src="https://render.githubusercontent.com/render/math?math=O(n^2)">.
+
