@@ -174,7 +174,7 @@ for all <img src="https://render.githubusercontent.com/render/math?math=n >= n_0
 > Thus, the <img src="https://render.githubusercontent.com/render/math?math=O(n^2)"> bound on **`worst-case running time`** of insertion sort also applies to its `running time on every input`.
 
 > Difference
-> - The <img src="https://render.githubusercontent.com/render/math?math=\Theta(n^2)"> bound on the **`worst-case running time`** of insertion sort, however, does not imply a <img src="https://render.githubusercontent.com/render/math?math=\Theta(n^2)"> bound on the running time of insertion sort <u>on every input</u>.
+>  The <img src="https://render.githubusercontent.com/render/math?math=\Theta(n^2)"> bound on the **`worst-case running time`** of insertion sort, however, does not imply a <img src="https://render.githubusercontent.com/render/math?math=\Theta(n^2)"> bound on the running time of insertion sort <u>on every input</u>.
 - For example, we saw in Chapter 2 that when the input is **`already sorted`**, insertion sort runs in <img src="https://render.githubusercontent.com/render/math?math=\Theta(n)"> time.\
 &nbsp;
 - ***Finally:*** 
@@ -182,4 +182,62 @@ for all <img src="https://render.githubusercontent.com/render/math?math=n >= n_0
   - When we say "the running time is <img src="https://render.githubusercontent.com/render/math?math=\Theta(n^2)">," we mean that there is a function ***f(n)*** that is <img src="https://render.githubusercontent.com/render/math?math=\Theta(n^2)"> such that (1) for any value of ***n***, (2) no matter what particular input of size n is chosen, the running time on that input is bounded from above by the value ***f(n).***
 
 > Equivalently, we mean that the worst-case running time is <img src="https://render.githubusercontent.com/render/math?math=O(n^2)">.
+
+### <img src="https://render.githubusercontent.com/render/math?math=\Omega">-notation
+- Just as ***O***-notation provides an asymptotic ***upper*** bound on a function, <img src="https://render.githubusercontent.com/render/math?math=\Omega">-notation provides an asymptotic ***lower*** bound.
+- For a given function ***g(n),*** we denote <img src="https://render.githubusercontent.com/render/math?math=\Omega(g(n))"> the set of functions: <img src="https://render.githubusercontent.com/render/math?math=\Omega(g(n)) = {f(n): \text{there exists positive constants c and n0 such that} 0 <= cg(n) <= f(n) \text{for all} n >= n_0}">
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eOelZP53X6hMQLexzyOmxdbRtIIkQxdS6AU7s9YXQIrDe1lfjNnDTSOAhaLfUik4iTnTvDLn5iBfcj7Mv45J_NAqZhMu1FzuK4GnSbWOPyRRuM8-PxCJR-RB1lBPg4mmicMhUlHx2X7lB3Rpzwg7-p=w416-h443-no?authuser=0)
+- For all values ***n*** at or to the right of <img src="https://render.githubusercontent.com/render/math?math=n_0">, the value of ***f(n)*** is on or above ***cg(n)***.
+
+> From the definitions of the asymptotic notations we have seen thus far, it is easy to prove the following important theorem.
+
+### Theorem 3.1
+- For any two functions ***f(n)*** and ***g(n)*** we have:
+  - <img src="https://render.githubusercontent.com/render/math?math=f(n) = \Theta(g(n))">.
+  - If and only if <img src="https://render.githubusercontent.com/render/math?math=f(n) = O(g(n))"> and <img src="https://render.githubusercontent.com/render/math?math=f(n) = \Omega(g(n))">.
+- As an example of the application of this theorem, our proof that <img src="https://render.githubusercontent.com/render/math?math=an^2 %2B bn %2B c = \Theta(n^2)"> for any constants ***a***, ***b***, and ***c***, where ***a > 0***, immediately implies that <img src="https://render.githubusercontent.com/render/math?math=an^2 %2B bn %2B c = \Omega(n^2)"> and <img src="https://render.githubusercontent.com/render/math?math=an^2 %2B bn %2B c = O(n^2)">.
+
+> In practice, 
+>   - Rather than using **Theorem 3.1** to obtain **`asymptotic upper and lower bounds`** from ***asymptotically tight bounds***, as we did in this example.
+>   - We usually use it to prove ***asymptotically tight bounds*** from **`asymptotic upper and lower bounds`**.
+- When we say that the running time (no modifier) of an algorithm is <img src="https://render.githubusercontent.com/render/math?math=\Omega(g(n))">, we mean that ***<u>no matter what particular input of size n is chosen for each value of n</u>,*** the running time on that input is at least a constant times g(n), for sufficiently large n.
+- ***Equivalently***, we are giving a **`lower bound`** on the **`best case`** running time of an algorithm.
+
+> For example, the **`best-case running time`** of insertion sort is <img src="https://render.githubusercontent.com/render/math?math=\Omega(n)">.
+
+> The running time of insertion sort therefore belongs to both <img src="https://render.githubusercontent.com/render/math?math=an^2 %2B bn %2B c = \Omega(n^2)"> and <img src="https://render.githubusercontent.com/render/math?math=an^2 %2B bn %2B c = O(n^2)">, since it falls anywhere between a <u>linear function</u> of ***n*** and a <u>quadratic function</u> of ***n***.
+
+### Asymptotic notation in equations and inequalities
+> We have already seen how asymptotic notation can be used within mathematical formulas.
+- For example, in introducing *O*-notation, we wrote "<img src="https://render.githubusercontent.com/render/math?math=n = O(n^2)">".
+- We might also write <img src="https://render.githubusercontent.com/render/math?math=2n^2 %2B 3n %2B 1 = 2n^2 %2B \Theta(n)">.
+
+> How do we interpret such formulas?
+- **Case 1:** When the asymptotic notation `stands alone` (that is, not within a larger formula) on the ***right-hand side of an equation (or inequality),*** as in <img src="https://render.githubusercontent.com/render/math?math=n = O(n^2)">.
+    - We have already defined the equal sign to mean **`set membership`**: <img src="https://render.githubusercontent.com/render/math?math=n \in O(n^2)">. \
+&nbsp;
+- **Case 2:** In general, however, when asymptotic notation appears in a formula, we interpret as standing for **`some anonymous function`** that we **`do not care to name`**.
+   - For example, the formula <img src="https://render.githubusercontent.com/render/math?math=2n^2 %2B 3n %2B 1 = 2n^2 %2B \Theta(n)"> means that <img src="https://render.githubusercontent.com/render/math?math=2n^2 %2B 3n %2B 1 = 2n^2 %2B f(n)">, where ***f(n)*** is some function in the set <img src="https://render.githubusercontent.com/render/math?math=\Theta(n)">.
+   - In this case, we let ***f(n)*** = 3n + 1, which indeed is in <img src="https://render.githubusercontent.com/render/math?math=\Theta(n)">.
+
+> Using asymptotic notation in this manner can help eliminate <u>inessential detail</u> and <u>clutter</u> in an equation.
+- If we are interested only in the asymptotic behavior of ***T(n)*** there is `no point` in `specifying` all the **`lower-order terms exactly`**.
+   - They are all understood to be included in the anonymous function denoted by the term <img src="https://render.githubusercontent.com/render/math?math=\Theta(n)">.
+
+> The number of anonymous functions in an expression is understood to be ***equal*** to the number of times the asymptotic notation appears.
+- For example, in the expression:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cQNX-OHQBrJ_ZZx7NTAa5D_kE-dLRKfJHNr-9_ZsfytOpsIwFnskAvuwAnK7yOMbfeCt14FFhcWoB3o0JxNMJUBXNmwyQC1Go3j1XA3pupfd058qm19w2K7S0HhmLDTRPBRBP-HJc_nlGM27f-PlIh=w264-h115-no?authuser=0)\
+there is only a `single anonymous function` (a function of *i*).
+- This expression is thus ***not*** the same as ***O(1) + O(2) + ... + O(n)*** --> which doesn't really have a clean interpretation.\
+&nbsp;
+- **Case 3:** In some cases, asymptotic notation appears on the left-hand side of an equation, as in:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3coXElRSUXie5buG0NIRGDxoKXwYGHKmhpRmbYlLRv7YuFCaOWS5Zkf6yUkXS3qd1bcjacR7Is1hOSjhtNIuAnDIbeQrLXZXIRw6JU8FiMlxHN041bWTx82A-vYwXv-SoMyd9T6oDCaZWpORQIqTrPA=w320-h60-no?authuser=0)
+- We interpret such equations using the following rule:
+  - ***No matter how the anonymous function are chosen on the left of the equal sign, there is a way to choose the anonymous functions on the right of the equal sign to make the equation valid.***
+
+> Thus, our example means that for ***`any`*** function <img src="https://render.githubusercontent.com/render/math?math=f(n) \in \Theta(n)">, there is ***`some`*** function <img src="https://render.githubusercontent.com/render/math?math=g(n) \in \Theta(n^2)">, such that <img src="https://render.githubusercontent.com/render/math?math=2n^2 %2B f(n) = g(n)"> for all ***n***.
+> > In other words, the right-hand side of an equation provides a <u>coarser level of detail</u> than the left-hand side.
 
