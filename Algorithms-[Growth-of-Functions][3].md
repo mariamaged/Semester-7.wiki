@@ -306,3 +306,32 @@ if the limit exists.
    - <img src="https://render.githubusercontent.com/render/math?math=f(n) = o(g(n))">.
 - We say that ***f(n)*** is ***asymptotically larger*** than ***g(n)*** if:
    - <img src="https://render.githubusercontent.com/render/math?math=f(n) = \omega(g(n))">.
+
+## 3.2 Standard notations and common functions
+### Monotonicity
+- `Case 1:` A function ***f(n)*** is ***monotonically increasing*** if:
+   - m <= n implies f(m) <= f(n).
+- `Case 2:` Similarly, it is ***monotonically decreasing*** if:
+   - m <= n implies f(m) >= f(n).
+- `Case 3:` A function is ***strictly increasing*** if:
+   - m < n implies f(m) < f(n).
+- `Case 4:` A function is ***strictly decreasing*** if:
+   - m < n implies f(m) > f(n).
+
+### Floors and Ceils
+- For any real number ***x***, we denote the `greatest integer less than or equal to x` by <img src="https://render.githubusercontent.com/render/math?math=\lfloor{x}\rfloor"> (read **`"the floor of x"`**).
+- For any real number ***x***, we denote the **`least integer greater than or equal to`** x by <img src="https://render.githubusercontent.com/render/math?math=\lceil{x}\rceil"> (read **`"the ceil of x"`**).\
+&nbsp;
+- `Rule 1:` For all real *x*, 
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3ccYL09N-3NngAQD4-S2PUUnPSu61k9tb_Z2Wejdiomu1la8VfgmfWfgkwN7BA-wrWny1ASRFUuNMbcdV8y2IBcqnRBNywuydz7GKSd-zYaaXdHmWMuG_5267vFLY-GxS5wQW08ppa0NCea7zcxw5s_=w997-h66-no?authuser=0)
+- `Rule 2:` For any integer ***n***,
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cn42T8C0LBmUEI1BJLt_VAbFsaLUZR8Itd9M2qKQT63VnUoprqxXEcipmhVEGCcezE_HKYspJBGuZI6RNJiM0in85DzpdMkyxE4e29A2YDBHVIuapV9kXIVVYHCWozx9jcrxDMM5zYtKDEkS-vFpXc=w1006-h65-no?authuser=0)
+- `Rule 3:` For any real number **x >= 0** and integers **a, b > 0**,
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cz0mVy2UgFnl9x_UsUJHNJm040hcn9UbTn2RYGrkzabL3_uW4VQIRaLHl4HtoIFtEkgP3F9jVn5UZeF4521WSEvwX_MXCehwfOLRFulcM8G88Yzfu0i3SUmQar2deUokmCu0JwOIsO6fqbBUfSVdJf=w1006-h315-no?authuser=0)
+- The **floor function** is ***monotonically increasing***, as is the ***ceil function***.
+
+
+
