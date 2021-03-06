@@ -331,7 +331,40 @@ if the limit exists.
 - `Rule 3:` For any real number **x >= 0** and integers **a, b > 0**,
 
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cz0mVy2UgFnl9x_UsUJHNJm040hcn9UbTn2RYGrkzabL3_uW4VQIRaLHl4HtoIFtEkgP3F9jVn5UZeF4521WSEvwX_MXCehwfOLRFulcM8G88Yzfu0i3SUmQar2deUokmCu0JwOIsO6fqbBUfSVdJf=w1006-h315-no?authuser=0)
-- The **floor function** is ***monotonically increasing***, as is the ***ceil function***.
+- `Rule 4:` The **floor function** is ***monotonically increasing***, as is the ***ceil function***.
+
+#### Modular arithmetic
+- For any integer *a* and any positive integer *n*, the value *a mod n* is the **`remainder`** (or **`residue`**) of the quotient ***a/n***:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eEPtCouD2uXqYOOm1OcKZd_yLfdL4MQMxKIk3t4MQdVQvfbZyK7ph-IimS7x5dzxRf-mvCFAnrzHe0eoO2709xQdQssBnQ4Kzrj5g71c5dP2iw_Ym7Xs4pvgLSBYeGsniUoIHl8mDFh3A0X0TjE3aS=w1006-h62-no?authuser=0)
+- It follows that:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3e40mzh7j97HQj4Wtb3XDRnP3-w718AtwyQQG9UlAdurSTjgw0QVEhePZWmAYN3tHUS0y3CoD1l9F2ln8y-3192-3lWKBV4Eq36aQc4TMjIUI94P-HS0bzFGgI6Hu3OVC3-_6xtvGwRVRlbm5kxGciB=w1006-h60-no?authuser=0)
+- Given a well-defined notion of the remainder of one integer when divided by another, it is convenient to provide **`special notation`** to indicate ***equality of remainders***.\
+&nbsp;
+- `Rule 1:` If (a mod n) = (b mod n), we write <img src="https://render.githubusercontent.com/render/math?math=a \equiv b (mod n)"> and say that a is ***equivalent*** to b, modulo n.
+   - In other words, <img src="https://render.githubusercontent.com/render/math?math=a \equiv b (mod n)"> if ***a*** and ***b*** have the `same remainder` when divided by ***n***.
+   - Equivalently, <img src="https://render.githubusercontent.com/render/math?math=a \equiv b (mod n)"> if and only if ***`n`*** is a ***`divisor`*** of ***`b - a.`***
+
+> We write <img src="https://render.githubusercontent.com/render/math?math=a \nequiv b (mod n)"> if ***a*** is not ***not equivalent*** to ***b***, modulo ***n***.
+
+#### Polynomials
+- Given a **nonnegative integer d**, a ***polynomial in n of degree d*** is a function ***p(n)*** of the form:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3e13AJ6LHrhTWoaIIo2il9p-yvSRLwwt8-c74Z-Swaze52ESp_uv9PFa4qcgzJkqJPTKEft3XJEp_PbQ0zkbdI4SjbtohFyn8jAjPmNkVLMbrgFEWOyMOwck68aDWQcSLRwiGF4pHishW85klagIFe-=w429-h104-no?authuser=0)\
+where the constants <img src="https://render.githubusercontent.com/render/math?math=a_0, a_1, ..., a_d"> are the ***coefficients*** of the polynomial and <img src="https://render.githubusercontent.com/render/math?math=a_d \neq 0">.
+
+> A polynomial is ***asymptotically positive*** if and only if and only if <img src="https://render.githubusercontent.com/render/math?math=a_d > 0">.
+- `Rule 1:` For an asymptotically positive polynomial ***p(n)*** of degree ***d***, we have <img src="https://render.githubusercontent.com/render/math?math=p(n) = \Theta(n^d)">.
+- `Rule 2:` For any real constant **a >= 0**, the function <img src="https://render.githubusercontent.com/render/math?math=n^a"> is ***monotonically increasing***.
+- `Rule 3:` For any real constant **a <= 0**, the function <img src="https://render.githubusercontent.com/render/math?math=n^a"> is ***monotonically decreasing***.
+
+> We say that a function ***f(n)*** is ***polynomially bounded*** if <img src="https://render.githubusercontent.com/render/math?math=f(n) = O(n^k)">.
+
+#### Exponentials
+- For all real a > 0, m, and n, we have the following <u>identities</u>:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3ePSeBwnzohFP4geoOO2pcpDfiE7QfEyuy-wePFHZ3xEmS5WIGW1EBKwhDIMBsy31yexkWRCTzlyIrvW9OQBlR5xlquWhkahcwwLVEZNR5ELgbw1X-I6XVh2XZV_9AiEyCl9yBhVZplBcD6pQUF2cmt=w446-h261-no?authuser=0)
 
 
 
