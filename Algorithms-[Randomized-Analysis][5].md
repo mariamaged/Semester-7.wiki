@@ -82,3 +82,51 @@
 
 > The ordered list **<rank(1), rank(2), rank(3), ..., rank(n)>** is a permutation of the list **<1, 2, 3, ..., n>**.
 > - Saying that the applicants come in a random order is equivalent to saying this **`list of ranks`** is equally likely to be any one of the **n!** permutations of the numbers **1** through **n**.
+
+> Alternatively, we say that the ranks form a ***uniform random permutation***; that is:
+>    - Each of the **n!** permutations appears with <u>equal probability</u>.
+
+### Randomized algorithms
+> In order to use ***probabilistic analysis***, we need to know something about the `distribution of the inputs`.
+> - In many cases, we know very little about the input distribution.
+> > Even if we do know something about the distribution, we may not be able to model this knowledge ***computationally***.
+> - Yet we often can use probability and randomness as a tool for algorithm design and analysis, by making the **`behavior of part of the algorithm random`**.
+- In the **hiring problem**, it may seem as if the candidates are being presented to us in a ***random order***.
+   - But we have `no way of knowing whether or not they really are`.
+- Thus, in order to develop a randomized algorithm for the hiring problem, we must have ***greater control*** over the ***order*** in which we `interview the candidates`.
+
+> We will, therefore, <u>change</u> the model <u>slightly</u>.
+> - We say that the **`employment agency`** has ***n*** candidates.
+> - And they send us a list of the candidates in advance.
+>> On each day, we choose, randomly, which candidate to interview.
+>- Although we know nothing about the candidates (besides their names), we have made a ***significant change***.
+>>Instead of relying on a `guess` that the candidates <u>come to us</u> in a `random order`, we have instead **`gained control of the process`** and <u>enforced</u> a `random order`.
+***
+	More generally
+- We call an algorithm ***randomized*** if -->
+   - Its behavior is determined not only by its **`input`** but also by the **`values`** produced by a ***random-number generator***.
+
+> We shall assume that we have at our disposal a random-number generator **RANDOM**.
+
+> A call to **RANDOM(a, b)** return an `integer` between ***a*** and ***b***, inclusive, with each such integer ***equally likely***.
+> - For example, **RANDOM(0, 1)** produces:
+>     - **`0`** with 1/2 probability.
+>     - **`1`** with 1/2 probability.
+> - A call to **RANDOM(3, 7)** return either 3, 4, 5, 6, 7:
+>    - Each with probability **`1/5`**.
+- Each integer returned by **RANDOM** is ***independent*** of the integers returned on **`previous calls`**.
+
+> You may imagine **RANDOM** as rolling a (*b - a + 1*)-sided die to obtain its **`output`**.
+> - In practice, most programming environments offer a ***pseudorandom-number generator***:
+>    - A `deterministic algorithm` returning numbers that "look" statistically random.
+***
+- When analyzing the running time of a randomized algorithm, we take:
+   - The expectation of the running time.
+   - **Over** the distribution of values returned by the random number generator.
+
+> We distinguish these algorithms from those in which the **input** is **random** by referring to the running time of a randomized algorithm as an ***expected running time***.
+- In general,
+   - We discuss the **`average case running time`** when: <u>the probability distribution is over the inputs to the algorithm</u>.
+   - We discuss the **`expected running time`** when the algorithm itself makes random choices.
+
+## 5.2 Indicator random variables
