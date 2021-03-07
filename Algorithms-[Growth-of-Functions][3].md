@@ -362,9 +362,33 @@ where the constants <img src="https://render.githubusercontent.com/render/math?m
 > We say that a function ***f(n)*** is ***polynomially bounded*** if <img src="https://render.githubusercontent.com/render/math?math=f(n) = O(n^k)">.
 
 #### Exponentials
-- For all real a > 0, m, and n, we have the following <u>identities</u>:
+- `Rule 1:` For all real a > 0, m, and n, we have the following <u>identities</u>:
 
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3ePSeBwnzohFP4geoOO2pcpDfiE7QfEyuy-wePFHZ3xEmS5WIGW1EBKwhDIMBsy31yexkWRCTzlyIrvW9OQBlR5xlquWhkahcwwLVEZNR5ELgbw1X-I6XVh2XZV_9AiEyCl9yBhVZplBcD6pQUF2cmt=w446-h261-no?authuser=0)
+- `Rule 2:` For all n and a >= 1, the function <img src="https://render.githubusercontent.com/render/math?math=a^n"> is ***monotonically increasing*** in ***n***.
+- `Rule 3:` When convenient, we shall assume <img src="https://render.githubusercontent.com/render/math?math=0^0 = 1">.
+- `Rule 4:` 
+    - We can relate the rates of growth of **`polynomials`** and **`exponentials`** by the following fact.
+    - For all real constants ***a*** and ***b*** such that ***a > 1***:
 
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cPdeIg-FgiqyTp_IBVa-wrxL0sPFJ3y7A96poW3jB89c-oR4ztLGHPoVcht8YWnBbRNlvvfvS87kXhPeoKLsYsgeD6Cf-rhZ3unIiPyAOi6CRmRR65CAd2KQFoRrk0-PkTRQs4KF-r3WbOas-aiqa6=w1006-h87-no?authuser=0)\
+from which we can conclude that:
 
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fJrbIN3pQ6frfaMkfq7HtgUfgO-rleUPEzQnKW2P88iMbGYodSlzAZzeKuSp8dL-pPjbHOb04layOvM5ROilkfmN0wP9dcq6gA6dfilTzYUqewgBWYmMANdHUXHmJdduBbnca2X9H0nSVOW9AZ9fxt=w831-h64-no?authuser=0)
+- **Conclusion:** Thus, any exponential function with a base strictly greater than 1 grows faster than any polynomial function.
+- Using *e* to denote 2.71828..., the **`base`** of the **`natural logarithm`**, we have for all real x,
 
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dFk8t2GQ8mHR7bdrrho21DiOKNGxBwyfvGy6v5JwI4KYY-ELXw1utWnjKiD_cuObqwWP8p01nvZACUqbFNQvB-UPHgdxzOZbdPXjt2yKTrAMyWDioAcaflVsjXtieaBy8V8kVuZ9ErXkDzBV5xctzu=w1006-h124-no?authuser=0)
+
+#### Logarithms
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dpnm4B9REm9VQfjBTUnO5j6KqArcEuURjpzC3Q-F8yXToGJWqyvdYdRyB11vsnHneIsUCBuic-yoIpQQ0jRqPbZYqD3DLfLuaJ6I1sZzAZgjRPobMhKRZs72sbhUCi2tlJ71SrrcaKtOGhvbv2wywD=w739-h173-no?authuser=0)
+> An important notational convention we shall adopt is that ***logarithm functions will apply only to the next term in the formula***.
+> - So that <img src="https://render.githubusercontent.com/render/math?math=log n %2B k"> will mean <img src="https://render.githubusercontent.com/render/math?math=log(n) %2B k"> and ***`not`*** <img src="https://render.githubusercontent.com/render/math?math=log(n %2B k)">.
+- `Rule 1:` If we hold ***b > 1*** constant, then for ***n > 0***, the function <img src="https://render.githubusercontent.com/render/math?math=log_b(n)"> is ***strictly increasing*** -->
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fCKm-XXFLtOy9rxj-AJtMbaom5n7tOJWAbu_G-WO6KZsA4KiqpJKOCW1SyKhXJ9WBtXiLIerOzPVGUWXsZ2j9sbMCLQaxt4MSMwJjMhQguYLK9XKrIWfI_FZ2zIBv7w7wpUORX5DSHEUOM60xgEbMs=w723-h408-no?authuser=0)\
+where, in each equation above, logarithm bases are **not 1**.
+- `Rule 2:` 
+    - By equation (3.15), changing the <u>base</u> of the logarithm from `one constant` to `another` changes the value of the logarithm by ***`only a constant factor`***
+    - We shall often use the notation **"log(n)"** when we don't care about **`constant factors`**, such as in the *O*-notation.
+    - Computer scientists find **2** to be the most **`natural base`** for logarithms because so many algorithms and data structures involve splitting a problem into two parts.
