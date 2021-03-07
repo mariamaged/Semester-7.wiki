@@ -127,6 +127,108 @@
 > We distinguish these algorithms from those in which the **input** is **random** by referring to the running time of a randomized algorithm as an ***expected running time***.
 - In general,
    - We discuss the **`average case running time`** when: <u>the probability distribution is over the inputs to the algorithm</u>.
-   - We discuss the **`expected running time`** when the algorithm itself makes random choices.
+   - We discuss the **`expected running time`** when: <u>the algorithm itself makes random choices</u>.
 
 ## 5.2 Indicator random variables
+> In order to analyze many algorithms, including the hiring problem, we use ***`indicator random variables.`***
+- **Indicator random variables** provide a **<u>convenient method</u>** for `converting between probabilities and expectations`.
+
+> Suppose we are given a `sample space` *S* and an `event` *A*.
+- Then the ***indicator random variable I{A}*** associated with event *A* is defined as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3f5Vn0419zsEWJymItcx62I-UmGjqrqAVWKOWB1kLTnHt615jARGBAFi_2xF6RBoACa6TpRu1mwT8WidTHnHWu0DseJ1bqUdPJBJkPpqYdgwUK1IHzRxtgp9i2rf-5qpGspO0Kwgm5VveEz06JrlQiN=w1006-h95-no?authuser=0)
+***
+	Example
+- As a simple example, let us determine the **expected number of heads** that we obtain when `flipping a fair coin`.
+- Our sample space is *S = {H, T}*.
+   - With *Pr{H}* = *Pr{T}* = *1/2*.
+- We can then define an indicator random variable <img src="https://render.githubusercontent.com/render/math?math=X_H">, associated with the coin coming up heads, which is the event ***H***.
+  - This variable counts the number of heads obtained in the flip.
+  - It is `1` if the coin comes up head.
+  - It is `0` otherwise.
+- We write:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dz9iaRAlBOEUYfFKJxa1ZLUKhZXPQTziJGHqSRGgECbKSymzWSVIyYz_KRCg_ZgxOVPG1jjDjj06hPNAretb5M_Ti4HR0RuqWQlZx02sngJvKOalG6FbNBLswt_lhbIj2nR9pZBFM6__3GuZRMqP_l=w1006-h144-no?authuser=0)
+- The expected number of heads obtained in one flip of the coin is simply the **expected values of our indicator variable** <img src="https://render.githubusercontent.com/render/math?math=X_H">:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3elYl-3alkHe3kBKGGcR5z3svxbcOPz4f9u_ee6M7xQ_UdaazIN_0n4PHwvT0OSIi-oMGggodkPSK5hraMEKTjpH3x1INFKqQt2MjzIhaJKZu0wmyuDpUSUTo4_7zpHLr0IJ4zT6PrN28b6BL3Look-=w733-h193-no?authuser=0)
+
+> Thus the expected number of values obtained by one flip of a fair coin in ***1/2***.
+> - As the following lemma shows, the **expected value of an indicator random variable** associated with an event *A* is **`equal`** to the ***probability that A occurs***.
+
+#### *Lemma 5.1*
+> Given a sample space *S* and an event *A* in the sample space *S*,
+>   - Let <img src="https://render.githubusercontent.com/render/math?math=X_A = I\{A\}">.
+>   - Then <img src="https://render.githubusercontent.com/render/math?math=E[x_A] = Pr\{A\}">.
+
+#### *Proof*
+- By the definition of an **indicator random variable** from equation (5.1) and the definition of expected value, we have:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cXEqcSHD1pjzfH1pV976TiljOM0lFvbGxYtPIQCk7I0KVDOhv2McB5KW4kYgpcnqaxROA1_Kn6oTAWOdF17D9TvvE8uU4VYD4sKKle5jBl4yVObDh8_H6jL1BgOXarpkU6AqgLkuWbHbQz0xr7amYR=w1006-h134-no?authuser=0)\
+where <img src="https://render.githubusercontent.com/render/math?math=\overline{A}"> denotes ***S - A***, the complement of ***A***.
+***
+	Usage
+- Although indicator random variables may seem cumbersome for an application such as `counting the expected number of heads on a flip of a single coin`, 
+    - They are useful for analyzing situations in which we perform **repeated random trials**.
+
+> For example, indicator random variables give us a simple way to arrive at the result of equation (C.37).
+> - In this equation, we compute the **number** of **heads** in ***n coin flips*** by considering separately the probability of getting 0 heads, 1 head, 2 heads, n heads, etc.
+
+> This simpler method proposed in equation (C.38) instead uses **indicator random variables implicitly**.
+- Making this argument more **`explicit`**, we let <img src="https://render.githubusercontent.com/render/math?math=X_i"> be the indicator random variable associated with the event in which the *i*th flip comes up heads.
+    - <img src="https://render.githubusercontent.com/render/math?math=X_i = I\{\text{the ith flip results in the event H}\}">.
+
+> Let *X* be the ***indicator random variable*** denoting the total number of heads in the *n* coin flips, so that:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fLwAuJtY6eWQE9DcrEa4HAbI-9SVtRCi2fmJqcrYIfmnRH7S178NEA__dQPjT68bkJ88-CU4Yrb4MKwNUNlRw-a8HgH_ODC6gRfba_MWKBG_7PI6zIMaO0vhX_b94VnhFxroHpFjCKnQjHKDanjQf3=w461-h114-no?authuser=0)
+
+> We wish to compute the **expected number of heads**, and so we take the **expectation of both sides** of the above equation to obtain:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dql6sTdkmWiGQ_pIi6Vy0EOu77nBHfZaPI5jTK0464E5p8ap5l5eYFzSEBEMgwfOz1Q4fl9qutgtvJnxWODN7OjIuHLY1aWBrgOGUZq19GprhCpijllD9z-aqxirWuJkC2GHZWkFU5V5qT1tu5JZdp=w418-h112-no?authuser=0)
+- By equation (C.21)-**`linearity of expectation`**-it is easy to compute **`expectation of the sum`**:
+   - It equals the sum of the expectations of the ***n random variables***.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fnlLCQxznjqWvCoQ1zyEfR96XxmSTYX3Qt4-HKSMvWTZbXefNpgwKn18hIIhVp3R0qAXXJVqZNImPJPTwwmIJBENbFpqGNf32wO8ON4ggJvcX4jkFzEXo19W2cBtBVDwH9c87jmEk9_mllYkvNS9he=w513-h351-no?authuser=0)
+
+
+#### Analysis of the hiring problem using indicator random variables
+- **Goal:** Returning to the hiring problem, we now wish to compute the **expected number of times** that we hire a new office assistant.
+- In order to use a probabilistic analysis, we assume that the candidates arrive in a `random order`, as discussed in the previous section.
+
+> Let ***X*** be the ***random variable*** whose `value` equals the `number of times` we hire a new office assistant.
+
+> We shall instead use indicator variables to greatly simplify the calculation.
+- To use **indicator random variables**, instead of computing E[X] by defining <u>one variable</u> associated with the number of times we hire a new office assistant,
+    - We define ***n variables*** related to whether or not each particular candidate is hired.
+    - In particular, we let <img src="https://render.githubusercontent.com/render/math?math=X_i"> be the **`indicator random variable`** associated with the event in which the *i*th candidate is hired.
+
+> Thus,
+> 
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3ehESKGVnvjZrgD_DMcvd0Bu6i4mIk3dooJliHVsEcMvXzYU2kR8rLNd-gNc0c9wz_R5kymCRWK0M8i3uZfqMuahA9ODM3X-J3Oh8ED5BcGZ7bwdx3k15Bim1XY7SIprf7Qg51JXBmM82FyyNemUrZ_=w1006-h313-no?authuser=0)
+- By **Lemma 5.1**, we have that:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cQGRR4TqG8MH2L9Er7Gnk-1DLOvTDqJTexp6Eeje3skjqbzfQFytyCdsHViuAL2PtOSpqVauwhZejg5w5iPx-cING4QqmMEldn-5AHrPVObaRDJHb0DS-4S4GJRDBqPBgdURdMoe8NzRs9xwrPxLnW=w968-h69-no?authuser=0)
+> And we must therefore compute the probability that **lines 5-6** of HIRE-ASSISTANT are executed.
+- Candidate *i* is hired, in **line 6**, exactly when candidate ***i*** is better than each of ***candidates 1 through i -1***.
+- Because we have assumed that the candidates arrive in a random order, the ***first i candidates*** have arrived a **`random order`**.
+
+> Any one of these first *i* candidates is *equally likely* to be the best qualified so far.
+> - Candidate *i* has the probability of *1/i* of being better qualified than candidates 1 through *i - 1* and thus a probability of *1/i* of <u>being hired</u>.
+- By **Lemma 5.1**, we conclude that:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fj-iM_lTfUbYHbUrIlByyyEUHgouFiM8NG4H0AH37eT687W3i5X8jddESiOk_RiNSIn5msidA8zRPjBDPhkRGGer7uuUzBW3cHx4FP-3xLrvdMzb64f1AHYMG4nMFtWkc-qZ5V-meKNfdtBI8yDwv5=w1006-h70-no?authuser=0)
+
+> Now we can compute E[X]:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dEervGszaeds43lKgrjzz3hJFGya1nhqfr8Uy71A-cRp-CFZ8y06F11K1MlXYS8duAXn2JP3xbqvbFX70t7nd9Qs71tUS9jENhKlx6aROaq5wZ8bdZ6_PdgA-MIA1BZglefM5aKPQ-gtXXy7FoaBqp=w1006-h337-no?authuser=0)
+- Even though we interview ***n*** people, we actually hire only approximately ln(n) of them, on average.
+
+> We summarize this result in the following lemma.
+
+#### *Lemma 5.2*
+- Assuming that the candidates are presented in a random order, algorithm HIRE-ASSISTANT has an **`average case`** total hiring cost of <img src="https://render.githubusercontent.com/render/math?math=O(c_hln(n)">.
+
+#### *Proof*
+- The bound follows immediately from our definition of the hiring cost and equation (5.5), which shows that the expected number of hires is approximately ***ln(n)***
+
+> The **`average-case`** hiring cost is a significant improvement over the worst-case hiring cost of <img src="https://render.githubusercontent.com/render/math?math=O(c_hn)">.
