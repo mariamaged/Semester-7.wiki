@@ -179,7 +179,7 @@ for all <img src="https://render.githubusercontent.com/render/math?math=n >= n_0
 &nbsp;
 - ***Finally:*** 
   - Technically, it is an abuse to say that the running time of insertion sort is <img src="https://render.githubusercontent.com/render/math?math=O(n^2)">, since for a given *n*, the actual running time ***varies***, depending on the particular input of size ***n***.
-  - When we say "the running time is <img src="https://render.githubusercontent.com/render/math?math=\Theta(n^2)">," we mean that there is a function ***f(n)*** that is <img src="https://render.githubusercontent.com/render/math?math=\Theta(n^2)"> such that (1) for any value of ***n***, (2) no matter what particular input of size n is chosen, the running time on that input is bounded from above by the value ***f(n).***
+  - When we say "the running time is <img src="https://render.githubusercontent.com/render/math?math=O(n^2)">," we mean that there is a function ***f(n)*** that is <img src="https://render.githubusercontent.com/render/math?math=O(n^2)"> such that (1) for any value of ***n***, (2) no matter what particular input of size n is chosen, the running time on that input is bounded from above by the value ***f(n).***
 
 > Equivalently, we mean that the worst-case running time is <img src="https://render.githubusercontent.com/render/math?math=O(n^2)">.
 
