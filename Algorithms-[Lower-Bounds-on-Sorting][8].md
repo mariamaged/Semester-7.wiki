@@ -107,4 +107,49 @@ which, by taking logarithms, implies
 - Since insertion sort run in **`quadratic time`**, the running time of bucket sort is:
 
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eN7Der-kyYKwlBlNSxG6QtENzWmrBW8qJ5MwVO6IvvduFhl-aXRFs0UpJxhgeBfaVoVXXSYI8fgZ6GrGB6z0jtnHCBfxjOdsh3i_YH1P_foTA1oO1petLv7hEiVwqLpqKyCfFSasgJmnNnNVaDZ2OD=w518-h92-no?authuser=0)
-- We now analyze the **`average-case running time`** of bucket sort, by `computing the expected value of the running time`, where we take the expectation over the input distribution.
+- We now analyze the **`average-case running time`** of bucket sort, by `computing the expected value of the running time`, where we take the `expectation` over the `input distribution`.
+***
+	Calculations
+- Taking expectations of both sides and using linearity of expectation, we have:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eS3Z0yWweLwyq5kXpSyjFRKJxWdMO0oGJGUN3DcbT2dJXHwK8HEOR434I8Vv8m4rccnLw8BL22cCPnzBcMpzny1M7QjqDo4VOpzCKjsX95SdrUTgryvs1i8OoZxQz3PusD8xHzyAUE78ZO0ucL9dEM=w972-h258-no?authuser=0)
+
+> We claim that:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3deSNc6GKfR94xLN9o4mCiw9Zi5ug5fivoIBazwkjVFBAHbluO4m6JUm3ZRRcuvJfJ0iweKaBRgIBt4tN0Y4063BmEtEnRyvD6u_U6w6FXgfQJID0jB2CUstjLqtLQFKtLhaMM5htphq3mNyKm6ODtq=w922-h60-no?authuser=0)\
+for i = 0, 1, ..., n - 1.
+- It is no surprise that each bucket *i* has the value of <img src="https://render.githubusercontent.com/render/math?math=E[n_i^2]"> since each value in the input array ***A*** is ***equally likely*** to fall in any bucket.
+- To prove equation (8.2), we define **`indicator random variables`**:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eS1BsQvhTfOol6WdQuTZil8Bc96xJcDZE-9x6lWyKpzycacCnBQiZWHFK_T2dKJ77FTUPjcxw59Q13CCZrD8APbrtsJlRf_eYgel2MnJpvHbFknL5IbwFrgrF0bp-rpclYDu00rIv3zLVkMdzfgEgK=w382-h53-no?authuser=0)\
+for i = 0, 1, ..., n - 1 and j = 1, 2, ..., n.  
+- Thus, 
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3ch0oSvgOSYy60eTveTR5axg5tQbl8XG5M5Si2qhbno45pWZUIhCvT0yYHfPlcI0j7ruIr9yF1hp-xBqD6VNoE6Rd0EEfin8kGRMhMJcNS-XXwrZcgH09s5d_jUKcvMXj2EO4VoiwgiAIz-LCY8DpyR=w229-h102-no?authuser=0)
+- To compute <img src="https://render.githubusercontent.com/render/math?math=E[n_i^2]">, we expand the square and regroup terms:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cIDjrsR1gEm7yyhjpnJ14or1JEJ8AJYPseLDkFGkAVCU04dfOBtiTEDoE4uuJ7QBR02tNCXux5dFMisH8xNe6z0jhRpfb9G2SymqAUJbX1ZO_Pnx84-j8YrMrCKJLWN9f5SuDX-vUKgn2zpoxIRjsQ=w957-h408-no?authuser=0)\
+where the last line follows by linearity of expectation.
+
+> We evaluate the two summations ***separately***.
+- Indicator random variable <img src="https://render.githubusercontent.com/render/math?math=X_{ij}"> is:
+  - **1** with probability **1/n**.
+  - **0** otherwise.
+- And therefore:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3f8bvRPMq8XFtY7eOBOZUN61HeHKhZRRT2AVxBgQ4-t0T_i5Nt2hlmoOYq4oL0EDw8I-b5WtWmiGNR5Zv4l570FePoFmvQlqQztKKRAD9NbYl_RaDV2swLP2Ix4eeBsrUUg8wBJDtZ5aDZKtW3BfOXJ=w732-h146-no?authuser=0)
+- When <img src="https://render.githubusercontent.com/render/math?math=k \neq j">, the variables <img src="https://render.githubusercontent.com/render/math?math=X_{ij}"> and <img src="https://render.githubusercontent.com/render/math?math=X_{ik}"> are ***independent***, and hence:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dSXZGfgawsVPfPuO8kIDc5AnsxqCjd7S-lMtt5dbVuL_H9jq1ED2XhVLG1lpn6cPch3dpF0Wkn3tjw5QtTnfd-q40ibECsQjP9FkTJ5Jus7fRsTl3YU8bfPuOgJBxpLjpYJnkV4Y8PmUor-CEPoUrn=w809-h177-no?authuser=0)
+- Substituting these two expected values in equation (8.3), we obtain:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cQTYfkVxOrQtmZusKsSxEirbQlZHazRqSZxtxI7Mhw80H5jj9XjSRM4O67PhFmp6aOY2I_kCSTMzpY0oIBLeQCs44wB3WVnbn8KvWeMvMvx7KkCmvn9Rz52GfdKVqJHgeMHClj4qwu7Jw-XV8Sewqd=w945-h375-no?authuser=0)
+***
+	Conclusion
+- Using this expected value in equation (8.1), we **conclude** that the average-case running time for bucket sort is:
+    - <img src="https://render.githubusercontent.com/render/math?math=\Theta(n) + nO(2 - 1/n) = \Theta(n)">.
+
+> Even if the input is not drawn from a **`uniform distribution`**, bucket sort may still run in **`linear time`**.
+
+> As long as the input has the property that the `sum` of the `squares` of the `bucket sizes` is `linear` in the **`total number of elements`**.
+> - Equation (8.1) tells us that bucket sort will run in **linear time**.
