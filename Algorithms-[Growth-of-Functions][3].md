@@ -319,7 +319,7 @@ if the limit exists.
    - m < n implies f(m) > f(n).
 
 ### Floors and Ceils
-- For any real number ***x***, we denote the `greatest integer less than or equal to x` by <img src="https://render.githubusercontent.com/render/math?math=\lfloor{x}\rfloor"> (read **`"the floor of x"`**).
+- For any real number ***x***, we denote the **`greatest integer less than or equal to x`** by <img src="https://render.githubusercontent.com/render/math?math=\lfloor{x}\rfloor"> (read **`"the floor of x"`**).
 - For any real number ***x***, we denote the **`least integer greater than or equal to`** x by <img src="https://render.githubusercontent.com/render/math?math=\lceil{x}\rceil"> (read **`"the ceil of x"`**).\
 &nbsp;
 - `Rule 1:` For all real *x*, 
