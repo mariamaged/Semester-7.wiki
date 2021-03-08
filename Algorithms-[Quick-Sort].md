@@ -108,3 +108,5 @@
 
 > We note that the expectation in the running time is taken over all the possible choices the algorithm takes.
 > - And is ***independent*** of ***any assumptions*** about the ***distribution of input sequences*** the algorithm is likely to encounter.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cw6vcyYHkvE4jfyIQZ4mTcNUprZI09LfmmA5E9MWYznYUewl8_HYIBzkXmPbxDvL0grQPWs5T7v7wHM40qvjtIkidLHjj5Q3Mo_dprhaI_dS2RwnI5UekEXr8r5xTq5hY9fLiD6ks8KcipWP6zdFvF=w823-h397-no?authuser=0)
