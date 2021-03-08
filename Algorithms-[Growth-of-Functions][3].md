@@ -244,7 +244,7 @@ there is only a `single anonymous function` (a function of *i*).
 
 ### *o*-notation
 - The ***asymptotic upper bound*** provided by *O*-notation may or may not be ***asymptotically tight***.
-- The bound <img src="https://render.githubusercontent.com/render/math?math=2n = O(n^2)"> is ***asymptotically tight***.
+- The bound <img src="https://render.githubusercontent.com/render/math?math=2n^2 = O(n^2)"> is ***asymptotically tight***.
    - But the bound <img src="https://render.githubusercontent.com/render/math?math=2n = O(n^2)"> is not.
 
 > We use *o*-notation to denote an `upper bound` that is `not asymptotically tight`.
