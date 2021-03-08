@@ -206,7 +206,7 @@ for all <img src="https://render.githubusercontent.com/render/math?math=n >= n_0
 
 > For example, the **`best-case running time`** of insertion sort is <img src="https://render.githubusercontent.com/render/math?math=\Omega(n)">.
 
-> The running time of insertion sort therefore belongs to both <img src="https://render.githubusercontent.com/render/math?math=an^2 %2B bn %2B c = \Omega(n^2)"> and <img src="https://render.githubusercontent.com/render/math?math=an^2 %2B bn %2B c = O(n^2)">, since it falls anywhere between a <u>linear function</u> of ***n*** and a <u>quadratic function</u> of ***n***.
+> The running time of insertion sort therefore belongs to both <img src="https://render.githubusercontent.com/render/math?math=an^2 %2B bn %2B c = \Omega(n)"> and <img src="https://render.githubusercontent.com/render/math?math=an^2 %2B bn %2B c = O(n^2)">, since it falls anywhere between a <u>linear function</u> of ***n*** and a <u>quadratic function</u> of ***n***.
 
 ### Asymptotic notation in equations and inequalities
 > We have already seen how asymptotic notation can be used within mathematical formulas.
