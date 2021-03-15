@@ -69,3 +69,181 @@
 > Indeed, vector programs strive to keep memory busy.
 
 #### VIMPS
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fmPHMOsV4HAgR7DiKtY1WmoGPvUqCkog1WIkjCqjtfMFK4ODipmHc-_UYR7VhPp3_1E8eKY_GaXbnbZflf39yMjeoJdxf0Q6J-tg3zQ_vf_NHnfMimSe-ZOv-8l53QroF9WZwVtzNBqk8ztSdbKuF2=w549-h526-no?authuser=0)
+- We begin with a **vector processor** consisting of the **primary components** **Figure 4.2** shows.
+
+> This processor, which is loosely based on ***Cray-1***, is the foundation for discussion throughout this section.
+- We will call this instruction set architecture ***VMIPS***.
+   - <u>Its scalar portion</u> is `MIPS`.
+   - <u>Its vector portion</u> is `the logical vector extensions of MIPS`.
+***
+	The primary components of the instruction set architecture of VMIPS are the following:
+1. ***Vector registers*** -->
+   - Each <u>vector register</u> is a <u>fixed-length bank</u> holding a <u>single vector</u>.\
+   &nbsp;
+   - VMPIS has **`eight vector registers`**.
+   - Each vector register holds **`64 elements`**, each **`64 bits wide`**.\
+   &nbsp;
+   - The vector register file needs to provide **`enough ports`** to feed all the vector **`functional units`**.
+   - These ports will allow a high degree of overlap among vector operations to different vector registers.
+   - The read and write ports, which total **`at least 16 read ports and 8 write ports`**, are connected to the functional unit inputs or outputs by a pair of ***crossbar switches***.\
+&nbsp;
+2. ***Vector functional units*** -->
+   - Each unit is **`fully pipelined`**, and it can start a **`new operation`** on **`every clock cycle`**.
+   - A ***control unit*** is needed to detect **hazards**:
+      - Both structural hazards for functional units.
+      - Data hazards on register accesses.
+   - Figure 4.2 shows that VMIPS has **`five functional units`**.
+   - For simplicity we focus exclusively on the **`floating-point functional units`**.\
+&nbsp;
+3. ***A set of scalar registers*** -->
+   - Scalar registers can also provide data as input to the vector functional units.
+   - Scalar registers can also compute addresses to pass to the vector load/store unit.
+   - These are the normal **`32 general-purpose registers`** and **`32 floating-point registers`** of MIPS.
+   - One input of the vector functional units latches scalar values as they are read out of the scalar register file.\
+&nbsp;
+4. ***Vector load/store unit*** -->
+   - The vector memory unit loads or stores a vector to or from memory.
+   - The VMIPS vector loads and stores are **`fully pipelined`**, so that words can be moved between between the vector registers and memory with a bandwidth of **`one word per clock cycle`**, after an **`initial latency`**.
+   - This unit would also normally handle scalar loads and stores.
+
+***
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3f-oKuT9SrEVlYJKG7e_fzDlPPBm9sZR2Ufeg1AlmPEjvAtcGJ8q9WXoIJGJllm0z6-KlqcJsMA2S_IoXFh9O4NlIYSsvpccgT1wDkkKxyxjWLbEmSt9tsil_rBj1YdUDPOnuD64SM5xne-vZJwMwqy=w591-h509-no?authuser=0)
+- **Figure 4.3** lists the VMIPS vector instructions.
+***
+	Vector Functional Units
+- In VMIPS, vector operations use the same names as scalar MIPS instructions, but with the letters **"VV"** appended.
+> Thus **ADDVV.D** is an `addition of two double-precision vectors`.
+- The vector instructions take as their input either:
+   - A pair of vector registers (ADDVV.D).
+   - A vector register and a scalar register, designated by appending "VS" (ADDVS.D).
+   - In the latter case, all operations use the same value in the scalar register as one input: `The operation ADDVS.D will add the contents of a scalar register to each element in a vector register`.
+  > The vector functional unit gets a copy of the **scalar value** at **issue time**.
+
+> Most vector operations have a **`vector destination register`**, although a few (such as population count) produce a scalar value, which is stored to a **`scalar register`**.
+***
+	Loads and Stores
+- The names **LV** and **SV** denote vector load and vector store.
+  - And they load or store an entire vector of double-precision data.
+- One operand --> is the vector register to be loaded or stored.
+- The other operand --> which is a MIPS general purpose register, is the starting address of the vector in memory.
+
+> As we shall see, in addition to the vector registers, we need:
+>    - Two additional special-purpose registers:
+>      - **The vector-length register**.
+>          - Used when the natural vector length is not 64.
+>      - The vector-mask register.
+>        - Used when loops involve IF statements.
+***
+	Some notes
+- The ***power wall*** leads architects to value architectures that `can deliver high performance without the energy and design complexity of highly out-of-order superscalar processors`.
+- Vector instructions are a natural match to this trend, since architects can use them to increase performance of **`simple in-order scalar processors`**.
+   - Without greatly increasing energy demands and design complexity.
+
+> In practice, developers can express many of the programs that ran well on complex out-of-order designs more efficiently as data-level parallelism in the form of vector instructions.
+- With a vector instruction, the system can perform the operations on the vector data elements in many ways, including:
+   1. **Operating on many elements simultaneously**.\
+&nbsp;
+- This ***flexibility*** lets vector designs use `slow` but `wide` <u>execution units</u> to achieve `high performance` at `low power`.\
+&nbsp;
+- Further, the `independence of elements within a vector instruction set` allows ***scaling*** of functional units without performing additional costly dependency checks, as superscalar processors require.\
+&nbsp;
+- Vectors naturally accommodate ***varying data sizes***.
+   - Hence, one view of a register size is **`64 64-bit data elements`**.
+   - But **`128 32-bit elements`**, **`256 16-bit elements`**, and even **`512 8-bit elements`** are equally valid views.
+
+> Such **hardware multiplicity** is why a vector architecture can be useful for:
+>    1. Multimedia applications.
+>    2. Scientific applications.
+
+
+#### How Vector Processors Work: An Example
+> We can best understand a vector processor by looking at a **vector loop** for **VMIPS**.
+
+> Let's take a typical vector problem, which we use throughout this section.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3e5WsXAMcTZzBd3WL7fK_LSVbNDaeKnZJ40OO_zizU2UzAoMPpqnG-CP-YOznYULeMbUTb7q3SS88jOcUALqDptQt60kcs6eUskauIEu8f4xew0RjycUX88os0LoM5Ah1ceVV_0XFp9v3PEpbWuIBHM=w867-h59-no?authuser=0)
+- **X** and **Y** are **vectors**, `initially resident in memory`, and **a** is a **scalar**.
+
+> This problem is the so-called ***SAXPY*** or ***DAXPY*** loop that forms the <u>inner loop</u> of the ***Linpack benchmark***.
+> - **SAXPY** --> Single Precision A times X plus Y.
+> - **DAXPY** --> Double Precision A times X plus Y.
+> - **Linpack** is a collection of `linear algebra routines`, and the **Linpack benchmark** consists of routines for `performing Gaussian elimination`.
+
+> For now let us assume that the number of elements, or length, of a vector register (64) **`matches`** the **`length of the vector operation`** we are interested in.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3d5_r5vz0jY4f6MeXuUdtzjo7NAx88pBahLbfDlUmd6kDQQ7qHffhnWR5NOXzzi54siP76OGWNjec6I2Q1Xfzw-3c1-6OXaX38ULiDYCZ1MvJ9jRh0Bba0UjffBfoivo_eL5BnSimw_seMsOdP2fsXt=w1006-h148-no?authuser=0)
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cYXF1x2Wryu2KGuIOQkRFo5c194enLYJHjQGzOLKq2LxPcF4ZwKmImQnEq5PHgoSP92CZ6aMMqfdcWUWRv1rSJiUOPBrdcTDlvhbcFFWoXNrLMTmRRzkucXeJ0KqU8ecNon_F5ZSPE3FNdEF_3BaV2=w732-h491-no?authuser=0)
+> Another important difference between MIPS and VMIPS is the ***frequency*** of ***pipeline interlocks***.
+- In the straightforward MIPS code, every **ADD.D** must wait for **MUL.D** and every **S.D** must wait for the **ADD.D**.
+- On the vector processor, each vector instruction will only stall for the `first element` in `each vector`, and then subsequent elements will flow smoothly down the pipeline.
+
+> Thus, ***pipeline stalls*** are required only once ***per vector instruction***, rather than once ***per vector element***.
+
+> Vector architects call `forwarding` of `element-dependent operations` ***chaining***, in that the **`dependent operations`** are **`"chained"`** together.
+
+> In this example, the pipeline stall frequency on MIPS will be about **64x** higher than it is on VMIPS.
+>    - ***Software pipelining*** or ***loop unrolling*** can reduce the pipeline stalls on MIPS.
+>    - However, the large difference in instruction bandwidth cannot be reduced substantially.
+
+#### Vector Execution Time
+- The execution time of a **sequence** of **vector operations** primarily depends on three factors:
+   - (1) The length of the operand vectors.
+   - (2) Structural hazards among the operations.
+   - (3) The data dependences.
+- Given the ***vector length*** and the ***initiation rate***, which is the <u>rate at which a vector units consumes new operands and produces new results</u>, we can `compute the time for a single vector instruction`.
+
+> All modern vector computers have vector functional units with multiple parallel pipelines (or ***lanes***) that can produce `two or more results per clock cycle`.
+
+> But they may also have some functional units that are `not fully pipelined`.
+
+> For simplicity, our VMIPS implementation has **one lane** with an **initiation rate** of **one element per clock cycle** for **individual operation**.
+> - Thus, the **execution time in clock cycles for a single vector instruction** is approximately the **`vector length`**.
+***
+- To simplify the discussion of **`vector execution`** and **`vector performance`**, we use the <u>notion</u> of a <u>convoy</u>.
+  - Which is the set of vector instructions that could potentially execute together.
+
+> As we shall soon see, you can estimate performance of a section of code by **`counting the number of convoys`**.
+- **Rule 1:** The instructions in a convoy ***must not contain*** any structural hazards.
+  - If such hazards were present, the instructions would need to be serialized and initiated in different convoys.
+- **Rule 2:** To keep the analysis simple, we assume that a convoy of instructions must complete execution before any other instructions (scalar or vector) can begin execution.
+
+> It might seem that in addition to vector instruction sequences with structural hazards, sequences with **read-after write dependency hazards** should also be in separate convoys, but chaining allows them to be in the same convoy. 
+***
+	Chaining
+> Chaining allows a vector operation to start as soon as the individual elements on its vector source become available.
+> - The **results** from the **`first functional unit`** in the chain are ***"forwarded"*** to the **`second functional unit`**.
+- In practice, we often implement chaining by allowing the processor to <u>read and write a particular vector register at the same time</u>, albeit to <u>different elements</u>. 
+
+> `Early implementations of chaining` worked just like **`forwarding in scalar pipelining`**, but this restricted the timing of the source and destination instructions in the chain.
+
+> `Recent implementation` use ***flexible chaining***, which allows a vector instruction to chain to essentially any other active vector instruction.
+
+> All modern vector architectures support flexible chaining, which we assume in this chapter.
+***
+	Convoys
+- To turn convoys into **execution time** we need a **`timing metric`** to estimate the **`time for a convoy`**.
+   - It is called a ***chime***, which is simply the **`unit of time`** taken to execute one convoy.
+
+> Thus, a vector sequence that consists of ***m*** convoys executes in ***m*** chimes.
+> - For a vector length of ***n***, for VMIPS this is approximately ***m x n clock cycles***.
+
+> The ***chime approximation*** ignores some processor-specific <u>overheads</u>, many of which are `dependent` on `vector length`.
+> - Hence, measuring time in chimes is a `better approximation` for **`long vectors`** than for **`short ones`**.
+
+> We will use the chime measurement, rather than **`clock cycles per result`**, to indicate explicitly that we are ignoring certain overheads.
+***
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3d5e6aqEd8fp12TuBD3T6untVNclQFCIA0JSNx2kCuDBpNo4Tpi29G770Qc7TH5dojJX7VhlmgKhvOEi7El9ZfqyqI_ldMGUEvSM9tPMs3UrMlTDJqw6kUK6ACll8d1Vc_P_Wzz0ylnM2Yy7O71YdxK=w984-h320-no?authuser=0)
+
+#### *Answer*
+- The first convoy starts with the **first LV instruction**.
+- The **MULVS.D** is **`dependent`** on the **first LV**, but chaining allows us it to be in the same convoy.\
+&nbsp;
+- The **second LV instruction** must be in a **`separate convoy`** since there is a **`structural hazard`** on the **`load/store unit`** for the **`prior LV instruction`**.
+- The **ADDVV.D** is dependent on the the **`second LV`**, but it can again be in the same convoy via chaining.\
+&nbsp;
+- Finally, the **SV** has a structural hazard on the LV in the second convoy, so it must go in the third convoy.
+
+> This analysis leads to the following layout of vector instructions into convoys.
