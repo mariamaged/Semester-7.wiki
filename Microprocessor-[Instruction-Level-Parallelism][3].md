@@ -189,6 +189,49 @@ and integer data
       - When instructions are reordered, as we will see in this chapter.
 
 > Note that the RAR (*read after read*) case is not a hazard.
+
+### *Control Dependences*
+- The last type of dependence is a ***control dependence***.
+- A control dependence determines the ordering of an instruction ***i*** with respect to a **`branch instruction`** so that instruction ***i*** is:
+    - Executed in correct program order.
+    - Only when it should be.
+
+> Every instruction, except for those in the ***first basic block of the program***, is **`control dependent`** on **`some set of branches`**, and in general, these control dependences must be preserved to preserve program order.
+- One of the simplest examples of a control dependence is the dependence of the statements in the **"then"** part of an **if statement** on the branch.
+- For example in the code segment:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fPTEDX-BPogDfJdBsicSmNsmUDsBDZNoYsNYhdtkvgDXUoey2EuXKfNwILabDM6rAgdV4yZGcjobGlTEaZsLVSKMUvTDuFoFU-xS2WzkoTxyzwcl5ULwLQF2hhs_PxU83ZN-Gqb5OaBCFMlRrYLguO=w824-h200-no?authuser=0)
+
+> **S1** is control dependent on **p1**.
+
+> **S2** is control dependent on **p2** but not on **p1**.
+- In general, two constraints are imposed by control dependences:
+1. An instruction that is control dependent on a branch cannot be ***moved*** `before` the ***branch*** so that its execution ***`is no longer controlled`*** by the branch.
+   - For example, we cannot take an instruction from the then portion of an if statement and move it before the if statement.
+2. An instruction that is not control dependent on a branch cannot be ***moved*** `after` the ***branch*** so that its execution is ***`controlled by the branch`***.
+3. For example, we cannot take a statement before the if statement and move it into the then portion.
+
+> When processors preserve **strict program order**, they ensure that control dependences are also preserved.
+- We may be willing to execute instructions that <u>should not have been executed</u>, however, thereby violating the control dependences.
+    - ***If*** we can do so ***without*** affecting the **`correctness of the program`**.
+    - Thus, control dependences is not the critical property that must be preserved.
+    - Instead, the two properties critical to ***program correctness***-and normally preserved by maintaining both ***data*** and ***control*** dependences- are the ***exception behavior*** and the ***data flow***.
+
+> Preserving the exception behavior means that **`any changes`** in the **`ordering of instruction execution`** `must not change` how exceptions `are raised in the program`.
+- Often this is relaxed to mean that the reordering of instruction execution must not cause any new exception in the program.
+***
+	Example
+- A simple example shows how maintaining the control and data dependences can prevent such situations.
+- Consider this code sequence:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cbYAeXWWAdUJ9d-ZMZXrQFWJdbDYlioBGjxBak8SrDzO2XvRlGoStQF5UlibyMQsT95w91u8BL2vGK_2vwG7cVZE-hMqeFk8Skqswvc5p9A6lcDFbCHrDZNGnKtEaofmVfwLVGaz9x0R4TyeGjpL79=w794-h129-no?authuser=0)
+- In this case, it is easy to see that if we do not maintain the data dependence involving **R2**, we can change the result of the program.
+- Less obvious is the fact that if we ignore the control dependence and move the load instruction before the branch -->  
+   - The load instruction may cause a **`memory protection exception`**.
+
+> Notice that ***no data dependence*** prevents us from interchanging the **BEQZ** and **LW**.
+>    - It is only the **control dependence**.
+- To allow us to reorder these instructions (and still preserve the data dependence), we would like to just `ignore the exception` when the `branch is taken`.
 ## Dynamic Scheduling: The Idea
 > A major limitation of simple pipelining techniques is that they use **in-order instruction issue and execution**:
 >    - Instructions are issued in `program order`.
