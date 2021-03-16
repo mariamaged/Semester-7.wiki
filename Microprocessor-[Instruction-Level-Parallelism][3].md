@@ -1,461 +1,556 @@
-# Microprocessor - Data-Level Parallelism in Vector, SIMD, and GPU Architectures
-## 4.1 Introduction
-> A question for the **single instruction, multiple data (SIMD) architecture**, has always been just `how wide` a `set` of `applications` has **`significant data-level parallelism (DLP)`**.
- - Fifty years later, the answer is:
-    - Not only the **matrix-oriented computations of scientific computing**.
-    - But also the **media-oriented image and sound processing**.
-- Moreover, since a single instruction can launch many data operations
-   - ***SIMD*** is potentially more **`energy efficient`** than ***MIMD (multiple instruction multiple data)***
-   >Which needs to fetch and execute one instruction per data operation.
-
-> These two answers make SIMD attractive for **Personal Mobile Devices**.
-- Finally, perhaps the biggest advantage of SIMD versus MIMD is that the programmer `continues to think sequentially` yet `achieves parallel speedup` by having ***parallel data operations***.
+# Microprocessors - Instruction Level Parallelism
+## 3.1 Instruction-Level Parallelism: Concepts and Challenges
+> All processors since about 1985 use ***pipelining*** to <u>overlap</u> the ***execution*** of ***instructions*** and ***improve performance***.
+- This potential overlap among instructions is called ***instruction-level parallelism (ILP)*** --> since the instructions can be evaluated ***in parallel***.
 ***
-	Variations
-- This chapter covers three variations of SIMD:
-   - **Vector architectures**.
-   - **Multimedia SIMD instruction set extensions**.
-   - **Graphics processing units (GPUs)**.\
+> There are two largely separable approaches to exploiting ILP:
+1. **An approach that relies on hardware** --> 
+   - To help discover and exploit the parallelism dynamically.
+2. **An approach that relies on software technology** -->
+   - To find parallelism statically at compile time.
+
+> Processors using the **`dynamic, hardware-based approach`**, including the **Intel Core Series**, dominate in the ***desktop, and server markets***.
+
+> In the ***personal mobile device market***, where ***energy efficiency*** is often the key objective, designers exploit lower levels of instruction-level parallelism.
+> - Thus, in 2011, most processors for the PMD market use static approaches, as we will see in the ARM Cortex-A8.
+> - However, future processors (e.g., the new ARM Cortex-A9) are using dynamic approaches.
+***
+- The value of the **CPI** (cycles per instruction) for a pipelined processor is the **`sum`** of the **`base CPI`** and **`all contribution from stalls`**:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dRxl6zjv1vCj464jJ8_ZHC3uP2VKzRiekq2h0JHictWzxfYw2yKO0LuyN7Tku04BkPwCNcDsQdRS_81WozYU9ltDP3NYkZXq3tyvB_Zz6TRXA74GE3Z8vC5bk5DKJfXZ6bLlS3Kgkl8bO22Z2FsU7P=w794-h55-no?authuser=0)
+- The **ideal pipeline CPI** is a `measure` of the `maximum performance` attainable by the `implementation`.
+- By **`reducing`** each of the **`terms`** of the **`right-hand side`**, we **decrease** the **overall pipeline CPI** or, alternatively, **increase** the **IPC (instructions per clock)**.
+
+#### What is Instruction-Level Parallelism
+- The amount of parallelism available within a ***basic block*** ->
+   - `A straight-line code sequence with no branches in except to the entry and no branches out except at the exit.`\
+   is quite small.
+- For typical MIPS programs, the average dynamic branch frequency is often between `15%` and `25%`, meaning that between `three` and `six` instructions execute between a pair of branches.
+
+> Since these instructions are likely to **`depend upon one another`**, the ***amount*** of ***overlap*** we can ***exploit*** within a ***basic block*** is likely to be ***less than the average basic block size***.
+> - To obtain substantial performance enhancements, we must exploit ILP across multiple basic blocks.
+***
+	Loops
+- The simplest and most common way to increase the ILP is to exploit parallelism `among iterations of a loop`.
+> This type of parallelism is often called ***loop-level parallelism***.
+
+> Here is a simple example of a loop that adds two 1000-element arrays and is completely parallel:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3c7r3aFE6ZwsztrE5Oge-iPa6xC1AG-NauVlOwGqf-_u7H4V0IgMgp2gOEkfyrtAboF4DO6v3ROSlial4hhmlOry9XU32qkdeYZKN_mSN8KnfF7RJkYnjHuL7zuowxXvbU2EWakYrOEaJHCha4Z1dMU=w647-h65-no?authuser=0)
+- Every iteration of the loop can overlap with any other iteration, although within each loop iteration there is little or no opportunity for overlap.
+
+> We will examine a number of techniques for converting such loop-level parallelism into instruction-level parallelism.
+> - Basically, such techniques work by unrolling the loop either statically by the compiler.
+> - Dynamically by the hardware.
+
+### Data Dependences and Hazards
+> Determining how one instruction depends on another is ***<u>critical</u>*** to --> 
+>    - Determining how much parallelism exists in a program.
+>    - How that parallelism can be exploited.
+
+> In particular, to exploit instruction-level parallelism we must determine <u>which instructions</u> can be <u>executed</u> in <u>parallel</u>.
+- If two instructions are ***parallel***, they can ***execute simultaneously*** in a ***pipeline*** of ***arbitrary depth*** `without causing any stalls`.
+> Assumption: The pipeline has sufficient resources (and hence no structural hazards exist).
+- If two instructions are ***dependent***, they are ***not parallel*** and must be ***executed in order***, although they may often be ***partially overlapped***.
+
+> They key in both cases is to determine whether an instruction is dependent on another instruction.
+
+### *Data Dependences*
+- There are three different types of dependences:
+1. **Data dependences** (also called **true data dependences**).
+2. **Name dependences**.
+3. **Control dependences**.\
 &nbsp;
-- The first variation which predates the other two by <u>more than 30 years</u>: means essentially
-   - Pipelined execution of many data operations.
-> **Advantage of first variation:** These ***`vector architectures`*** are <u>easier to understand</u> and to <u>compile to</u> than other SIMD variations.
+- An instruction ***j*** is ***data dependent*** on instruction ***i*** if either of the following holds:
+   - Instruction ***i*** produces a result that may be used by instruction ***j***.
+   - Instruction ***j*** is data dependent on instruction ***k***, and instruction ***k*** is data dependent on instruction ***i***.
 
-> **Disadvantage of first variation:** They were considered <u>too expensive for microprocessors</u> until recently.
->   - Part of that expense was in <u>transistors</u>.
->   - And part was in the <u>cost of sufficient DRAM bandwidth</u>.\
->   given the widespread reliance on caches to meet memory performance demands on conventional microprocessors.
-- The second SIMD variation borrows the SIMD name to mean basically:
-    - Simultaneous parallel data operations.
-    - And is found in **most instruction set architectures** today that support multimedia operations.
-- For **x86 architectures**, the SIMD instruction extension started with:
-    - The MMX (Multimedia extensions) in 1996.
-    - Which were followed by several SSE (Streaming SIMD extensions) versions in the next decade.
-    - They continue to this day with AVX (Advanced Vector Extensions).
-
-> To get the highest computation rate from an x86 computer, you often need to use these SIMD instructions, especially for **`floating point instructions`**.
-- The third variation on SIMD comes from the GPU community:
-   - Offering **`higher potential performance`** than is found in **`traditional multicore computers today`**.
-- While GPUs share features with vector architectures, they have their own distinguishing characteristics, in part due to the ecosystem in which they evolved.
-
-> This environment has a:
->    - **System processor**.
->    - **System memory**.\
->    in addition to the **GPU** and **its graphics memory**.
-
-> In fact, 
->   - To recognize those distinctions, the GPU community refers to this type of               architecture as ***heterogeneous***.    
-
-![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3ciYs3SibVz7MKhBYZsKkaeK21WPn7vi7j6OEyTlxDKdtzJD9X8CV1PXb7UFoKHLwj0IIMxgdkY7n6bHR_cjeNqTHn1p8CkLpuFz8kAz1CGf9fzybd21R-xfPSFhgjl1r4TjHKHpTy5CkwD12mT3jzr=w589-h497-no?authuser=0)
-- **Figure 4.1** plots the number of cores for MIMD versus the number of 32-bit and 64-bit operations per clock cycle in SIMD mode for x86 computers over time.
-
-
-## 4.2 Vector Architectures
-> The most efficient way to execute a vectorizable application is a vector processor.
-- Vector architectures:
-    1. Grab **sets of data elements** scattered about **memory**.
-    2. Place them into large, sequential register files.
-    3. Operate on data in those register files.
-    4. And then disperse the results back into memory.\
-&nbsp;
-- A **single instruction** operates on **vectors of data**, which results in **`dozens`** of **`register-register operations`** on **`independent data elements`**.
-
-> These larger register files acts as <u>compiler-controlled buffers</u>, both to:
->   1. Hide memory latency.
->   2. Leverage memory bandwidth.
-- Since vector loads and stores are ***deeply pipelined***, the program pays the ***long memory latency*** only once per <u>vector load or store</u> versus once per element.
-   - Thus, amortizing the latency over, say, 64 elements.
-
-> Indeed, vector programs strive to keep memory busy.
-
-#### VIMPS
-![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fmPHMOsV4HAgR7DiKtY1WmoGPvUqCkog1WIkjCqjtfMFK4ODipmHc-_UYR7VhPp3_1E8eKY_GaXbnbZflf39yMjeoJdxf0Q6J-tg3zQ_vf_NHnfMimSe-ZOv-8l53QroF9WZwVtzNBqk8ztSdbKuF2=w549-h526-no?authuser=0)
-- We begin with a **vector processor** consisting of the **primary components** **Figure 4.2** shows.
-
-> This processor, which is loosely based on ***Cray-1***, is the foundation for discussion throughout this section.
-- We will call this instruction set architecture ***VMIPS***.
-   - <u>Its scalar portion</u> is `MIPS`.
-   - <u>Its vector portion</u> is `the logical vector extensions of MIPS`.
+> The second condition simply states that one instruction is dependent on another is there exists a `chain` of `dependences` of the `first type` between the two instructions.
+> - The **dependence chain** can be as long as the **entire program**.
+> - Note that a dependence within a single instruction (such as ADD R1, R1, R1) is not considered a dependence.
 ***
-	The primary components of the instruction set architecture of VMIPS are the following:
-1. ***Vector registers*** -->
-   - Each <u>vector register</u> is a <u>fixed-length bank</u> holding a <u>single vector</u>.\
-   &nbsp;
-   - VMPIS has **`eight vector registers`**.
-   - Each vector register holds **`64 elements`**, each **`64 bits wide`**.\
-   &nbsp;
-   - The vector register file needs to provide **`enough ports`** to feed all the vector **`functional units`**.
-   - These ports will allow a high degree of overlap among vector operations to different vector registers.
-   - The read and write ports, which total **`at least 16 read ports and 8 write ports`**, are connected to the functional unit inputs or outputs by a pair of ***crossbar switches***.\
-&nbsp;
-2. ***Vector functional units*** -->
-   - Each unit is **`fully pipelined`**, and it can start a **`new operation`** on **`every clock cycle`**.
-   - A ***control unit*** is needed to detect **hazards**:
-      - Both structural hazards for functional units.
-      - Data hazards on register accesses.
-   - Figure 4.2 shows that VMIPS has **`five functional units`**.
-   - For simplicity we focus exclusively on the **`floating-point functional units`**.\
-&nbsp;
-3. ***A set of scalar registers*** -->
-   - Scalar registers can also provide data as input to the vector functional units.
-   - Scalar registers can also compute addresses to pass to the vector load/store unit.
-   - These are the normal **`32 general-purpose registers`** and **`32 floating-point registers`** of MIPS.
-   - One input of the vector functional units latches scalar values as they are read out of the scalar register file.\
-&nbsp;
-4. ***Vector load/store unit*** -->
-   - The vector memory unit loads or stores a vector to or from memory.
-   - The VMIPS vector loads and stores are **`fully pipelined`**, so that words can be moved between between the vector registers and memory with a bandwidth of **`one word per clock cycle`**, after an **`initial latency`**.
-   - This unit would also normally handle scalar loads and stores.
+	Example
+- For example, consider the following MIPS code sequence that increments a vector of values in memory.
+   - Starting at **0(R1)**.
+   - And with the last element at **8(R2)**.
+   - By a scalar in register **F2**.
 
+> For simplicity, throughout this chapter, our examples ignore the effects of delayed branches.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3daYpCtsLWXNZ7N-fdUqpjpjftGGYdEo_WxqzjEE1CZ0MgvKKaP4W9nsYdqrQz1ID9gNulBjnjZJncg47Xbt_h0Xj61L9VlMzk3PzO1gb_b8qTE9zOSICS2yQPmw0BIKCCfCVwrNJMseeLCdD3CLPM1=w778-h154-no?authuser=0)
+- The data dependences in this code sequence involve both floating-point data:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cRR0aZU1bPGYzSvtyTRJ1OWfYPA9y5Te5OTC8njhBASi16hPnbJNgbFxoYBCzBMvs0lhP_mNk_vsdD_P56C2RitvPA3X2_v0SlmdB5tF84te-BGWsfEs8BLIlpYnFtsuOUKE40sjoki63diWkG6Mbx=w730-h124-no?authuser=0)\
+and integer data
+
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3caHg9UucXMTPmCCRaYu4zkFoVdwUEi5tPAC-gbQiLczNx5AlCM5J127-miNUR_yYTsJylQ4bex3HnlkMNLFKz7n4zohh9YYWDeO5nSDC4vmxZwQYa2vzivOsZhfhX2pKVL1POCTIxXmvbT9kyQTilM=w731-h147-no?authuser=0)
+- In both the of the above dependent sequences, as shown by the arrows, each instruction depends on the previous one.
+
+> The arrows here and in the following examples show the **`order`** that **`must be preserved`** for **`correct execution`**.
+> - The arrow points from an instruction that must precede the instruction that the arrowhead points to.
+- If two instructions are ***data dependent***, they must execute in order and cannot execute simultaneously or be completely overlapped.
+> The dependence implies that there would be a **`chain of one or more data hazards`** between the two instructions.
+> - Executing the instructions simultaneously will cause a processor:
+>     - With pipeline interlocks.
+>     - And a pipeline depth longer than the distance between the instructions in cycles.\
+>    `to detect a hazard and stall`.\
+>    `thereby reducing or eliminating the overlap`.
+> - In a processor without interlocks that relies on **compiler scheduling**, the compiler cannot schedule dependent instructions in such a way that they completely overlap.
+>   - Since the program <u>will not execute correctly</u>.
 ***
+	Source of data dependences
+- The presence of a data dependence in an instruction sequence reflects a data dependence in the source code from which the instruction sequence was generated.
 
-![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3f-oKuT9SrEVlYJKG7e_fzDlPPBm9sZR2Ufeg1AlmPEjvAtcGJ8q9WXoIJGJllm0z6-KlqcJsMA2S_IoXFh9O4NlIYSsvpccgT1wDkkKxyxjWLbEmSt9tsil_rBj1YdUDPOnuD64SM5xne-vZJwMwqy=w591-h509-no?authuser=0)
-- **Figure 4.3** lists the VMIPS vector instructions.
+> The ***effect*** of the ***original data dependence*** must be ***preserved***.
+- Dependences are a property of **`programs`**.
+- Whether a given dependence results in an actual hazard being detected and whether that hazard actually causes a stall are properties of the ***pipeline organization***.
+> This difference is critical to understanding how instruction-level parallelism works.
 ***
-	Vector Functional Units
-- In VMIPS, vector operations use the same names as scalar MIPS instructions, but with the letters **"VV"** appended.
-> Thus **ADDVV.D** is an `addition of two double-precision vectors`.
-- The vector instructions take as their input either:
-   - A pair of vector registers (ADDVV.D).
-   - A vector register and a scalar register, designated by appending "VS" (ADDVS.D).
-   - In the latter case, all operations use the same value in the scalar register as one input: `The operation ADDVS.D will add the contents of a scalar register to each element in a vector register`.
-  > The vector functional unit gets a copy of the **scalar value** at **issue time**.
+- A data dependence conveys three things:
+1. The possibility of a hazard.
+2. The order in which results must be calculated.
+3. An upper bound on how much parallelism can possibly be exploited.
 
-> Most vector operations have a **`vector destination register`**, although a few (such as population count) produce a scalar value, which is stored to a **`scalar register`**.
+> Since a data dependence can limit the amount of instruction-level parallelism we can exploit, a major focus of this chapter is overcoming these limitations.
+- A dependence can be overcome in two different ways:
+   1. Maintaining the dependence **but avoiding a hazard**.
+      - Scheduling the code is the primary method used to avoid a hazard without altering a dependence.
+      - Such scheduling can be done both by the compiler and by the hardware.
+   2. Eliminating a dependence by **transforming the code**.
+
+> A data value may flow between instructions either through:
+>   - Registers.
+>   - Memory locations.
+
+> When the data flow occurs in a register, `detecting` the `dependence` is `straightforward` since the **`register names`** are **`fixed`** in the instructions.
+> - Although it gets more complicated when **`branches intervene`** and ***correctness concerns*** force a **`compiler`** or **`hardware`** to be ***conservative***.
+
+> Dependences that flow through memory locations are `more difficult` to `detect`.
+>   - Since two addresses may refer to the same location but look different.
+>   - For example, **100(R4)** and **20(R6)** may be identical memory addresses.
+
+> In addition, the effective address of a load or store may change from one execution of the instruction to another, so that **20(R4)** and **20(R4)** may be different.
+> - Further complicating the detection of a dependence.
+
+#### Name Dependences
+- The second type of dependence is a ***name dependence***.
+- A name dependence occurs when two instructions use the `same register` or `memory location`, called a ***name***.
+> `But there is no flow of data between the instructions involved with that name.`
+- There are two types of name dependences between an instruction ***i*** that precedes instruction ***j*** in program order:
+1. An ***antidependence*** between instruction ***i*** and instruction ***j*** occurs when  instruction ***j*** writes a register or memory location that instruction ***i*** reads.
+   - The original order must be preserved to ensure that ***i*** reads the correct value.
+   - In the example on page 151, there is an antidependence between **S.D** and **DADDIU** on register **R1**.
+2. An ***output dependence*** occurs when instruction ***i*** and instruction ***j*** write the same register or memory location.
+   - The ordering between the instructions must be preserved to ensure that the value finally written corresponds to instruction ***j***.
+
+> Both antidependences and output dependences are name dependences, as opposed to true data dependences, since `there is no value being transmitted between the instructions`.
+
+> Because a name dependence is not a true dependence, instructions involved in a name dependence can ***execute simultaneously*** or be ***reordered***.
+>  > If the name (register number or memory location) used in the instructions is ***changed*** so the instructions do not conflict.
+- This renaming can be more easily done for register operands, where it is called **`register renaming`**.
+- **Register renaming** can be done either:
+    - Statically by a compiler.
+    - Dynamically by the hardware.
+
+#### Data Hazards
+- A hazard exists whenever there is a name or data dependence between instructions.
+ > And they are close enough that the overlap during execution would change the order of access to the operand involved in the dependence.
+- Because of the dependence, we must preserve what is called ***program order***.
+   - That is, the order that the instructions would execute in if it executed sequentially one at a time as determined by the original source program.
+
+> The goal of both our software and hardware techniques is to **exploit parallelism** by **preserving program order** ***only where it affects the outcome of the program***.
+- Detecting and avoiding hazards ensures that necessary program order is preserved.
 ***
-	Loads and Stores
-- The names **LV** and **SV** denote vector load and vector store.
-  - And they load or store an entire vector of double-precision data.
-- One operand --> is the vector register to be loaded or stored.
-- The other operand --> which is a MIPS general purpose register, is the starting address of the vector in memory.
+	Data Hazards Classification
+- Data hazards may be classified as one of three types, depending on the order of **read** and **write** accesses in the instructions.
+> By convention, the hazards are named by the ordering in the program that must be preserved by the pipeline. 
 
-> As we shall see, in addition to the vector registers, we need:
->    - Two additional special-purpose registers:
->      - **The vector-length register**.
->          - Used when the natural vector length is not 64.
->      - The vector-mask register.
->        - Used when loops involve IF statements.
+> Consider two instructions ***i*** and ***j*** with ***i*** preceding ***j*** in the program order.
+1. **RAW (Read after Write)** -->
+   - ***j*** tries to read a source before ***i*** writes it, so ***j*** incorrectly gets the *old value*.
+   - This hazard is the most common type and corresponds to a **`true data dependence`**.
+   - Program order must be preserved to ensure that ***j*** receives the value from ***i***.
+2. **WAW (Write after Write)** -->
+   - ***j*** tries to write an operand before it is written by ***i***.
+   - The writes end up being performed in the wrong order, leaving the value written by ***i*** rather than the value written by ***j*** in the destination.
+   - This hazards corresponds to an **`output dependence`**.
+   - WAW hazards are present only in pipelines that:
+       - Write in more than one pipe stage.
+       - Allow an instruction to proceed even when a previous instruction is stalled.
+3. **Write after read (WAR)** -->
+   - ***j*** tries to write a destination before it is read by ***i***, so ***i*** incorrectly gets the *new value*.
+   - This hazard arises from an **`antidependence`** (or **`name dependence`**).
+   - WAR hazards cannot occur in **`most static issue pipelines`**-even **`deeper pipeines`** or **`floating-point pipelines`**-because:
+      - All reads are early (in the ID in the pipeline in Appendic C).
+      - All writes are late (in the WB in the pipeline in Appendix C). 
+   - A WAR hazard occurs either when:
+      - There are some instructions that write results early in the instruction pipeline ***and*** other instructions that read a source late in the pipeline.
+      - When instructions are reordered, as we will see in this chapter.
+
+> Note that the RAR (*read after read*) case is not a hazard.
+
+### *Control Dependences*
+- The last type of dependence is a ***control dependence***.
+- A control dependence determines the ordering of an instruction ***i*** with respect to a **`branch instruction`** so that instruction ***i*** is:
+    - Executed in correct program order.
+    - Only when it should be.
+
+> Every instruction, except for those in the ***first basic block of the program***, is **`control dependent`** on **`some set of branches`**, and in general, these control dependences must be preserved to preserve program order.
+- One of the simplest examples of a control dependence is the dependence of the statements in the **"then"** part of an **if statement** on the branch.
+- For example in the code segment:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fPTEDX-BPogDfJdBsicSmNsmUDsBDZNoYsNYhdtkvgDXUoey2EuXKfNwILabDM6rAgdV4yZGcjobGlTEaZsLVSKMUvTDuFoFU-xS2WzkoTxyzwcl5ULwLQF2hhs_PxU83ZN-Gqb5OaBCFMlRrYLguO=w824-h200-no?authuser=0)
+
+> **S1** is control dependent on **p1**.
+
+> **S2** is control dependent on **p2** but not on **p1**.
+- In general, two constraints are imposed by control dependences:
+1. An instruction that is control dependent on a branch cannot be ***moved*** `before` the ***branch*** so that its execution ***`is no longer controlled`*** by the branch.
+   - For example, we cannot take an instruction from the then portion of an if statement and move it before the if statement.
+2. An instruction that is not control dependent on a branch cannot be ***moved*** `after` the ***branch*** so that its execution is ***`controlled by the branch`***.
+3. For example, we cannot take a statement before the if statement and move it into the then portion.
+
+> When processors preserve **strict program order**, they ensure that control dependences are also preserved.
+- We may be willing to execute instructions that <u>should not have been executed</u>, however, thereby violating the control dependences.
+    - ***If*** we can do so ***without*** affecting the **`correctness of the program`**.
+    - Thus, control dependences is not the critical property that must be preserved.
+    - Instead, the two properties critical to ***program correctness***-and normally preserved by maintaining both ***data*** and ***control*** dependences- are the ***exception behavior*** and the ***data flow***.
+
+> Preserving the exception behavior means that **`any changes`** in the **`ordering of instruction execution`** `must not change` how exceptions `are raised in the program`.
+- Often this is relaxed to mean that the reordering of instruction execution must not cause any new exception in the program.
 ***
-	Some notes
-- The ***power wall*** leads architects to value architectures that `can deliver high performance without the energy and design complexity of highly out-of-order superscalar processors`.
-- Vector instructions are a natural match to this trend, since architects can use them to increase performance of **`simple in-order scalar processors`**.
-   - Without greatly increasing energy demands and design complexity.
+	Example
+- A simple example shows how maintaining the control and data dependences can prevent such situations.
+- Consider this code sequence:
 
-> In practice, developers can express many of the programs that ran well on complex out-of-order designs more efficiently as data-level parallelism in the form of vector instructions.
-- With a vector instruction, the system can perform the operations on the vector data elements in many ways, including:
-   1. **Operating on many elements simultaneously**.\
-&nbsp;
-- This ***flexibility*** lets vector designs use `slow` but `wide` <u>execution units</u> to achieve `high performance` at `low power`.\
-&nbsp;
-- Further, the `independence of elements within a vector instruction set` allows ***scaling*** of functional units without performing additional costly dependency checks, as superscalar processors require.\
-&nbsp;
-- Vectors naturally accommodate ***varying data sizes***.
-   - Hence, one view of a register size is **`64 64-bit data elements`**.
-   - But **`128 32-bit elements`**, **`256 16-bit elements`**, and even **`512 8-bit elements`** are equally valid views.
-
-> Such **hardware multiplicity** is why a vector architecture can be useful for:
->    1. Multimedia applications.
->    2. Scientific applications.
-
-
-#### How Vector Processors Work: An Example
-> We can best understand a vector processor by looking at a **vector loop** for **VMIPS**.
-
-> Let's take a typical vector problem, which we use throughout this section.
-
-![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3e5WsXAMcTZzBd3WL7fK_LSVbNDaeKnZJ40OO_zizU2UzAoMPpqnG-CP-YOznYULeMbUTb7q3SS88jOcUALqDptQt60kcs6eUskauIEu8f4xew0RjycUX88os0LoM5Ah1ceVV_0XFp9v3PEpbWuIBHM=w867-h59-no?authuser=0)
-- **X** and **Y** are **vectors**, `initially resident in memory`, and **a** is a **scalar**.
-
-> This problem is the so-called ***SAXPY*** or ***DAXPY*** loop that forms the <u>inner loop</u> of the ***Linpack benchmark***.
-> - **SAXPY** --> Single Precision A times X plus Y.
-> - **DAXPY** --> Double Precision A times X plus Y.
-> - **Linpack** is a collection of `linear algebra routines`, and the **Linpack benchmark** consists of routines for `performing Gaussian elimination`.
-
-> For now let us assume that the number of elements, or length, of a vector register (64) **`matches`** the **`length of the vector operation`** we are interested in.
-
-![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3d5_r5vz0jY4f6MeXuUdtzjo7NAx88pBahLbfDlUmd6kDQQ7qHffhnWR5NOXzzi54siP76OGWNjec6I2Q1Xfzw-3c1-6OXaX38ULiDYCZ1MvJ9jRh0Bba0UjffBfoivo_eL5BnSimw_seMsOdP2fsXt=w1006-h148-no?authuser=0)
-
-![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cYXF1x2Wryu2KGuIOQkRFo5c194enLYJHjQGzOLKq2LxPcF4ZwKmImQnEq5PHgoSP92CZ6aMMqfdcWUWRv1rSJiUOPBrdcTDlvhbcFFWoXNrLMTmRRzkucXeJ0KqU8ecNon_F5ZSPE3FNdEF_3BaV2=w732-h491-no?authuser=0)
-> Another important difference between MIPS and VMIPS is the ***frequency*** of ***pipeline interlocks***.
-- In the straightforward MIPS code, every **ADD.D** must wait for **MUL.D** and every **S.D** must wait for the **ADD.D**.
-- On the vector processor, each vector instruction will only stall for the `first element` in `each vector`, and then subsequent elements will flow smoothly down the pipeline.
-
-> Thus, ***pipeline stalls*** are required only once ***per vector instruction***, rather than once ***per vector element***.
-
-> Vector architects call `forwarding` of `element-dependent operations` ***chaining***, in that the **`dependent operations`** are **`"chained"`** together.
-
-> In this example, the pipeline stall frequency on MIPS will be about **64x** higher than it is on VMIPS.
->    - ***Software pipelining*** or ***loop unrolling*** can reduce the pipeline stalls on MIPS.
->    - However, the large difference in instruction bandwidth cannot be reduced substantially.
-
-#### Vector Execution Time
-- The execution time of a **sequence** of **vector operations** primarily depends on three factors:
-   - (1) The length of the operand vectors.
-   - (2) Structural hazards among the operations.
-   - (3) The data dependences.
-- Given the ***vector length*** and the ***initiation rate***, which is the <u>rate at which a vector units consumes new operands and produces new results</u>, we can `compute the time for a single vector instruction`.
-
-> All modern vector computers have vector functional units with multiple parallel pipelines (or ***lanes***) that can produce `two or more results per clock cycle`.
-
-> But they may also have some functional units that are `not fully pipelined`.
-
-> For simplicity, our VMIPS implementation has **one lane** with an **initiation rate** of **one element per clock cycle** for **individual operation**.
-> - Thus, the **execution time in clock cycles for a single vector instruction** is approximately the **`vector length`**.
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cbYAeXWWAdUJ9d-ZMZXrQFWJdbDYlioBGjxBak8SrDzO2XvRlGoStQF5UlibyMQsT95w91u8BL2vGK_2vwG7cVZE-hMqeFk8Skqswvc5p9A6lcDFbCHrDZNGnKtEaofmVfwLVGaz9x0R4TyeGjpL79=w794-h129-no?authuser=0)
+- In this case, it is easy to see that if we do not maintain the data dependence involving **R2**, we can change the result of the program.
 ***
-- To simplify the discussion of **`vector execution`** and **`vector performance`**, we use the <u>notion</u> of a <u>convoy</u>.
-  - Which is the set of vector instructions that could potentially execute together.
+	Exceptions
+- Less obvious is the fact that if we ignore the control dependence and move the load instruction before the branch -->  
+   - The load instruction may cause a **`memory protection exception`**.
 
-> As we shall soon see, you can estimate performance of a section of code by **`counting the number of convoys`**.
-- **Rule 1:** The instructions in a convoy ***must not contain*** any structural hazards.
-  - If such hazards were present, the instructions would need to be serialized and initiated in different convoys.
-- **Rule 2:** To keep the analysis simple, we assume that a convoy of instructions must complete execution before any other instructions (scalar or vector) can begin execution.
-
-> It might seem that in addition to vector instruction sequences with structural hazards, sequences with **read-after write dependency hazards** should also be in separate convoys, but chaining allows them to be in the same convoy. 
+> Notice that ***no data dependence*** prevents us from interchanging the **BEQZ** and **LW**.
+>    - It is only the **control dependence**.
+- To allow us to reorder these instructions (and still preserve the data dependence), we would like to just `ignore the exception` when the `branch is taken`.
 ***
-	Chaining
-> Chaining allows a vector operation to start as soon as the individual elements on its vector source become available.
-> - The **results** from the **`first functional unit`** in the chain are ***"forwarded"*** to the **`second functional unit`**.
-- In practice, we often implement chaining by allowing the processor to <u>read and write a particular vector register at the same time</u>, albeit to <u>different elements</u>. 
+	Data Flow
+- The ***data flow*** is the actual flow of data values among instructions that `produce results` and those that `consume them`.
+- Branches make the data flow ***dynamic***, since they allow the source of data for a given instruction to come from **`many points`**.
 
-> `Early implementations of chaining` worked just like **`forwarding in scalar pipelining`**, but this restricted the timing of the source and destination instructions in the chain.
+> Put another way, it is insufficient to just maintain data dependences because:
+> - An instruction may be ***data dependent*** on more than one ***predecessor***.
 
-> `Recent implementation` use ***flexible chaining***, which allows a vector instruction to chain to essentially any other active vector instruction.
+> Program order is what determines which predecessor will actually deliver a data value to an instruction.
+> - Program order is ensured by maintaining the control dependences.
 
-> All modern vector architectures support flexible chaining, which we assume in this chapter.
+> For example, consider the following code fragment:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3c3DVVSoN4vr1vvYCBSTZQ-PTDmwzM90wthx8BlS05EKfst4KbFULOPvEObhdykd7ZIlVn1qmvcxLu95iFpC1DrTdsZfRQ1zctWb-eF8umnobDdX1nksecHVmK-bOhbsOiDDdKDWKk2IqAjPJnDKkVS=w805-h170-no?authuser=0)
+- In this example, the value of **R1** used by the **OR** instruction depends on whether the branch is taken or not.
+> Data dependence alone is not sufficient to preserve correctness.
+- The **OR** instruction is data dependent on both the **DADDU** and **DSUBU** instructions, but preserving that order alone is insufficient for correct execution.
+
+> Instead, when the instructions execute, the data flow must be preserved:
+> - **Case 1:** If the branch is not taken, then the value of **R1** computed by the **DSUBU** should be used by the **OR**.
+> - **Case 2:** If the branch is taken, the value of **R1** computed by the **DADDU** should be used by the **OR**.
+
+> By preserving the control dependence of the **OR** on the branch, we prevent an illegal change to the data flow.
+> - For similar reasons, the **DSUBU** instruction cannot be moved above the branch.
+- ***Speculation***, which helps with the exception problem, will also allow us:
+    -  To lessen the impact of the control dependence.
+    - While still maintaining the data flow.
 ***
-	Convoys
-- To turn convoys into **execution time** we need a **`timing metric`** to estimate the **`time for a convoy`**.
-   - It is called a ***chime***, which is simply the **`unit of time`** taken to execute one convoy.
+	No exceptions or different data flow
+> Sometimes we can determine that violating the control dependence cannot affect either:
+>    - The exception behavior.
+>    - The data flow.
 
-> Thus, a vector sequence that consists of ***m*** convoys executes in ***m*** chimes.
-> - For a vector length of ***n***, for VMIPS this is approximately ***m x n clock cycles***.
+> Consider the following code sequence:
 
-> The ***chime approximation*** ignores some processor-specific <u>overheads</u>, many of which are `dependent` on `vector length`.
-> - Hence, measuring time in chimes is a `better approximation` for **`long vectors`** than for **`short ones`**.
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3ftyeW_-C_JRIM6WrsL3Tw66Z_Sw4TIS-M8sTueAXBZiF5-YYkzI4N10opCZXZ6hNMAqIdDkCY_QBL3x2sJkf6Sm5vKkZll2_tmPG0XStOAKOc9jGCyhOIDZewhqk_QWFaoz3Ditk8vFINypkoXr6nH=w764-h173-no?authuser=0)
 
-> We will use the chime measurement, rather than **`clock cycles per result`**, to indicate explicitly that we are ignoring certain overheads.
+- Suppose we know that the register destination of the **DSUBU** instruction **(R4)** was unused after the instruction labelled ***skip***.
+   - The property of whether a value will be used by an upcoming instruction is called ***liveliness***.
+
+> If **R4** were unused, then changing the value of **R4** just before the branch would not affect the data flow since **R4** would be ***dead*** in the code region after skip.
+- Thus, if **R4** were dead and the existing **DSUBU** instruction could not generate an exception -->
+   - We could move the **DSUBU** instruction `before the branch`, since the data flow cannot be affected by this change.
+
+> If the branch is taken, the **DSUBU** instruction will execute and will be useless, but it will not affect the program results.
+> - This type of code scheduling is also a form of speculation, often called **software speculation**, since the compiler is **`betting`** on the **`branch outcome`**.
+> - In this case, the bet is that the branch is usually not taken.
+
+## 3.2 Basic Compiler Techniques for Exposing ILP
+> This section examines the use of a simple compiler technology to enhance a processor's ability to exploit ILP.
+- These techniques are crucial for processors that use **static issue** or **static scheduling**.
+
+### Basic Pipeline Scheduling and Loop Unrolling
+> To keep a <u>pipeline full</u>, parallelism among instructions must be exploited by finding **`sequences`** of **`unrelated instructions`** that can be **`overlapped in the pipeline`**.
+- To avoid a **pipeline stall**, the execution of a dependent instruction must be separated from the source instruction by a **distance** in **clock cycles** equal to the **pipeline latency** of **that source instruction**.
+
+> A compiler's ability to perform this scheduling depends on both:
+>    1. The amount ILP available in the program.
+>     2. The latencies of the functional units in the pipeline.
+- **Figure 3.2** shows the **FP unit latencies** we assume in this chapter.
+    > Unless different latencies are explicitly stated.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3ffFiibMxdTFEcIUjzNYsJcUOr2GkzID6Urujth0T8nQlNGi5yTDVmsyAdSJLaj6whm_atLJ-Y2c18DPjqF9CwTQ0OCRyBVXmPPZ-Nxzz3Fjt5YRv_s1bdNreoYzGdaTcuW8FBlsOR5vtFj4ltTIVuq=w928-h444-no?authuser=0)
+- **Assumptions:**
+    1. We assume the standard **five-stage integer pipeline**.
+        - So that `branches` have a `delay` of `one clock cycle`.
+    3. We assume that the functional units are **`fully pipelined or replicated`** (as many times as the pipeline depth), 
+        - So that an an operation of any type can be issued on every clock cycle.
+        - There are no structural hazards.
 ***
-![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3d5e6aqEd8fp12TuBD3T6untVNclQFCIA0JSNx2kCuDBpNo4Tpi29G770Qc7TH5dojJX7VhlmgKhvOEi7El9ZfqyqI_ldMGUEvSM9tPMs3UrMlTDJqw6kUK6ACll8d1Vc_P_Wzz0ylnM2Yy7O71YdxK=w984-h320-no?authuser=0)
+	In this subsection, we look at how a compiler can increase the amount of available ILP by transforming loops.
 
-#### *Answer*
-- The first convoy starts with the **first LV instruction**.
-- The **MULVS.D** is **`dependent`** on the **first LV**, but chaining allows us it to be in the same convoy.\
-&nbsp;
-- The **second LV instruction** must be in a **`separate convoy`** since there is a **`structural hazard`** on the **`load/store unit`** for the **`prior LV instruction`**.
-- The **ADDVV.D** is dependent on the the **`second LV`**, but it can again be in the same convoy via chaining.\
-&nbsp;
-- Finally, the **SV** has a structural hazard on the LV in the second convoy, so it must go in the third convoy.
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fFwvDoksz8UHptfAcndCiI4bhrrcOfBn3CVtGFD_DVkfZVP8wAElpcJMhLMY5EJ4QrKXPiCXp45mGozuEKkZx8HMiHglIQF7K-2WEgjLlAB2fm7DNiV4NoLVg2g-LPS85VGpT85MTpMuNZBq-d1TRa=w546-h92-no?authuser=0)
+- We can see that this loop is parallel by noticing that the **body** of **each iteration** is **independent**.
+> The first step is to translate the above segment to MIPS assembly language.
+- In the following code segment, 
+   - **R1** is initially the **`address`** of the element in the array with the highest address.
+  - **F2** contains the **`scalar value`** ***s***.
+  - **Register R2** is precomputed, so that **8(R2)** is the address of the last element to operate on.
 
-> This analysis leads to the following layout of vector instructions into convoys.
+> The straightforward MIPS code, not scheduled for the pipeline, looks like this:
 
-![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dsdtDmXmut0occPBH4TwSTJ33ooRLpdVd1Es7hBXWjQlVk1SAwe7uP9Kl92ctAgyQ4izOaAJr210Zaf3JRLacXEV5UAlWYaWDgQQKodbbJkSwgpOry21uTNLm0VTocrp3kIr4vNyHsv1rDczafQVy_=w768-h118-no?authuser=0)
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dl5m5x6RLMeSgnxdbtqilzWwRiSOQxS0LVDujp9IpQsGuEBWgW6NXq69elHU2NqTjYn1xuzvPKV-KlRSdJ6smT9w3xfssQ4uoaB-IdotIGcC1AhCkexFyvXkapn2vBRVb0f5d0UhPy_Hv0LjLisqn_=w913-h212-no?authuser=0)
 
-> This sequence requires three convoys.
-> - Since the sequences takes **three chimes** and there are **two floating-point operations per result**, the number of cycles per FLOP is **`1.5`** (ignoring any vector instruction issue overhead).
+> Let's start by seeing how well this loop will run when it is scheduled on a simple pipeline for MIPS with the latencies from **Figure 3.2**.
 
-> Note that, although we allow the **LV** and **MULVS.D** both to execute in the first convoy, most vector machines will take `two clock cycles` to `initiate the instructions`.
-- This example shows that the chime approximation is reasonably accurate for <u>long vectors</u>.
-- For example, for **`64-element vectors`** --> the time in chimes is **3**, so the sequence would take about **64 x 3 or 192 clock cycles**.
-- The overhead of issuing in two separate clock cycles would be <u>small</u>.
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dEjunKW3bo1IMC-5DOZt97w527L9h41MHo4Jfiw2Q949WkgCRWEI7o_5cCd3m2iWVkUv25-clxgePKq5CYuXoSFfRDVw7jPyS81YgQEJ6E2oiMUZ0sFHZ2gudZc8GVXpyE1Neke73IDO-ekqQkCM10=w635-h532-no?authuser=0)
+- In the previous example, we:
+   - Complete one loop iteration.
+   - Store back one array element **`every seven clock cycles`**.
+> But the actual work of operating on the array element just takes **`three (the load, add, and store)`** of those seven clock cycles.
+> -  The **`remaining four clock cycles`** consist of  **loop overhead** **`(the DADDUI and BNE)`** and **`two stalls`**.
+- To eliminate these four clock cycles we need to get more operations relative to the number of overhead instructions.
 ***
-	Another source of overhead.
-> Another source of overhead is far more significant than the issue limitation.
-- The most important source of overhead ignored by the chime model is vector ***start-up time***.
+	Loop Unrolling
+- A simple scheme for increasing the number of instructions relative to the branch and overhead instructions is ***loop unrolling***.
 
-> The start-up time is principally determined by the `pipelining latency` of the `vector functional unit`.
-- For **VMIPS**, we will use the **`same pipeline depth`** as the **Cray-1**, although latencies in more modern processors have tended to increase, especially for vector loads.
+> Unrolling simply replicates the loop body multiple times, <u>adjusting the loop termination code</u>.
 
-> All `functional units` are `fully pipelined`.
-- The pipeline depths are:
-   - **6** clock cycles for floating-point add.
-   - **7** clock cycles for floating-point multiply.
-   - **20** clock cycles for floating-point divide.
-   - **12** clock cycles for vector load.
+> Loop unrolling can also be used to improve <u>scheduling</u>.
+- Because it eliminates the branch, it allows instructions from different iterations to be scheduled together.
+- In this case, we can eliminate the data use stalls by **creating additional independent instructions** within the loop body.
+- If we simply replicated the instructions when we unrolled the loop, the **`resulting use of the same registers`** could ***prevent us*** from ***effectively scheduling the loop***.
+> Thus, we will want to use different registers for each iteration, increasing the required number of registers.
 
-> Given these vector basics, the next several subsections will give optimizations that either:
->    1. Improve the performance.
->     2. Increase the types of programs that can run well on vector architectures.
-- In particular, they will answer these questions.
-
-### Multiple Lanes: Beyond One Element Per Clock Cycle
-- A critical advantage of a vector instruction set is that it allows **`software`** to pass a **`large amount of parallel work`** to **`hardware`** using <u>only a single short instruction</u>.
-
-> A **`single vector instruction`** can include scores of independent operations yet be ***encoded*** in the ***same number of bits*** as a **`conventional scalar instruction`**.
-- The ***parallel semantics*** of a vector instruction allow an implementation to execute these elemental operations using a deeply pipelined functional unit, as in the VMIPS implementation we have studied so far:
-   - An array of parallel functional units.
-   - A combination of parallel and pipelined functional units.\
-&nbsp;
-- **Figure 4.4** illustrates how to improve vector performance by using parallel pipelines to execute a vector add operation.
-
-![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3f2S2MTv_K6hgEECroOXtAORA1gPZK9PBdUwASg7hA0DQc_pboRe1MAYHfYCMmx5kGoVRzKOmegRf7V2BygxSZcWrcjt7KfzWXXBoNHfaAhbLx3LeHExX9zng3c2mXkR97-VFfhuwr1niNdnSadlhcb=w494-h445-no?authuser=0)
-- The VMIPS instruction set has the property that all **`vector arithmetic instructions`** only allow element ***N*** of one vector register to take part in operations with element ***N*** from other vector registers.
-
-> This dramatically simplifies the construction of a highly parallel vector unit, which can be structured as multiple parallel lanes.
-***
-	Lanes
-- **Figure 4.5** shows the structure of a **`four-lane vector unit`**.
-
-
-![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cVNvfrY6CE9DVLLoyH5ZL5Hj9HIGmjfvooBt94kI0E67wEf8YqzTBkUB_L7TURhfwE9fkacSTdiXrmyG0Hoza5jPe8Wyn1xHeI6V11fWfCVAfpbakmRGgeve3Ij9TJ3dRVcu6Cbr5yLVNjAA8hryZx=w437-h429-no?authuser=0)
-- Thus, going to `four lanes` from `one lane` reduces the number of clocks for a chime from **64** to **16**.
-- For multiple lanes to be ***advantageous***, both the applications and the architecture must support `long vectors`.
-  - Otherwise, they will execute so quickly that you'll run out of instruction bandwidth, requiring **ILP techniques** to supply enough vector instructions.
-
-> Each lane contains one portion of the vector register file.
-
-> Each lane contains one execution pipeline from each vector functional unit.
-
-> Each vector functional unit executes vector instructions at the rate of ***one element group per cycle*** using ***multiple pipelines, one per lane***.
-> - The first lane holds the first lane (element 0) for all vector registers.
->- And so the ***first element*** in any vector instruction will have its **`source`** and **`destination operands`** located in the ***first lane***.\
->&nbsp;
-> - This allocation allows the ***arithmetic pipeline*** local to the lane to complete the operation without communicating with other lanes.
-> - Accessing main memory also requires only ***interlane wiring***.
-> - Avoiding ***interlane communication*** reduces the <u>wiring cost</u> and <u>register file ports</u> required to build a highly parallel execution unit, and helps explain why vector computers can complete <u>up to 64 operations per clock cycle</u>:
->     - 2 Arithmetic units.
->     - 2 Load/store units.
->     - Across 16 lanes.
-
-> Adding multiple lanes is a popular technique to improve vector performance as it:
->    1. Requires **`little increase in control complexity`**.
->    2. **`Does not require changes to existing machine code`**.
->    3. It also **`allows designers to trade off die area, clock rate, voltage, and energy`** without sacrificing ***peak performance***.
->    - If the clock rate of a vector processor is ***halved***, ***doubling*** the number of lanes will retain the same potential performance.
-
-
-### Vector-length Registers: Handling Loops Not Equal to 64
-> A vector register processor has a `natural vector length` determined by the `number of elements` in each `vector register`.
-> - This length, which is **64** for **VMIPS**, is unlikely to match the real vector length in a program.
-- Moreover, in a real program the length of a particular vector operation is often ***unknown*** at ***compile time***.
-- In fact, a single piece of code may require different vector lengths.
 ***
 	Example
 
-![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eAv1XgJQrTgw3HO6f0tPfvs0rCq-5ORLsa0gWVV2H516vnHF31uvjdAf-QCfmN4RbRnwpAI6ckE5pK-DpF5qe5tqB6Qg9vcSfwEB8hzwG2CajSM5j8w7JPkZiSF2KbGMILjykQ0gFxiwUt_9ECLTI-=w780-h74-no?authuser=0)
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fxm5aFfVC5OSIIGqnXeNFmcZt77QIgVYtXDJxU-v2652REPk3hDbq08O1yNnGc1sAMFdLVHdiaeGcuPeeOhBtIKBEZUtG_A0lu9wjh_PXc61eU38OkK2YSTCBdVSNfiRWiFR9ODrxFw3lJ7rrrfDcQ=w689-h487-no?authuser=0)
+- We have eliminated **`three branches`** and **`three decrements`** of **R1**.
+ 
+> The addresses on the loads and stores have been compensated to allow the **DADDUI** instructions on **R1** to be merged.
 
-> The size of all the vector operations depends on n, which may not be known until <u>run time</u>.
-- The value of ***n*** might also be a ***parameter*** to a ***procedure*** containing the above loop and therefore subject to change during execution.
+> This optimization may seem trivial, but it is not; it requires symbolic substitution and simplification.
+> - **Symbolic substitution and simplification** --> will rearrange expressions so as to allow constants to be collapsed, allowing an expression such as *((i + 1) + 1)* to be rewritten as *(i + ( 1 + 1))* and then simplified to *(i + 2)*.
+- Without scheduling, every operation in the unrolled loop is followed by a dependent operation and thus will cause a **stall**.
+> This loop will run in **`27 clock cycles`**:
+>    1. 14 instructions cycles.
+>    2. The **DADDUI** 1 stall.
+>    3. Each **L.D** has 1 stalls.
+>    4. Each **ADD.D** has 2 stalls.
+>    > Or **6.75 clock cycles** for each of the four elements.
+- Loop unrolling is normally done `early in the compilation process`.
+  - So that **redundant computations** can be **`exposed`** and **`eliminated`** by the **optimizer**.
 ***
-	Solution
-- The solution to these problems is to create a ***vector-length register (VLR).***
-- The ***VLR*** controls the length of any vector operation, including a `vector load` or `store`.\
+	Different loop body sizes
+- In real programs we do not usually know the upper bound on the loop.
+- Suppose it is ***n***, and we would like to unroll the loop to make ***k*** copies of the body.
+- Instead of a single unrolled loop, we generate a **`pair`** of **`consecutive loops`**.
+   - **The first** executes (n mod k) times 
+     - And has a body that is the original loop.
+   - **The second** is surrounded by an outer loop that iterates (n/k) times.
+      - And has unrolled body.
+> For large values of ***n***, most of the execution time will be spent in the unrolled loop body.
+***
+	Performance
+- In the previous example, unrolling improves the performance of this loop by ***eliminating overhead instructions***, although it ***increases code size substantially***.
+
+> <U>Question:</u> How will the unrolled loop perform when it is scheduled for the pipeline described earlier?
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fywbobN81nl6YyzJZx5E5dvY0jv3uHJl-Lt4xkrMaz7jHpPzi7nu5TQ58edKwGgWHhDdBigZzNkAnH76ocIxLz9mKmCCheVOu_9aOJ9zJPjwaIOjkzAam2WHkeoib0T9os-Xxd3UKzQfltbSjJX0cs=w839-h450-no?authuser=0)
+- The execution time of the **unrolled loop** has ***dropped*** to a `total of 14 clock cycles` or `3.5 clock cycles per element`.
+   - Compared with 9 cycles per element before any unrolling or scheduling.
+   - Compared with 7 when scheduled but not unrolled.
+
+> The gain from scheduling on the unrolled loop is even larger than on the original loop.
+> - This **increase** arises because unrolling the loop **exposes more computation** that can be scheduled to **`minimize the stalls`**.
+> - The code above has no stalls.
+
+> Scheduling the loop in this fashion necessitates realizing that the **loads** and **stores** are **independent** and **can be interchanged**.
+
+#### Summary of Loop Unrolling and Scheduling
+> The key to many of these techniques is to know when and how the ordering  among instructions can be changed.
+> - In our example, we made many such changes, which to us, as human beings, were obviously allowable.
+> - **<u>In practice</u>**, this process must be performed in a methodical fashion either by **a compiler** or by **hardware**.
+- To obtain the `final unrolled code`, we had to make the following decisions and transformations:
+
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dw6k4fiDB3w20yqG2nM3KIaTzdkVia4eeDKB7gHr38WF7_gY4vJdS03yJBivlLJTQ4gHQm_yO24-Jqq12YygMp5qN2p3U5SS-DPNBXJtVasUYP3tWsOTEjCO-fAhLjNAu8J-W9QPogbbMLMEjL74x1=w932-h445-no?authuser=0)
+- The key requirement underlying all of these transformations is an understanding of how one instruction depends on another and how the instructions can be changed or reordered given the dependences.
+***
+	Limitations
+- Three different effects limit the gains from loop unrolling:
+ 1. **A decrease** in the amount of **overhead** amortized with **each unroll**.
+ 2. **Code size limitations**.
+ 3. **Compiler limitations**.
+
+> Let's consider the question of loop overhead first.
+- When we unrolled the loop `four times`, it generated sufficient parallelism among the instructions that the loop could be scheduled with no stalls.
+- In fact, 
+   - In **14 clock cycles**, only **2 clock cycles** were **loop overhead**:
+   - **The DADDUI** which maintains the index value.
+   - **The BNE** which terminates the loop.
+    - If the loop is unrolled `eight times`, the overhead is reduced from `1/2 cycle per original iteration` to `1/4`.
+
+> A second limit to unrolling is the **growth in code size** that results.
+- For larger loops, the code size growth may be a concern particularly if it causes an increase in the ***instruction cache miss rate***.
+
+> Another factor more important than code size is the ***potential shortfall in registers*** that is created by ***aggressive unrolling and scheduling***.
+- This secondary effect that results from instruction scheduling in large code segments is called ***register pressure***.
+  - It arises because scheduling code to increase ILP causes the number of `live value to increase`.
+  - After aggressive instruction scheduling, it may not be possible to `allocate all the live values to registers`.
+  - The transformed code, while theoretically faster, may lose some or all of its advantage because it `generates a shortage of registers`.
+## Dynamic Scheduling: The Idea
+> A major limitation of simple pipelining techniques is that they use **in-order instruction issue and execution**:
+>    - Instructions are issued in `program order`.
+>    - If an **`instruction`** is **`stalled`** in the **`pipeline`** no later instructions **`can proceed`**.
+>> Thus, if there is a <u>dependence</u> between <u>two closely spaced instructions</u> in  the pipeline, this will lead to a hazard and a stall will result.
+>- If instruction ***j*** depends on a long-running instruction ***i***, currently in execution in the pipeline, then all instructions after ***j*** must be stalled until ***i*** is finished and ***j*** can execute.
+- For example, consider the following code:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3euvUzotkBOdh2R00-0_k1it3jRaT380xafLpETdtLfNnKCTlzDz53IBJqJhBkxtOL_jl3O_w4AXwQ7HX6oKsRsTRedY9vezo9HnDwtNFq8vUSlpCC7aQkhEFZlLXzOky8vqzu7Tfcd40WhMdbJcNut=w856-h118-no?authuser=0)
+- The SUB.D instruction cannot execute because the dependence of ADD.D on DIV.D causes the pipeline to stall.
+- Yet, SUB.D is **`not data dependent on anything`** in the pipeline.
+> This hazard creates a <u>performance limitation</u> that can be eliminated by `not requiring instructions` to execute in `program order`. 
+***
+- In the <u>classic five-stage pipeline</u>, both (1) `structural` and (2) `data hazards` could be checked during **instruction decode (ID)**.
+    - When an instruction could execute without hazards, it was issued from ID knowing that all data hazards have been resolved.\
 &nbsp;
-- The value in the ***VLR***, however, `cannot be greater than the length of the vector registers`.
-- This solves our problem as long as the real length is less than or equal to the ***maximum vector length (MVL).***
-- The MVL determines the number of data elements in a vector of an architecture.
-- This parameter means the length of the vector registers can grow in later computer generations <u>without changing the instruction set</u>.
-   - Multimedia SIMD extensions have no equivalent of MVL, so they change the instruction set every time they increase their vector length.
+> To allow us to begin executing the SUB.D in the above example, we must separate the **`issue process`** into two parts:
+>    1. Checking for structural hazards.
+>    2. Waiting for the absence of a data hazard.
+- Thus, we still use **in-order instruction issue** (i.e., instructions issued in program order), but we want an instruction to begin execution as soon as its <u>data operands are available</u>.
+> Such a pipeline does ***out-of-order execution***, which implies ***out-of-order completion***.
 ***
-> What if the value of ***n*** is not known at compile time and thus may be greater than the MVL?
-- To tackle the second problem where the vector is longer than the maximum length, a technique called ***strip mining*** is used.
-- **Strip mining** is the <u>generation of code</u> such that each vector operation is done for a size less than or equal to the MVL.
+	Problem 1
+- Out-of-order execution introduces the possibility of `WAR` and `WAW` hazards, which <u>do not exist in the five-stage integer pipeline</u> and its logical extension to an in-order floating point pipeline.
 
-> **Step 1:** We create **`one loop`** that handles any number of iterations that is a multiple of the MVL.
+> Consider the following MIPS floating-point sequence:
 
-> **Step 2:** We create **`another loop`** that handles any remaining iterations and must be less than the MVL.
-- In practice, compilers usually create a single strip-mined loop that is ***parameterized*** to handle both portions by changing the length.
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eSoS8rKiQXsPFVpcQFAVsL3FO8op6igP_Qt13Xv1jPYCXoTHWGGeMF8pdzuciJg9U_x8-fRLFECJox6ArsYEX1XYlVcqOoDLxeGRwgemUmk-0s7pjA5Fq4W9rWbxys0uenQ55Rgx728uJfuaQEMWjv=w819-h148-no?authuser=0)
 
-> We show the strip-mined version of the DAXPY loop in C:
-
-![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cNgI-mIxqiUkYhr4O22Y29ENqgYySiut8GKnnzfJmJ7n6dApt3G0aV0zB3G3D0jp5R-9_shczYDhAiivaSxWCMut3U2LjtLyvVPT2i-cTyG7insu-gOiaQ1163wjYS7yBLUmz25pjfwp1oD3vCRJ8V=w536-h149-no?authuser=0)
-- The term ***n/MVL*** represents truncating integer division.
-- The effect of this loop is to block the vector into ***segments*** that are then processed by the inner loop.
-   - The `length` of the `first segment` is **(n % MVL)**.
-   - The `length` of the `subsequent segments` is **(MVL)**.
-- The **`inner loop`** of the preceding code is vectorizable with length **VL**, which is equal to either:
-   - **(n % MVL)**.
-   - **(MVL)**.
-- The VLR register must be set `twice in the code`, once at each place where the variable VL in the code is assigned.
-- **Figure 4.6** shows how to split the long vector into segments.
-
-![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eHiro96-ALe7QGTy_N25dLOhhMaWOMpAw_LWZ7MwlfsEGhUsvhGsEoK6fStgB7rvlIwOnpeIcPAsoNytkpIbsTXZqvM2YN9w1oU6e4FCyhRM6fLNopgUSjDJHEozJ9vakufnwiXFDObj7KL9OF0bCD=w530-h207-no?authuser=0)
-
-#### Vector Mask Registers: Handling IF statements in Vector Loops
-> From **Amdahl's law**, we know that the speedup on programs with `low` to `moderate` levels of vectorization will be <u>very limited</u>.
-- (1) **`The presence of conditionals (IF statements) inside loops`** and (2) **`the use of sparse matrices`** are two main reasons for lower levels of vectorization.\
+- There is an **`antidependence`** between the ADD.D and the SUB.D and if the pipeline executes the SUB.D before the ADD.D (which is waiting for the DIV.D), it will violate the antidependence, yielding a `WAR` hazard.\
 &nbsp;
-- Programs that contain **IF** statements in loops cannot be run in `vector mode` using the techniques we have discussed so far.
-   - Because the **IF** statements introduce ***control dependences*** into a loop.
-   - Likewise, we cannot implement **sparse matrices** efficiently using any of the capabilities we have so far.
+- Likewise, to avoid violating **output dependences**, such as the write of F6 by MUL.D, `WAW` hazards must be handled.
+
+> As we will see, both these hazards are avoided by the use of <u>register renaming</u>.
 ***
-	Example
-> Consider the following loop written in C:
-
-![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3ezxUi360GswSJjCc_bpdgiWYU-LAxpfzXFI68D-cKKze4fXxgLhLmPVmSrycIJzoGKxJTxmknrU-VYbu9QD5XwdhKH7M1UHOYpiBEnngnKNxcwdSy6u4qIEy7lhtzTUTSmigJDZWO63KLXcCrr36r1=w767-h97-no?authuser=0)
-- This loop cannot normally be vectorized because of the conditional execution of the body.
-  - However, if the inner loop could be run for the iterations for which <img src="https://render.githubusercontent.com/render/math?math=X[i] \neq 0">, then the subtraction could be vectorized.
+	Problem 2
+> Out-of-order completion also creates major complications in handling exceptions.
+- Dynamic scheduling with out-of-order execution must **preserve exception behavior** in the sense that ***exactly*** those exceptions that would arise if the program were executed in `strict program order` ***actually*** do arise.
+- Dynamically scheduled processors preserve exception behavior by `delaying the notification` of an associated exception until the `processor knows` that the instruction should be the next one completed.
 ***
-	Solution
-> The common extension for this capability is ***vector-mask control***.
-- Mask registers essentially provide conditional execution of each element operation in a vector instruction.
-- The **`vector-mask control`** uses a **Boolean vector** to control the execution of a <u>vector instruction</u>, just as conditionally executed instructions use a **Boolean condition** to determine whether to execute a <u>scalar instruction</u>.
+- To allow out-of-order exception, we essentially split the ID pipe stage of our simple five-stage pipeline into two stages:
+1. ***Issue:*** Decode instructions, check for structural hazards.
+2. ***Read operands:*** Wait until no data hazards, then read operands.
 
-> When the **`vector-mask register`** is `enabled`, any vector instructions executed operate ***only*** on the ***vector elements*** whose ***corresponding entries*** in the vector-mask register are ***one***.
-> > The **`entries`** in the **`destination vector register`** that correspond to a `zero` in the `mask register` are `unaffected` by the `vector operation`.
-
-- Clearing --> the vector-mask register sets it to all ones, making subsequent vector instructions operate on all vector elements.
-
-> We can now use the following code for the previous loop, assuming that the starting address of **X** and **Y** are in **Rx** and **Ry** respectively:
-
-![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cMy0r82amEf644JTs8sQ3aiLXOaR6S1BA0EzzQWr23rqcvRunWex-FUVfq9uviLL0-GxxOQ6RaiWIB2kw-jLzqeLp-pjl3OWcDz2EetlgmzffDNjCWCbYO_ETyPHUyCNvQ5mBrUDh0QVs7AfLoiK8A=w802-h189-no?authuser=0)
-
-> ***Compiler*** writers call the transformation to change an **IF** statement  to a straight-line code sequence using conditional execution ***if conversion***.
-
-## 4.5 Detecting and Enhancing Loop-Level Parallelism
-> Loops in programs are the foundationhead of many of the types of parallelism we have discussed above.
-- We define precisely when:
-   - A loop is parallel (or vectorizable).
-   - How dependence can prevent a loop from being parallel.
-   - Techniques for eliminating some types of dependences.
-- Finding and manipulating loop-level parallelism is critical to **exploiting** both **DLP** and **TLP**, as well as the more aggressive **static ILP approaches**.
-> **`Most analysis of ILP`** is done once instructions have been generated by the compiler.
->    - Loop level analysis involves determining what dependences exist among the operands in a loop across the iterations of that loop.
->    - For now, we will consider only ***data dependences***, which arise when an operand is written at some point and read at a later point.
->    - Name dependences also exist and may be removed by the **`renaming techniques`**.
-
-> **`Loop-level parallelism`** is ***normally analyzed*** at the ***source level*** or close to it.
-> - The analysis of loop-level parallelism focuses on determining whether data accesses in **`later iterations`** are ***dependent*** on ***data values produced*** in **`earlier iterations`**.
-> - Such dependence is called ***loop-carried dependence***.
-> > Most of the examples we considered had no loop-carried dependences, and, thus, are loop-level parallel.
+> An instruction fetch stage precedes this issue stage and may fetch either into:
+>     1. An instruction register.
+>     2. A queue of pending instructions.
+- Instructions are then ***issued*** from the register or queue.
+- The execution stage follows the read operands stage, just as in the five-stage pipeline.
+   - Execution may take `multiple cycles`, depending on the operation.\
+&nbsp;
+- We distinguish when:
+   1. An instruction ***begins execution***.
+   2. When it ***completes execution***.
+- Between the two times, the instruction is ***in execution***.
+> Our pipeline allows multiple instructions to be in execution at the same time.
+>   - Without this capability, a major advantage of dynamic scheduling is lost.
+>  > Having multiple instructions in execution at once requires:
+>     1. Multiple functional units.
+>     2. Pipelined functional units.
+>     3. Or both.
+> - Since these two capabilities -  pipelined functional units and multiple functional units - are essentially equivalent for the purposes of pipeline control, we will assume the processor has multiple functional units.
+- In a dynamically scheduled pipeline, all instructions pass through the issue stage ***in order (in-order issue).***
+- However, they can be ***stalled*** or ***bypass each other*** in the second stage (read operands) and thus enter ***execution out of order***.
 ***
-	Loop-level parallel
+1. **Scoreboard** is a technique for allowing instructions to execute out of order when (1) `there are sufficient resources` and (2) `no data dependences`.
+    - It is named after the **`CDC 600 scoreboard`**, which developed this capability.
 
-![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3e2xtnODi59pW5orucBliwEzR2_V8uN_GCP-aCnevMb0Chx06bWNJnXwskRszXUoFZ45DsyxVilmZbY6ZkF15q6R3g9M3t-jrEBgdqFsud1_1DXSyMt7TgEX2xzBPFxMf8Yex6NuleAjdPolbK9T_hC=w620-h102-no?authuser=0)
-- In this loop, the two uses of **x[i]** are **dependent**, but this dependence is `within a single iteration` and is `not loop carried`.
+> Here, we focus on a more sophisticated technique, called the **Tamasulo's algorithm**.
+- The primary difference is that Tamasulo's algorithm handles antidependences and output dependences by `effectively renaming the registers dynamically`.
+- Additionally, Tamasulo's algorithm can be extended to handle ***speculation***, a technique to reduce the effect of **`control dependences`** by:
+    - Predicting the outcome of a branch.
+    - Executing instructions at the predicted destination address.
+    - Taking corrective actions when the prediction was wrong.
 
-> Because finding loop-level parallelism involves recognizing structures such as:
->    - **Loops**.
->    - **Array references**.
->    - **Induction variable computations**.\
->     the compiler can do this analysis more easily at or near the source level, as opposed to the <u>machine code level</u>.
-
+## Dynamic Scheduling Using Tamasulo's Approach
+- The **IBM 360/91** floating-point unit used a sophisticated scheme to allow out-of-order execution.
+- This scheme, invented by **`Robert Tamasulo`**:
+    1.  Tracks when operands for instructions are available to minimize RAW hazards.
+    2. And introduces register renaming in hardware to minimize WAW and WAR hazards.
+> There many variations on this scheme in modern processors, although the key concepts of tracking instruction dependences to allow execution as soon as operands are available and renaming registers to avoid WAR and WAW hazards are common characteristics.
 ***
-	Loop-carried depedence
+	Motivation
+- IBM's goal was to achieve <u>high floating-point performance</u> from an **instruction set** and from **compilers** designed for the **`entire 360 computer family`**, rather than from **specialized compilers** for the high-end processors.\
+- The 360 architecture has only `four double-precision floating-point registers`, which limits the effectiveness of compiler scheduling.\
+&nbsp;
+- The IBM 360/91 had `long memory accesses` and `long floating-point delays`, which Tomasulo's algorithm was designed to overcome.
+***
+> As we will see, `RAW` hazards are avoided by executing an instruction only when its operands are available.
 
-![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3ca48uvFDmOWFcywp8UISWwDls_I8y8stw6YziIcUk3mPg0NmjE2B698SPkjhKwraFlNd35ihvseOdSZPMVUwnkh1UDMdyW9uzu3CP99yXuZ9YlIta7Zr7sJDtlPgE-GxwwL-87_D5Yv3r8XmpP9EkO=w894-h486-no?authuser=0)
-- These two dependences are different and have different effects.
+> `WAW` and `WAR` dependencies, which arise from **name dependences** are eliminated by register renaming.
+- **Register renaming** eliminates these hazards by renaming all `destination registers`, 
+   - Including those with a `pending read or write` for an earlier instruction.
+   - So that the out-of-order write does not affect any instructions that depend on an earlier value of the operand.
 
-> To see how they differ, let's assume that only one of these dependences exists at a time.
-- Because the dependence of **statement S1** is on an **`earlier iteration`** of **S1**, this dependence is **<u>loop carried</u>**.
-   - This dependence forces `successive iterations` of this loop to `execute in series`.
-- The second dependence **S2** on **S1** is within an iteration and is **<u>not loop carried</u>**.
-   - Thus, if this were the only dependence, `multiple iterations` of the loop could `execute in parallel`, as long as each pair of statements in an iteration were kept in order.
+> To better understand how register renaming eliminates WAR and WAW hazards, consider the following example code sequence that includes potential WAR and WAW hazards:
 
-> These intra-loop dependences are common.
-> - A sequence of vector instructions that uses ***chaining*** exhibits exactly this sort of dependence.
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fZS1WHk4m6UsjX7ljomUqCQQvQkQH5pU2plNIiu_y7yVMkmArBhZXtgYhc9rZgDAeY3KzTiHQj6Wbm8UmCDLEGF2VeICH1zo8TMxae0DRnEWK9NaJ_KwdJ_Tkvi318Y3ihDW5jJbWrAUPzPwUGmIfR=w888-h176-no?authuser=0)
+1. ***Antidependences:***
+   - Between the ADD.D and the SUB.D.
+   - Between the S.D and the MUL.D.
+2. ***Output dependence:***
+   - Between the ADD.D and MUL.D.
 
-> **Note:** It is also possible to have a loop-carried dependence that does not prevent parallelism, as the next example shows.
+> Leading to three possible hazards.
+1. ***WAR hazards:***
+   - On the use of F8 by ADD.D.
+   - One the use of F6 by S.D.
+4. ***WAW hazard:***
+   - Since the ADD.D may finish later than the MUL.D.
 
-![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cpfF60KNeOwlN3hmprt9PrvBkl4C4WEJCpODsKFs1c4z1AXsTQ6iU_zf4RwzbeBz-Krmu6xcixW34f3T6cXfjeLTFsgDenRafrWtC9tJnrq01-qRhOxj7ienToAQyosPDvfj_-D6XL0wCc_J1WMRiS=w681-h338-no?authuser=0)
-- Although there are no **circular dependences** in the above loop, it ***must be transformed*** to conform to the `partial ordering` and expose the `parallelism`.
-- Two observations are critical to this transformation:
 
-1. There is no dependence from **S1** to **S2**.
-   - If there were, then there would be a `cycle` in the `dependences` and the loop would not be parallel.
-   - Since this other dependence is absent, interchanging the two statements will not affect the execution of **S2**.
-2. On the first iteration of the loop, statement **S2** depends on the value of **B[0]** computed ***prior*** to ***initiating the loop***.
+> There are also three true data dependences:
+- Between the two DIV.D and the ADD.D.
+- Between the SUB.D and the MUL.D.
+- Between the ADD.D and the S.D.\
+&nbsp;
+> These three name dependences can all be eliminated by register renaming.
+- For simplicity, assume the existence of two temporary registers, **S** and **T**.
+- Using **S** and **T**, the sequence can be rewritten without any dependences as:
 
-> These two observations allows us to replace the loop above with the following code sequence:
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fV5thedPa-uifv919k2leltGY6Z4D5-fj2_3C0EAzN95LUx7cte3lucSHC35I5XVUsu8W4wvK_1SMpku-IfxEQ0xOuMiD_5UVEiS7ow8vLOQ2RStaoSW9uzh3i1tltASxG6ty_M_7zTOZa4qn88Q_k=w404-h177-no?authuser=0)
+- In addition, any subsequent uses of **F8** must be replaced by the register **T**.
+- In this code segment, the renaming process can be done <u>statically</u> by the <u>compiler</u>.
+- Finding any uses of **F8** that are later in the code requires either:
+    1. Sophisticated compiler analysis.
+    2. Or hardware support.\
+    Since there may be intervening branches the above code segment and a later use of **F8**.
 
-![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dzbRILN5-ZWUpynPlpOMh0L0uJdjdlplU3ikXAmP_ywQpM4FE9ryaKxiIvLUY7Ha_UQH2zJ3C4aVNuypXfqGQRdNy_5FAHSlTIaJp_hF9J8pqtt9QwzYQDNlHrf0uGcfT0bjnhze9FGQNVEpcnHtdy=w904-h204-no?authuser=0)
-- The dependence between the two statements is no longer **loop carried**, so that iterations of the loop may be overlapped, provided the statements in each iteration are `kept in order`.
+> As we will see, Tomasulo's algorithm can handle renaming across branches.
+- In Tomasulo's scheme, register renaming is provided by ***reservation stations***, which `buffer` the `operands` of `instructions` waiting to `issue`.
+- The basic idea is that a reservation station fetches and buffers an operand <u>as soon as it is available</u>, eliminating the need to get the operand from a register.\
+&nbsp;
+- In addition, pending instructions designate the reservation station that will provide their input.\
+&nbsp;
+- Finally, when **successive writes** to a register overlap in execution, only the `last one` is actually used to `update the register`.
+- As instructions are issued, the register specifiers for pending operands are renamed to the names of the reservation station, which provides register renaming.
