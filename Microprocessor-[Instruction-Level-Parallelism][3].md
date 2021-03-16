@@ -91,7 +91,7 @@ and integer data
 > - The arrow points from an instruction that must precede the instruction that the arrowhead points to.
 - If two instructions are ***data dependent***, they must execute in order and cannot execute simultaneously or be completely overlapped.
 > The dependence implies that there would be a **`chain of one or more data hazards`** between the two instructions.
-> - Executing the instructions simultaneously will cause a processor:'
+> - Executing the instructions simultaneously will cause a processor:
 >     - With pipeline interlocks.
 >     - And a pipeline depth longer than the distance between the instructions in cycles.\
 >    `to detect a hazard and stall`.\
@@ -124,7 +124,7 @@ and integer data
 >   - Memory locations.
 
 > When the data flow occurs in a register, `detecting` the `dependence` is `straightforward` since the **`register names`** are **`fixed`** in the instructions.
-> - Although it gets more complicated when branches intervene and ***correctness concerns*** force a **`compiler`** or **`hardware`** to be ***conservative***.
+> - Although it gets more complicated when **`branches intervene`** and ***correctness concerns*** force a **`compiler`** or **`hardware`** to be ***conservative***.
 
 > Dependences that flow through memory locations are `more difficult` to `detect`.
 >   - Since two addresses may refer to the same location but look different.
@@ -133,7 +133,62 @@ and integer data
 > In addition, the effective address of a load or store may change from one execution of the instruction to another, so that **20(R4)** and **20(R4)** may be different.
 > - Further complicating the detection of a dependence.
 
+#### Name Dependences
+- The second type of dependence is a ***name dependence***.
+- A name dependence occurs when two instructions use the `same register` or `memory location`, called a ***name***.
+> `But there is no flow of data between the instructions involved with that name.`
+- There are two types of name dependences between an instruction ***i*** that precedes instruction ***j*** in program order:
+1. An ***antidependence*** between instruction ***i*** and instruction ***j*** occurs when  instruction ***j*** writes a register or memory location that instruction ***i*** reads.
+   - The original order must be preserved to ensure that ***i*** reads the correct value.
+   - In the example on page 151, there is an antidependence between **S.D** and **DADDIU** on register **R1**.
+2. An ***output dependence*** occurs when instruction ***i*** and instruction ***j*** write the same register or memory location.
+   - The ordering between the instructions must be preserved to ensure that the value finally written corresponds to instruction ***j***.
 
+> Both antidependences and output dependences are name dependences, as opposed to true data dependences, since `there is no value being transmitted between the instructions`.
+
+> Because a name dependence is not a true dependence, instructions involved in a name dependence can ***execute simultaneously*** or be ***reordered***.
+>  > If the name (register number or memory location) used in the instructions is ***changed*** so the instructions do not conflict.
+- This renaming can be more easily done for register operands, where it is called **`register renaming`**.
+- **Register renaming** can be done either:
+    - Statically by a compiler.
+    - Dynamically by the hardware.
+
+#### Data Hazards
+- A hazard exists whenever there is a name or data dependence between instructions.
+ > And they are close enough that the overlap during execution would change the order of access to the operand involved in the dependence.
+- Because of the dependence, we must preserve what is called ***program order***.
+   - That is, the order that the instructions would execute in if it executed sequentially one at a time as determined by the original source program.
+
+> The goal of both our software and hardware techniques is to **exploit parallelism** by **preserving program order** ***only where it affects the outcome of the program***.
+- Detecting and avoiding hazards ensures that necessary program order is preserved.
+***
+	Data Hazards Classification
+- Data hazards may be classified as one of three types, depending on the order of **read** and **write** accesses in the instructions.
+> By convention, the hazards are named by the ordering in the program that must be preserved by the pipeline. 
+
+> Consider two instructions ***i*** and ***j*** with ***i*** preceding ***j*** in the program order.
+1. **RAW (Read after Write)** -->
+   - ***j*** tries to read a source before ***i*** writes it, so ***j*** incorrectly gets the *old value*.
+   - This hazard is the most common type and corresponds to a **`true data dependence`**.
+   - Program order must be preserved to ensure that ***j*** receives the value from ***i***.
+2. **WAW (Write after Write)** -->
+   - ***j*** tries to write an operand before it is written by ***i***.
+   - The writes end up being performed in the wrong order, leaving the value written by ***i*** rather than the value written by ***j*** in the destination.
+   - This hazards corresponds to an **`output dependence`**.
+   - WAW hazards are present only in pipelines that:
+       - Write in more than one pipe stage.
+       - Allow an instruction to proceed even when a previous instruction is stalled.
+3. **Write after read (WAR)** -->
+   - ***j*** tries to write a destination before it is read by ***i***, so ***i*** incorrectly gets the *new value*.
+   - This hazard arises from an **`antidependence`** (or **`name dependence`**).
+   - WAR hazards cannot occur in **`most static issue pipelines`**-even **`deeper pipeines`** or **`floating-point pipelines`**-because:
+      - All reads are early (in the ID in the pipeline in Appendic C).
+      - All writes are late (in the WB in the pipeline in Appendix C). 
+   - A WAR hazard occurs either when:
+      - There are some instructions that write results early in the instruction pipeline ***and*** other instructions that read a source late in the pipeline.
+      - When instructions are reordered, as we will see in this chapter.
+
+> Note that the RAR (*read after read*) case is not a hazard.
 ## Dynamic Scheduling: The Idea
 > A major limitation of simple pipelining techniques is that they use **in-order instruction issue and execution**:
 >    - Instructions are issued in `program order`.
