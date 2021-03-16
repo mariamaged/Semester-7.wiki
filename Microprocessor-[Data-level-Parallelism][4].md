@@ -306,5 +306,66 @@
 > Each lane contains one execution pipeline from each vector functional unit.
 
 > Each vector functional unit executes vector instructions at the rate of ***one element group per cycle*** using ***multiple pipelines, one per lane***.
-> - The first lane holds the `first lane (element 0)` for all vector registers.
->     - And so the ***first element*** in any vector instruction will have its **`source`** and **`destination operands`** located in the ***first lane***.
+> - The first lane holds the first lane (element 0) for all vector registers.
+>- And so the ***first element*** in any vector instruction will have its **`source`** and **`destination operands`** located in the ***first lane***.\
+>&nbsp;
+> - This allocation allows the ***arithmetic pipeline*** local to the lane to complete the operation without communicating with other lanes.
+> - Accessing main memory also requires only ***interlane wiring***.
+> - Avoiding ***interlane communication*** reduces the <u>wiring cost</u> and <u>register file ports</u> required to build a highly parallel execution unit, and helps explain why vector computers can complete <u>up to 64 operations per clock cycle</u>:
+>     - 2 Arithmetic units.
+>     - 2 Load/store units.
+>     - Across 16 lanes.
+
+> Adding multiple lanes is a popular technique to improve vector performance as it:
+>    1. Requires **`little increase in control complexity`**.
+>    2. **`Does not require changes to existing machine code`**.
+>    3. It also **`allows designers to trade off die area, clock rate, voltage, and energy`** without sacrificing ***peak performance***.
+>    - If the clock rate of a vector processor is ***halved***, ***doubling*** the number of lanes will retain the same potential performance.
+
+
+### Vector-length Registers: Handling Loops Not Equal to 64
+> A vector register processor has a `natural vector length` determined by the `number of elements` in each `vector register`.
+> - This length, which is **64** for **VMIPS**, is unlikely to match the real vector length in a program.
+- Moreover, in a real program the length of a particular vector operation is often ***unknown*** at ***compile time***.
+- In fact, a single piece of code may require different vector lengths.
+***
+	Example
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eAv1XgJQrTgw3HO6f0tPfvs0rCq-5ORLsa0gWVV2H516vnHF31uvjdAf-QCfmN4RbRnwpAI6ckE5pK-DpF5qe5tqB6Qg9vcSfwEB8hzwG2CajSM5j8w7JPkZiSF2KbGMILjykQ0gFxiwUt_9ECLTI-=w780-h74-no?authuser=0)
+
+> The size of all the vector operations depends on n, which may not be known until <u>run time</u>.
+- The value of ***n*** might also be a ***parameter*** to a ***procedure*** containing the above loop and therefore subject to change during execution.
+***
+	Solution
+- The solution to these problems is to create a ***vector-length register (VLR).***
+- The ***VLR*** controls the length of any vector operation, including a `vector load` or `store`.\
+&nbsp;
+- The value in the ***VLR***, however, `cannot be greater than the length of the vector registers`.
+- This solves our problem as long as the real length is less than or equal to the ***maximum vector length (MVL).***
+- The MVL determines the number of data elements in a vector of an architecture.
+- This parameter means the length of the vector registers can grow in later computer generations <u>without changing the instruction set</u>.
+   - Multimedia SIMD extensions have no equivalent of MVL, so they change the instruction set every time they increase their vector length.
+***
+> What if the value of ***n*** is not known at compile time and thus may be greater than the MVL?
+- To tackle the second problem where the vector is longer than the maximum length, a technique called ***strip mining*** is used.
+- **Strip mining** is the <u>generation of code</u> such that each vector operation is done for a size less than or equal to the MVL.
+
+> **Step 1:** We create **`one loop`** that handles any number of iterations that is a multiple of the MVL.
+
+> **Step 2:** We create **`another loop`** that handles any remaining iterations and must be less than the MVL.
+- In practice, compilers usually create a single strip-mined loop that is ***parameterized*** to handle both portions by changing the length.
+
+> We show the strip-mined version of the DAXPY loop in C:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cNgI-mIxqiUkYhr4O22Y29ENqgYySiut8GKnnzfJmJ7n6dApt3G0aV0zB3G3D0jp5R-9_shczYDhAiivaSxWCMut3U2LjtLyvVPT2i-cTyG7insu-gOiaQ1163wjYS7yBLUmz25pjfwp1oD3vCRJ8V=w536-h149-no?authuser=0)
+- The term ***n/MVL*** represents truncating integer division.
+- The effect of this loop is to block the vector into ***segments*** that are then processed by the inner loop.
+   - The `length` of the `first segment` is **(n % MVL)**.
+   - The `length` of the `subsequent segments` is **(MVL)**.
+- The **`inner loop`** of the preceding code is vectorizable with length **VL**, which is equal to either:
+   - **(n % MVL)**.
+   - **(MVL)**.
+- The VLR register must be set `twice in the code`, once at each place where the variable VL in the code is assigned.
+- **Figure 4.6** shows how to split the long vector into segments.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eHiro96-ALe7QGTy_N25dLOhhMaWOMpAw_LWZ7MwlfsEGhUsvhGsEoK6fStgB7rvlIwOnpeIcPAsoNytkpIbsTXZqvM2YN9w1oU6e4FCyhRM6fLNopgUSjDJHEozJ9vakufnwiXFDObj7KL9OF0bCD=w530-h207-no?authuser=0)
