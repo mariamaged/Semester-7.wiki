@@ -1,4 +1,59 @@
 # Microprocessors - Instruction Level Parallelism
+## 3.1 Instruction-Level Parallelism: Concepts and Challenges
+> All processors since about 1985 use ***pipelining*** to <u>overlap</u> the ***execution*** of ***instructions*** and ***improve performance***.
+- This potential overlap among instructions is called ***instruction-level parallelism (ILP)*** --> since the instructions can be evaluated ***in parallel***.
+***
+> There are two largely separable approaches to exploiting ILP:
+1. **An approach that relies on hardware** --> 
+   - To help discover and exploit the parallelism dynamically.
+2. **An approach that relies on software technology** -->
+   - To find parallelism statically at compile time.
+
+> Processors using the **`dynamic, hardware-based approach`**, including the **Intel Core Series**, dominate in the ***desktop, and server markets***.
+
+> In the ***personal mobile device market***, where ***energy efficiency*** is often the key objective, designers exploit lower levels of instruction-level parallelism.
+> - Thus, in 2011, most processors for the PMD market use static approaches, as we will see in the ARM Cortex-A8.
+> - However, future processors (e.g., the new ARM Cortex-A9) are using dynamic approaches.
+***
+- The value of the **CPI** (cycles per instruction) for a pipelined processor is the **`sum`** of the **`base CPI`** and **`all contribution from stalls`**:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dRxl6zjv1vCj464jJ8_ZHC3uP2VKzRiekq2h0JHictWzxfYw2yKO0LuyN7Tku04BkPwCNcDsQdRS_81WozYU9ltDP3NYkZXq3tyvB_Zz6TRXA74GE3Z8vC5bk5DKJfXZ6bLlS3Kgkl8bO22Z2FsU7P=w794-h55-no?authuser=0)
+- The **ideal pipeline CPI** is a `measure` of the `maximum performance` attainable by the `implementation`.
+- By **`reducing`** each of the **`terms`** of the **`right-hand side`**, we **decrease** the **overall pipeline CPI** or, alternatively, **increase** the **IPC (instructions per clock)**.
+
+#### What is Instruction-Level Parallelism
+- The amount of parallelism available within a ***basic block*** ->
+   - `A straight-line code sequence with no branches in except to the entry and no branches out except at the exit.`\
+   is quite small.
+- For typical MIPS programs, the average dynamic branch frequency is often between `15%` and `25%`, meaning that between `three` and `six` instructions execute between a pair of branches.
+
+> Since these instructions are likely to **`depend upon one another`**, the ***amount*** of ***overlap*** we can ***exploit*** within a ***basic block*** is likely to be ***less than the average basic block size***.
+> - To obtain substantial performance enhancements, we must exploit ILP across multiple basic blocks.
+***
+	Loops
+- The simplest and most common way to increase the ILP is to exploit parallelism `among iterations of a loop`.
+> This type of parallelism is often called ***loop-level parallelism***.
+
+> Here is a simple example of a loop that adds two 1000-element arrays and is completely parallel:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3c7r3aFE6ZwsztrE5Oge-iPa6xC1AG-NauVlOwGqf-_u7H4V0IgMgp2gOEkfyrtAboF4DO6v3ROSlial4hhmlOry9XU32qkdeYZKN_mSN8KnfF7RJkYnjHuL7zuowxXvbU2EWakYrOEaJHCha4Z1dMU=w647-h65-no?authuser=0)
+- Every iteration of the loop can overlap with any other iteration, although within each loop iteration there is little or no opportunity for overlap.
+
+> We will examine a number of techniques for converting such loop-level parallelism into instruction-level parallelism.
+> - Basically, such techniques work by unrolling the loop either statically by the compiler.
+> - Dynamically by the hardware.
+
+### Data Dependences and Hazards
+> Determining how one instruction depends on another is ***<u>critical</u>*** to --> 
+>    - Determining how much parallelism exists in a program.
+>    - How that parallelism can be exploited.
+
+> In particular, to exploit instruction-level parallelism we must determine <u>which instructions</u> can be <u>executed</u> in <u>parallel</u>.
+- If two instructions are ***parallel***, they can ***execute simultaneously*** in a ***pipeline*** of ***arbitrary depth*** `without causing any stalls`.
+   - <u>Assumption:</u> The pipeline has sufficient resources (and hence no structural hazards exist).
+- If two instructions are ***dependent***, they are ***not parallel*** and must be executed in order, although they may often be partially overlapped.
+
+> They key in both cases is to determine whether an instruction is dependent on another instruction.
 ## Dynamic Scheduling: The Idea
 > A major limitation of simple pipelining techniques is that they use **in-order instruction issue and execution**:
 >    - Instructions are issued in `program order`.
