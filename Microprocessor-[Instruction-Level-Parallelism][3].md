@@ -281,6 +281,142 @@ and integer data
 > If the branch is taken, the **DSUBU** instruction will execute and will be useless, but it will not affect the program results.
 > - This type of code scheduling is also a form of speculation, often called **software speculation**, since the compiler is **`betting`** on the **`branch outcome`**.
 > - In this case, the bet is that the branch is usually not taken.
+
+## 3.2 Basic Compiler Techniques for Exposing ILP
+> This section examines the use of a simple compiler technology to enhance a processor's ability to exploit ILP.
+- These techniques are crucial for processors that use **static issue** or **static scheduling**.
+
+### Basic Pipeline Scheduling and Loop Unrolling
+> To keep a <u>pipeline full</u>, parallelism among instructions must be exploited by finding **`sequences`** of **`unrelated instructions`** that can be **`overlapped in the pipeline`**.
+- To avoid a **pipeline stall**, the execution of a dependent instruction must be separated from the source instruction by a **distance** in **clock cycles** equal to the **pipeline latency** of **that source instruction**.
+
+> A compiler's ability to perform this scheduling depends on both:
+>    1. The amount ILP available in the program.
+>     2. The latencies of the functional units in the pipeline.
+- **Figure 3.2** shows the **FP unit latencies** we assume in this chapter.
+    > Unless different latencies are explicitly stated.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3ffFiibMxdTFEcIUjzNYsJcUOr2GkzID6Urujth0T8nQlNGi5yTDVmsyAdSJLaj6whm_atLJ-Y2c18DPjqF9CwTQ0OCRyBVXmPPZ-Nxzz3Fjt5YRv_s1bdNreoYzGdaTcuW8FBlsOR5vtFj4ltTIVuq=w928-h444-no?authuser=0)
+- **Assumptions:**
+    1. We assume the standard **five-stage integer pipeline**.
+        - So that `branches` have a `delay` of `one clock cycle`.
+    3. We assume that the functional units are **`fully pipelined or replicated`** (as many times as the pipeline depth), 
+        - So that an an operation of any type can be issued on every clock cycle.
+        - There are no structural hazards.
+***
+	In this subsection, we look at how a compiler can increase the amount of available ILP by transforming loops.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fFwvDoksz8UHptfAcndCiI4bhrrcOfBn3CVtGFD_DVkfZVP8wAElpcJMhLMY5EJ4QrKXPiCXp45mGozuEKkZx8HMiHglIQF7K-2WEgjLlAB2fm7DNiV4NoLVg2g-LPS85VGpT85MTpMuNZBq-d1TRa=w546-h92-no?authuser=0)
+- We can see that this loop is parallel by noticing that the **body** of **each iteration** is **independent**.
+> The first step is to translate the above segment to MIPS assembly language.
+- In the following code segment, 
+   - **R1** is initially the **`address`** of the element in the array with the highest address.
+  - **F2** contains the **`scalar value`** ***s***.
+  - **Register R2** is precomputed, so that **8(R2)** is the address of the last element to operate on.
+
+> The straightforward MIPS code, not scheduled for the pipeline, looks like this:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dl5m5x6RLMeSgnxdbtqilzWwRiSOQxS0LVDujp9IpQsGuEBWgW6NXq69elHU2NqTjYn1xuzvPKV-KlRSdJ6smT9w3xfssQ4uoaB-IdotIGcC1AhCkexFyvXkapn2vBRVb0f5d0UhPy_Hv0LjLisqn_=w913-h212-no?authuser=0)
+
+> Let's start by seeing how well this loop will run when it is scheduled on a simple pipeline for MIPS with the latencies from **Figure 3.2**.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dEjunKW3bo1IMC-5DOZt97w527L9h41MHo4Jfiw2Q949WkgCRWEI7o_5cCd3m2iWVkUv25-clxgePKq5CYuXoSFfRDVw7jPyS81YgQEJ6E2oiMUZ0sFHZ2gudZc8GVXpyE1Neke73IDO-ekqQkCM10=w635-h532-no?authuser=0)
+- In the previous example, we:
+   - Complete one loop iteration.
+   - Store back one array element **`every seven clock cycles`**.
+> But the actual work of operating on the array element just takes **`three (the load, add, and store)`** of those seven clock cycles.
+> -  The **`remaining four clock cycles`** consist of  **loop overhead** **`(the DADDUI and BNE)`** and **`two stalls`**.
+- To eliminate these four clock cycles we need to get more operations relative to the number of overhead instructions.
+***
+	Loop Unrolling
+- A simple scheme for increasing the number of instructions relative to the branch and overhead instructions is ***loop unrolling***.
+
+> Unrolling simply replicates the loop body multiple times, <u>adjusting the loop termination code</u>.
+
+> Loop unrolling can also be used to improve <u>scheduling</u>.
+- Because it eliminates the branch, it allows instructions from different iterations to be scheduled together.
+- In this case, we can eliminate the data use stalls by **creating additional independent instructions** within the loop body.
+- If we simply replicated the instructions when we unrolled the loop, the **`resulting use of the same registers`** could ***prevent us*** from ***effectively scheduling the loop***.
+> Thus, we will want to use different registers for each iteration, increasing the required number of registers.
+
+***
+	Example
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fxm5aFfVC5OSIIGqnXeNFmcZt77QIgVYtXDJxU-v2652REPk3hDbq08O1yNnGc1sAMFdLVHdiaeGcuPeeOhBtIKBEZUtG_A0lu9wjh_PXc61eU38OkK2YSTCBdVSNfiRWiFR9ODrxFw3lJ7rrrfDcQ=w689-h487-no?authuser=0)
+- We have eliminated **`three branches`** and **`three decrements`** of **R1**.
+ 
+> The addresses on the loads and stores have been compensated to allow the **DADDUI** instructions on **R1** to be merged.
+
+> This optimization may seem trivial, but it is not; it requires symbolic substitution and simplification.
+> - **Symbolic substitution and simplification** --> will rearrange expressions so as to allow constants to be collapsed, allowing an expression such as *((i + 1) + 1)* to be rewritten as *(i + ( 1 + 1))* and then simplified to *(i + 2)*.
+- Without scheduling, every operation in the unrolled loop is followed by a dependent operation and thus will cause a **stall**.
+> This loop will run in **`27 clock cycles`**:
+>    1. 14 instructions cycles.
+>    2. The **DADDUI** 1 stall.
+>    3. Each **L.D** has 1 stalls.
+>    4. Each **ADD.D** has 2 stalls.
+>    > Or **6.75 clock cycles** for each of the four elements.
+- Loop unrolling is normally done `early in the compilation process`.
+  - So that **redundant computations** can be **`exposed`** and **`eliminated`** by the **optimizer**.
+***
+	Different loop body sizes
+- In real programs we do not usually know the upper bound on the loop.
+- Suppose it is ***n***, and we would like to unroll the loop to make ***k*** copies of the body.
+- Instead of a single unrolled loop, we generate a **`pair`** of **`consecutive loops`**.
+   - **The first** executes (n mod k) times 
+     - And has a body that is the original loop.
+   - **The second** is surrounded by an outer loop that iterates (n/k) times.
+      - And has unrolled body.
+> For large values of ***n***, most of the execution time will be spent in the unrolled loop body.
+***
+	Performance
+- In the previous example, unrolling improves the performance of this loop by ***eliminating overhead instructions***, although it ***increases code size substantially***.
+
+> <U>Question:</u> How will the unrolled loop perform when it is scheduled for the pipeline described earlier?
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fywbobN81nl6YyzJZx5E5dvY0jv3uHJl-Lt4xkrMaz7jHpPzi7nu5TQ58edKwGgWHhDdBigZzNkAnH76ocIxLz9mKmCCheVOu_9aOJ9zJPjwaIOjkzAam2WHkeoib0T9os-Xxd3UKzQfltbSjJX0cs=w839-h450-no?authuser=0)
+- The execution time of the **unrolled loop** has ***dropped*** to a `total of 14 clock cycles` or `3.5 clock cycles per element`.
+   - Compared with 9 cycles per element before any unrolling or scheduling.
+   - Compared with 7 when scheduled but not unrolled.
+
+> The gain from scheduling on the unrolled loop is even larger than on the original loop.
+> - This **increase** arises because unrolling the loop **exposes more computation** that can be scheduled to **`minimize the stalls`**.
+> - The code above has no stalls.
+
+> Scheduling the loop in this fashion necessitates realizing that the **loads** and **stores** are **independent** and **can be interchanged**.
+
+#### Summary of Loop Unrolling and Scheduling
+> The key to many of these techniques is to know when and how the ordering  among instructions can be changed.
+> - In our example, we made many such changes, which to us, as human beings, were obviously allowable.
+> - **<u>In practice</u>**, this process must be performed in a methodical fashion either by **a compiler** or by **hardware**.
+- To obtain the `final unrolled code`, we had to make the following decisions and transformations:
+
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dw6k4fiDB3w20yqG2nM3KIaTzdkVia4eeDKB7gHr38WF7_gY4vJdS03yJBivlLJTQ4gHQm_yO24-Jqq12YygMp5qN2p3U5SS-DPNBXJtVasUYP3tWsOTEjCO-fAhLjNAu8J-W9QPogbbMLMEjL74x1=w932-h445-no?authuser=0)
+- The key requirement underlying all of these transformations is an understanding of how one instruction depends on another and how the instructions can be changed or reordered given the dependences.
+***
+	Limitations
+- Three different effects limit the gains from loop unrolling:
+ 1. **A decrease** in the amount of **overhead** amortized with **each unroll**.
+ 2. **Code size limitations**.
+ 3. **Compiler limitations**.
+
+> Let's consider the question of loop overhead first.
+- When we unrolled the loop `four times`, it generated sufficient parallelism among the instructions that the loop could be scheduled with no stalls.
+- In fact, 
+   - In **14 clock cycles**, only **2 clock cycles** were **loop overhead**:
+   - **The DADDUI** which maintains the index value.
+   - **The BNE** which terminates the loop.
+    - If the loop is unrolled `eight times`, the overhead is reduced from `1/2 cycle per original iteration` to `1/4`.
+
+> A second limit to unrolling is the **growth in code size** that results.
+- For larger loops, the code size growth may be a concern particularly if it causes an increase in the ***instruction cache miss rate***.
+
+> Another factor more important than code size is the ***potential shortfall in registers*** that is created by ***aggressive unrolling and scheduling***.
+- This secondary effect that results from instruction scheduling in large code segments is called ***register pressure***.
+  - It arises because scheduling code to increase ILP causes the number of `live value to increase`.
+  - After aggressive instruction scheduling, it may not be possible to `allocate all the live values to registers`.
+  - The transformed code, while theoretically faster, may lose some or all of its advantage because it `generates a shortage of registers`.
 ## Dynamic Scheduling: The Idea
 > A major limitation of simple pipelining techniques is that they use **in-order instruction issue and execution**:
 >    - Instructions are issued in `program order`.
