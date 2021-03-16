@@ -369,3 +369,34 @@
 - **Figure 4.6** shows how to split the long vector into segments.
 
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eHiro96-ALe7QGTy_N25dLOhhMaWOMpAw_LWZ7MwlfsEGhUsvhGsEoK6fStgB7rvlIwOnpeIcPAsoNytkpIbsTXZqvM2YN9w1oU6e4FCyhRM6fLNopgUSjDJHEozJ9vakufnwiXFDObj7KL9OF0bCD=w530-h207-no?authuser=0)
+
+#### Vector Mask Registers: Handling IF statements in Vector Loops
+> From **Amdahl's law**, we know that the speedup on programs with `low` to `moderate` levels of vectorization will be <u>very limited</u>.
+- (1) **`The presence of conditionals (IF statements) inside loops`** and (2) **`the use of sparse matrices`** are two main reasons for lower levels of vectorization.\
+&nbsp;
+- Programs that contain **IF** statements in loops cannot be run in `vector mode` using the techniques we have discussed so far.
+   - Because the **IF** statements introduce ***control dependences*** into a loop.
+   - Likewise, we cannot implement **sparse matrices** efficiently using any of the capabilities we have so far.
+***
+	Example
+> Consider the following loop written in C:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3ezxUi360GswSJjCc_bpdgiWYU-LAxpfzXFI68D-cKKze4fXxgLhLmPVmSrycIJzoGKxJTxmknrU-VYbu9QD5XwdhKH7M1UHOYpiBEnngnKNxcwdSy6u4qIEy7lhtzTUTSmigJDZWO63KLXcCrr36r1=w767-h97-no?authuser=0)
+- This loop cannot normally be vectorized because of the conditional execution of the body.
+  - However, if the inner loop could be run for the iterations for which <img src="https://render.githubusercontent.com/render/math?math=X[i] \neq 0">, then the subtraction could be vectorized.
+***
+	Solution
+> The common extension for this capability is ***vector-mask control***.
+- Mask registers essentially provide conditional execution of each element operation in a vector instruction.
+- The **`vector-mask control`** uses a **Boolean vector** to control the execution of a <u>vector instruction</u>, just as conditionally executed instructions use a **Boolean condition** to determine whether to execute a <u>scalar instruction</u>.
+
+> When the **`vector-mask register`** is `enabled`, any vector instructions executed operate ***only*** on the ***vector elements*** whose ***corresponding entries*** in the vector-mask register are ***one***.
+> > The **`entries`** in the **`destination vector register`** that correspond to a `zero` in the `mask register` are `unaffected` by the `vector operation`.
+
+- Clearing --> the vector-mask register sets it to all ones, making subsequent vector instructions operate on all vector elements.
+
+> We can now use the following code for the previous loop, assuming that the starting address of **X** and **Y** are in **Rx** and **Ry** respectively:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cMy0r82amEf644JTs8sQ3aiLXOaR6S1BA0EzzQWr23rqcvRunWex-FUVfq9uviLL0-GxxOQ6RaiWIB2kw-jLzqeLp-pjl3OWcDz2EetlgmzffDNjCWCbYO_ETyPHUyCNvQ5mBrUDh0QVs7AfLoiK8A=w802-h189-no?authuser=0)
+
+> ***Compiler*** writers call the transformation to change an **IF** statement  to a straight-line code sequence using conditional execution ***if conversion***.
