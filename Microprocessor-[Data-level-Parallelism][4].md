@@ -247,3 +247,64 @@
 - Finally, the **SV** has a structural hazard on the LV in the second convoy, so it must go in the third convoy.
 
 > This analysis leads to the following layout of vector instructions into convoys.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dsdtDmXmut0occPBH4TwSTJ33ooRLpdVd1Es7hBXWjQlVk1SAwe7uP9Kl92ctAgyQ4izOaAJr210Zaf3JRLacXEV5UAlWYaWDgQQKodbbJkSwgpOry21uTNLm0VTocrp3kIr4vNyHsv1rDczafQVy_=w768-h118-no?authuser=0)
+
+> This sequence requires three convoys.
+> - Since the sequences takes **three chimes** and there are **two floating-point operations per result**, the number of cycles per FLOP is **`1.5`** (ignoring any vector instruction issue overhead).
+
+> Note that, although we allow the **LV** and **MULVS.D** both to execute in the first convoy, most vector machines will take `two clock cycles` to `initiate the instructions`.
+- This example shows that the chime approximation is reasonably accurate for <u>long vectors</u>.
+- For example, for **`64-element vectors`** --> the time in chimes is **3**, so the sequence would take about **64 x 3 or 192 clock cycles**.
+- The overhead of issuing in two separate clock cycles would be <u>small</u>.
+***
+	Another source of overhead.
+> Another source of overhead is far more significant than the issue limitation.
+- The most important source of overhead ignored by the chime model is vector ***start-up time***.
+
+> The start-up time is principally determined by the `pipelining latency` of the `vector functional unit`.
+- For **VMIPS**, we will use the **`same pipeline depth`** as the **Cray-1**, although latencies in more modern processors have tended to increase, especially for vector loads.
+
+> All `functional units` are `fully pipelined`.
+- The pipeline depths are:
+   - **6** clock cycles for floating-point add.
+   - **7** clock cycles for floating-point multiply.
+   - **20** clock cycles for floating-point divide.
+   - **12** clock cycles for vector load.
+
+> Given these vector basics, the next several subsections will give optimizations that either:
+>    1. Improve the performance.
+>     2. Increase the types of programs that can run well on vector architectures.
+- In particular, they will answer these questions.
+
+### Multiple Lanes: Beyond One Element Per Clock Cycle
+- A critical advantage of a vector instruction set is that it allows **`software`** to pass a **`large amount of parallel work`** to **`hardware`** using <u>only a single short instruction</u>.
+
+> A **`single vector instruction`** can include scores of independent operations yet be ***encoded*** in the ***same number of bits*** as a **`conventional scalar instruction`**.
+- The ***parallel semantics*** of a vector instruction allow an implementation to execute these elemental operations using a deeply pipelined functional unit, as in the VMIPS implementation we have studied so far:
+   - An array of parallel functional units.
+   - A combination of parallel and pipelined functional units.\
+&nbsp;
+- **Figure 4.4** illustrates how to improve vector performance by using parallel pipelines to execute a vector add operation.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3f2S2MTv_K6hgEECroOXtAORA1gPZK9PBdUwASg7hA0DQc_pboRe1MAYHfYCMmx5kGoVRzKOmegRf7V2BygxSZcWrcjt7KfzWXXBoNHfaAhbLx3LeHExX9zng3c2mXkR97-VFfhuwr1niNdnSadlhcb=w494-h445-no?authuser=0)
+- The VMIPS instruction set has the property that all **`vector arithmetic instructions`** only allow element ***N*** of one vector register to take part in operations with element ***N*** from other vector registers.
+
+> This dramatically simplifies the construction of a highly parallel vector unit, which can be structured as multiple parallel lanes.
+***
+	Lanes
+- **Figure 4.5** shows the structure of a **`four-lane vector unit`**.
+
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cVNvfrY6CE9DVLLoyH5ZL5Hj9HIGmjfvooBt94kI0E67wEf8YqzTBkUB_L7TURhfwE9fkacSTdiXrmyG0Hoza5jPe8Wyn1xHeI6V11fWfCVAfpbakmRGgeve3Ij9TJ3dRVcu6Cbr5yLVNjAA8hryZx=w437-h429-no?authuser=0)
+- Thus, going to `four lanes` from `one lane` reduces the number of clocks for a chime from **64** to **16**.
+- For multiple lanes to be ***advantageous***, both the applications and the architecture must support `long vectors`.
+  - Otherwise, they will execute so quickly that you'll run out of instruction bandwidth, requiring **ILP techniques** to supply enough vector instructions.
+
+> Each lane contains one portion of the vector register file.
+
+> Each lane contains one execution pipeline from each vector functional unit.
+
+> Each vector functional unit executes vector instructions at the rate of ***one element group per cycle*** using ***multiple pipelines, one per lane***.
+> - The first lane holds the `first lane (element 0)` for all vector registers.
+>     - And so the ***first element*** in any vector instruction will have its **`source`** and **`destination operands`** located in the ***first lane***.
