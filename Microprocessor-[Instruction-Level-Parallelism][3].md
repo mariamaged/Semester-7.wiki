@@ -50,10 +50,90 @@
 
 > In particular, to exploit instruction-level parallelism we must determine <u>which instructions</u> can be <u>executed</u> in <u>parallel</u>.
 - If two instructions are ***parallel***, they can ***execute simultaneously*** in a ***pipeline*** of ***arbitrary depth*** `without causing any stalls`.
-   - <u>Assumption:</u> The pipeline has sufficient resources (and hence no structural hazards exist).
-- If two instructions are ***dependent***, they are ***not parallel*** and must be executed in order, although they may often be partially overlapped.
+> Assumption: The pipeline has sufficient resources (and hence no structural hazards exist).
+- If two instructions are ***dependent***, they are ***not parallel*** and must be ***executed in order***, although they may often be ***partially overlapped***.
 
 > They key in both cases is to determine whether an instruction is dependent on another instruction.
+
+### *Data Dependences*
+- There are three different types of dependences:
+1. **Data dependences** (also called **true data dependences**).
+2. **Name dependences**.
+3. **Control dependences**.\
+&nbsp;
+- An instruction ***j*** is ***data dependent*** on instruction ***i*** if either of the following holds:
+   - Instruction ***i*** produces a result that may be used by instruction ***j***.
+   - Instruction ***j*** is data dependent on instruction ***k***, and instruction ***k*** is data dependent on instruction ***i***.
+
+> The second condition simply states that one instruction is dependent on another is there exists a `chain` of `dependences` of the `first type` between the two instructions.
+> - The **dependence chain** can be as long as the **entire program**.
+> - Note that a dependence within a single instruction (such as ADD R1, R1, R1) is not considered a dependence.
+***
+	Example
+- For example, consider the following MIPS code sequence that increments a vector of values in memory.
+   - Starting at **0(R1)**.
+   - And with the last element at **8(R2)**.
+   - By a scalar in register **F2**.
+
+> For simplicity, throughout this chapter, our examples ignore the effects of delayed branches.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3daYpCtsLWXNZ7N-fdUqpjpjftGGYdEo_WxqzjEE1CZ0MgvKKaP4W9nsYdqrQz1ID9gNulBjnjZJncg47Xbt_h0Xj61L9VlMzk3PzO1gb_b8qTE9zOSICS2yQPmw0BIKCCfCVwrNJMseeLCdD3CLPM1=w778-h154-no?authuser=0)
+- The data dependences in this code sequence involve both floating-point data:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cRR0aZU1bPGYzSvtyTRJ1OWfYPA9y5Te5OTC8njhBASi16hPnbJNgbFxoYBCzBMvs0lhP_mNk_vsdD_P56C2RitvPA3X2_v0SlmdB5tF84te-BGWsfEs8BLIlpYnFtsuOUKE40sjoki63diWkG6Mbx=w730-h124-no?authuser=0)\
+and integer data
+
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3caHg9UucXMTPmCCRaYu4zkFoVdwUEi5tPAC-gbQiLczNx5AlCM5J127-miNUR_yYTsJylQ4bex3HnlkMNLFKz7n4zohh9YYWDeO5nSDC4vmxZwQYa2vzivOsZhfhX2pKVL1POCTIxXmvbT9kyQTilM=w731-h147-no?authuser=0)
+- In both the of the above dependent sequences, as shown by the arrows, each instruction depends on the previous one.
+
+> The arrows here and in the following examples show the **`order`** that **`must be preserved`** for **`correct execution`**.
+> - The arrow points from an instruction that must precede the instruction that the arrowhead points to.
+- If two instructions are ***data dependent***, they must execute in order and cannot execute simultaneously or be completely overlapped.
+> The dependence implies that there would be a **`chain of one or more data hazards`** between the two instructions.
+> - Executing the instructions simultaneously will cause a processor:'
+>     - With pipeline interlocks.
+>     - And a pipeline depth longer than the distance between the instructions in cycles.\
+>    `to detect a hazard and stall`.\
+>    `thereby reducing or eliminating the overlap`.
+> - In a processor without interlocks that relies on **compiler scheduling**, the compiler cannot schedule dependent instructions in such a way that they completely overlap.
+>   - Since the program <u>will not execute correctly</u>.
+***
+	Source of data dependences
+- The presence of a data dependence in an instruction sequence reflects a data dependence in the source code from which the instruction sequence was generated.
+
+> The ***effect*** of the ***original data dependence*** must be ***preserved***.
+- Dependences are a property of **`programs`**.
+- Whether a given dependence results in an actual hazard being detected and whether that hazard actually causes a stall are properties of the ***pipeline organization***.
+> This difference is critical to understanding how instruction-level parallelism works.
+***
+- A data dependence conveys three things:
+1. The possibility of a hazard.
+2. The order in which results must be calculated.
+3. An upper bound on how much parallelism can possibly be exploited.
+
+> Since a data dependence can limit the amount of instruction-level parallelism we can exploit, a major focus of this chapter is overcoming these limitations.
+- A dependence can be overcome in two different ways:
+   1. Maintaining the dependence **but avoiding a hazard**.
+      - Scheduling the code is the primary method used to avoid a hazard without altering a dependence.
+      - Such scheduling can be done both by the compiler and by the hardware.
+   2. Eliminating a dependence by **transforming the code**.
+
+> A data value may flow between instructions either through:
+>   - Registers.
+>   - Memory locations.
+
+> When the data flow occurs in a register, `detecting` the `dependence` is `straightforward` since the **`register names`** are **`fixed`** in the instructions.
+> - Although it gets more complicated when branches intervene and ***correctness concerns*** force a **`compiler`** or **`hardware`** to be ***conservative***.
+
+> Dependences that flow through memory locations are `more difficult` to `detect`.
+>   - Since two addresses may refer to the same location but look different.
+>   - For example, **100(R4)** and **20(R6)** may be identical memory addresses.
+
+> In addition, the effective address of a load or store may change from one execution of the instruction to another, so that **20(R4)** and **20(R4)** may be different.
+> - Further complicating the detection of a dependence.
+
+
 ## Dynamic Scheduling: The Idea
 > A major limitation of simple pipelining techniques is that they use **in-order instruction issue and execution**:
 >    - Instructions are issued in `program order`.
