@@ -226,12 +226,61 @@ and integer data
 
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cbYAeXWWAdUJ9d-ZMZXrQFWJdbDYlioBGjxBak8SrDzO2XvRlGoStQF5UlibyMQsT95w91u8BL2vGK_2vwG7cVZE-hMqeFk8Skqswvc5p9A6lcDFbCHrDZNGnKtEaofmVfwLVGaz9x0R4TyeGjpL79=w794-h129-no?authuser=0)
 - In this case, it is easy to see that if we do not maintain the data dependence involving **R2**, we can change the result of the program.
+***
+	Exceptions
 - Less obvious is the fact that if we ignore the control dependence and move the load instruction before the branch -->  
    - The load instruction may cause a **`memory protection exception`**.
 
 > Notice that ***no data dependence*** prevents us from interchanging the **BEQZ** and **LW**.
 >    - It is only the **control dependence**.
 - To allow us to reorder these instructions (and still preserve the data dependence), we would like to just `ignore the exception` when the `branch is taken`.
+***
+	Data Flow
+- The ***data flow*** is the actual flow of data values among instructions that `produce results` and those that `consume them`.
+- Branches make the data flow ***dynamic***, since they allow the source of data for a given instruction to come from **`many points`**.
+
+> Put another way, it is insufficient to just maintain data dependences because:
+> - An instruction may be ***data dependent*** on more than one ***predecessor***.
+
+> Program order is what determines which predecessor will actually deliver a data value to an instruction.
+> - Program order is ensured by maintaining the control dependences.
+
+> For example, consider the following code fragment:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3c3DVVSoN4vr1vvYCBSTZQ-PTDmwzM90wthx8BlS05EKfst4KbFULOPvEObhdykd7ZIlVn1qmvcxLu95iFpC1DrTdsZfRQ1zctWb-eF8umnobDdX1nksecHVmK-bOhbsOiDDdKDWKk2IqAjPJnDKkVS=w805-h170-no?authuser=0)
+- In this example, the value of **R1** used by the **OR** instruction depends on whether the branch is taken or not.
+> Data dependence alone is not sufficient to preserve correctness.
+- The **OR** instruction is data dependent on both the **DADDU** and **DSUBU** instructions, but preserving that order alone is insufficient for correct execution.
+
+> Instead, when the instructions execute, the data flow must be preserved:
+> - **Case 1:** If the branch is not taken, then the value of **R1** computed by the **DSUBU** should be used by the **OR**.
+> - **Case 2:** If the branch is taken, the value of **R1** computed by the **DADDU** should be used by the **OR**.
+
+> By preserving the control dependence of the **OR** on the branch, we prevent an illegal change to the data flow.
+> - For similar reasons, the **DSUBU** instruction cannot be moved above the branch.
+- ***Speculation***, which helps with the exception problem, will also allow us:
+    -  To lessen the impact of the control dependence.
+    - While still maintaining the data flow.
+***
+	No exceptions or different data flow
+> Sometimes we can determine that violating the control dependence cannot affect either:
+>    - The exception behavior.
+>    - The data flow.
+
+> Consider the following code sequence:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3ftyeW_-C_JRIM6WrsL3Tw66Z_Sw4TIS-M8sTueAXBZiF5-YYkzI4N10opCZXZ6hNMAqIdDkCY_QBL3x2sJkf6Sm5vKkZll2_tmPG0XStOAKOc9jGCyhOIDZewhqk_QWFaoz3Ditk8vFINypkoXr6nH=w764-h173-no?authuser=0)
+
+- Suppose we know that the register destination of the **DSUBU** instruction **(R4)** was unused after the instruction labelled ***skip***.
+   - The property of whether a value will be used by an upcoming instruction is called ***liveliness***.
+
+> If **R4** were unused, then changing the value of **R4** just before the branch would not affect the data flow since **R4** would be ***dead*** in the code region after skip.
+- Thus, if **R4** were dead and the existing **DSUBU** instruction could not generate an exception -->
+   - We could move the **DSUBU** instruction `before the branch`, since the data flow cannot be affected by this change.
+
+> If the branch is taken, the **DSUBU** instruction will execute and will be useless, but it will not affect the program results.
+> - This type of code scheduling is also a form of speculation, often called **software speculation**, since the compiler is **`betting`** on the **`branch outcome`**.
+> - In this case, the bet is that the branch is usually not taken.
 ## Dynamic Scheduling: The Idea
 > A major limitation of simple pipelining techniques is that they use **in-order instruction issue and execution**:
 >    - Instructions are issued in `program order`.
