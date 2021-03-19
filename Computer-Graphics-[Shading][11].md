@@ -335,3 +335,38 @@ And <img src="https://render.githubusercontent.com/render/math?math=\textbf{[u, 
 - Hence, the normal vector at <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P} = [2, 2, 0]^T}"> is estimated using **Equation (11.51)** as:
 
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3d7PQFdLNuJJtN3k0GFeVKSch_e-p2R5T6DprP-LE_Fzf5K29N3NcIkTih8KWixY7c1_O4iMu6WMESK9nBlpDyvodKu28FY6EXFrdcRJSDyM7kR1MOT1ZYYOeolIqLRTwWyPSwOSkVQ-CiaIr1rUrs6=w932-h188-no?authuser=0)
+
+#### 11.5.4.3 Barycentric Coordinates
+- As done in **Section 11.5.3.3**, a point <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P}}"> in a triangle <img src="https://render.githubusercontent.com/render/math?math=\textbf{\triangle \dot{A}\dot{B}\dot{C}}"> can be expressed in barycentric coordinates as a triplet of numbers <img src="https://render.githubusercontent.com/render/math?math=\textbf{[t_{\dot{A}}, t_{\dot{B}}, t_{\dot{C}}]^T}"> using **Equation (11.46)**.
+- The coordinates can also be used to get the **`normal vector`** at <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P}}"> if the **`normal vectors`** at the vertices <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{A}}">, <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{B}}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{C}}"> are known.
+- This is estimated as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3djdbmBgj0VF938yx9vO3qS3GobD3vnCGmBa1eWJQyAv_14TiMjzP6Hf80h-PG4nlQr9KCX4EIiDE_RHPhCra3xn_ylwqHIJakr_Ow9IZYB893ZgsmegKsSxFBFz276pcHj5JIsC1NrPaqo7r32-Bi3=w949-h140-no?authuser=0)\
+Where <img src="https://render.githubusercontent.com/render/math?math=\textbf{n_{\dot{A}}}">, <img src="https://render.githubusercontent.com/render/math?math=\textbf{n_{\dot{B}}}">, <img src="https://render.githubusercontent.com/render/math?math=\textbf{n_{\dot{C}}}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{n_{\dot{P}}}"> are the normal vectors at <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{A}}">, <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{B}}">, <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{C}}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P}}"> respectively.\
+And <img src="https://render.githubusercontent.com/render/math?math=\textbf{[t_{\dot{A}}, t_{\dot{B}}, t_{\dot{C}}]^T}"> represent the barycentric coordinates of <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P}}">.
+
+
+#### *Example 11.24: [Phong Shading-calculating normal vector using barycentric coordinates]*
+- The vertices of a triangle are placed at the positions:
+   - <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{A} = [0, 0, 0]^T}">.
+   - <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{B} = [5, 0, 0]^T}">.
+   - <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{C} = [0, 5, 0]^T}">.
+- The normal vectors at the vertices <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{A}}">, <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{B}}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{C}}"> are:
+   - <img src="https://render.githubusercontent.com/render/math?math=\textbf{n_{\dot{A}} = [3, 4, 5]^T}">.
+   - <img src="https://render.githubusercontent.com/render/math?math=\textbf{n_{\dot{B}} = [7, 8, 6]^T}">.
+   - <img src="https://render.githubusercontent.com/render/math?math=\textbf{n_{\dot{C}} = [10, 10, 7]^T}">.
+> **Goal:** If Phong Shading is to be applied to the triangle, calculate the **`normal vector`** at the position <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P} = [2, 2, 0]^T}"> using barycentric coordinates.
+
+#### *Solution 11.24*:
+- The area of the triangle <img src="https://render.githubusercontent.com/render/math?math=\textbf{\triangle \dot{A}\dot{B}\dot{C}}"> is calculated as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3deyeOIuaR1plAgRrCvbl4LxxnJOKLGgyaIilWkTJMkrBT-BcLzF3QMpS0ROckhtgfl9Bhd0evoOlJNB5mQprx9tN0vJAFGfW-OyIGtv6xUHYJrR2b6BT4Ke5CG4Zc3RTnCAmaweBaA128uKfbJuQtW=w810-h94-no?authuser=0)
+- The area of the subtriangles <img src="https://render.githubusercontent.com/render/math?math=\textbf{\triangle \dot{P}\dot{A}\dot{B}}">, <img src="https://render.githubusercontent.com/render/math?math=\textbf{\triangle \dot{P}\dot{B}\dot{C}}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\triangle \dot{P}\dot{C}\dot{A}}"> are the following:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cuENRChbMQSVFRpgzsoso9qvV3_y3sSXgjuroTkBRUuDQxe6r7FdTUu0JQ-C2tNnOqTIFkh7uodZK_ZvGxL9uirtSPGP9WFreUb0Q2leq70u1qEc2WwlihMtyB16BWsvs9UAccy9tzy8kXqio6z22R=w855-h296-no?authuser=0)
+- Thus, the ratios are calculated using **Equation (11.46)** as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fwtd-vPgYzw2A8Auwl9ILqjgtw-X5a58gsQFBOKIRdqx4CnBCa4G5L1MjIbUuIsXUgfrQ58CFfOL7Wkk9m7sW72K5pzNOsa0xJzS27eKaF3ujuaZllET-aU695ExoWWyuGNk6edyvoNlc6Mb7-6BI2=w775-h107-no?authuser=0)
+- Hence, the normal vector at <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P} = [2, 2, 0]^T}"> is estimated using **Equation (11.52)** as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3efoGEWlix87sVQu5Ms8hWBtp_nbFAxKjC1TVtKKatJoOWns7P8FP6QFoLRTpcVie_3gl5-8MSP2Ihw3dov6DdH5LZe1QWsPUvUbmlIVghqHAXbQr_zDjRK-ZLRer944ISS-3DBcmmJKoKayQUbvj59=w815-h214-no?authuser=0)
