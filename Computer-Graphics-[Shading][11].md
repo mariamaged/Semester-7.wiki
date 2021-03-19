@@ -140,6 +140,7 @@ and <img src="https://render.githubusercontent.com/render/math?math=\textbf{||.|
 2. **Step 2:** Get the intensity <img src="https://render.githubusercontent.com/render/math?math=\textbf{I_{\dot{E}}}"> at point <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{E}}"> using **Equation (11.41)** where:
 
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3e6_OY-MG8qRsREmYf2WLVPFo91_UvilVbbAPmbfe_I03635w0lMWEEgg4GVfXyE_aTlVtP9exiaFyA1bR_5xEgHtMUZExKU3AJRiKXpFJSWtmd51FSASAUkd2uGVdljIatxXsGlTUJMgMaPikI0b9g=w445-h173-no?authuser=0)
+
 3. **Step 3:** Get the intensity <img src="https://render.githubusercontent.com/render/math?math=\textbf{I_\dot{P}}"> at point <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P}}"> using **Equation (11.43)** where:
 
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3e6-d6meZY7LQuLT3_WZWNMbOw_m8xJ2Iwcfa7IAw8co6bBo57sYQXU9SSZXQn96bz3da3qN7LEUlv-JuzyAs1GUXt8uxabPepgyiKXMwhAotxKP67VPbRGDOx6L4cMp4GmLat6iaixX9XA2-0ig5UN=w360-h79-no?authuser=0)
@@ -231,3 +232,75 @@ And <img src="https://render.githubusercontent.com/render/math?math=\textbf{[t_{
 - Hence, the intensity at <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P} = [2, 2, 0]^T}"> is estimated using **Equation (11.47)** as:
 
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3en-klEa3PXrc5P-GUQN7xP1Mli4uZCR-NlQSiFXFsSZsnUFAzpAoesT4OJ2qoDnXP4Q6Eg8VoBHM27SZf6jEW6ghrsx641rI-FeV0CwvrecNWfDjdW4yBE_lxE9VHoHZv5c4IxWqf13SG8gRXf53jW=w839-h125-no?authuser=0)
+
+
+### 11.5.4 Phong Shading
+- ***Gouraud shading model*** uses the <u>colors</u> calculated at the <u>vertices</u> of a polygon to <u>interpolate shades</u> across the <u>polygon</u>.
+
+> Consequently, if there is a **`specular highlight`** (i.e., a **`bright spot`** appearing on **`shiny objects`** when ***illuminated***) near the center of the polygon, it will be missed.
+
+- ***Phong shading model*** avoids this problem by proceeding as follows:
+  1. **Step 1:** Obtain the normal vectors at each vertex of the polygon being shaded.
+  2. **Step 2:** Interpolate normal vectors for each pixel among vertices to get <u>one normal vector per pixel</u>.
+  3. **Step 3:** Use the normal vector obtained at a pixel after normalization to calculate the **`intensity`**, **`shade`** or **`color`** at this pixel using a **reflection model**.
+
+> `Advantage:` Phong shading results in a **`more realistic look`** than Gouraud shading especially at specular highlight areas.
+>    -  This comes with a **`cost`** of **`more computation`**.
+***
+	Note: Difference between Phong Reflection Model and Phong Shading
+
+- ***Phong reflection model*** is <u>not</u> ***Phong Shading***.
+- ***Phong reflection model*** --> uses an `equation` to assign `intensity`, `color` or `shade` to points based on:
+   - Surface normal.
+   - Material.
+   - Illumination.
+- ***Phong shading*** is an `interpolation process` that is used to `interpolate normals`.
+   - This shading process may be used with Phong reflection model or any model in this regard.
+
+
+#### 11.5.4.1 Scan Line Interpolation
+- Similar to what was done in Sect. 11.5.3.1, the **`normal vector`** at point <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{F}}"> of **Figure 11.24** can be estimated by:
+   - Linearly interpolating the **`normal vectors`** along <img src="https://render.githubusercontent.com/render/math?math=\textbf{\overline{\dot{A}\dot{B}}}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\overline{\dot{A}\dot{C}}}"> to get the **`normal vectors`** at <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{D}}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{E}}">.
+   - These are:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3e33gOpfPYXXUvilAEiB_t2z7h4FJWRcIJps5TzEDHV9ZhAkjRxKZG4Bw4RplRSg_gamOuD9VBZ1BDW5PJCYnIVez-WLSjhaVhBZPHuh8plr3xnuOEhFxEe3KW6YBm2CYTyq77IIM2VPEij0A9V0Xhz=w879-h244-no?authuser=0)\
+where <img src="https://render.githubusercontent.com/render/math?math=\textbf{n_{\dot{A}}}">, <img src="https://render.githubusercontent.com/render/math?math=\textbf{n_{\dot{B}}}">, <img src="https://render.githubusercontent.com/render/math?math=\textbf{n_{\dot{C}}}">, <img src="https://render.githubusercontent.com/render/math?math=\textbf{n_{\dot{D}}}">, <img src="https://render.githubusercontent.com/render/math?math=\textbf{n_{\dot{E}}}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{n_{\dot{F}}}"> are the normal vectors at <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{A}}">, <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{B}}">, <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{C}}">, <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{D}}">, <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{E}}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{F}}"> respectively.\
+And **||.||** denotes the norm.
+- Once <img src="https://render.githubusercontent.com/render/math?math=\textbf{n_{\dot{D}}}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{n_{\dot{E}}}"> are obtained, <img src="https://render.githubusercontent.com/render/math?math=\textbf{n_{\dot{F}}}"> is estimated by ***linearly interpolating*** the normal vectors along <img src="https://render.githubusercontent.com/render/math?math=\textbf{\overline{\dot{D}\dot{E}}}"> as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dycT_hJHjfpdfP--iNQHXGvD_BAychWQAPZgsDCui-x7Tpjh3-yklVDQ189WQBJgTnIN4N5LRrFeO1Ta3ImoyIY12N3oIB8BRuqi9EXMBziajgySccTM74zOZChNMvvwNK-27J5o_uWUaGfVHuV-FU=w846-h102-no?authuser=0)\
+Where where <img src="https://render.githubusercontent.com/render/math?math=\textbf{n_{\dot{D}}}">, <img src="https://render.githubusercontent.com/render/math?math=\textbf{n_{\dot{E}}}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{n_{\dot{F}}}"> are the normal vectors at  <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{D}}">, <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{E}}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{F}}"> respectively.\
+And **||.||** denotes the norm.
+
+#### *Example 11.22: [Phong Shading-calculating normal vector using scan line interpolation]*
+- The vertices of a triangle are placed at the positions:
+   - <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{A} = [0, 0, 0]^T}">.
+   - <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{B} = [5, 0, 0]^T}">.
+   - <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{C} = [0, 5, 0]^T}">.
+- The normal vectors at the vertices <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{A}}">, <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{B}}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{C}}"> are:  
+   - <img src="https://render.githubusercontent.com/render/math?math=\textbf{n_{\dot{A}} = [3, 4, 5]^T}">.
+   - <img src="https://render.githubusercontent.com/render/math?math=\textbf{n_{\dot{B}} = [7, 8, 6]^T}">.
+   - <img src="https://render.githubusercontent.com/render/math?math=\textbf{n_{\dot{C}} = [10, 10, 7]^T}">.\
+   respectively.
+
+> **Goal:** If Phong shading is to be applied to this triangle, calculate the **`normal vector`** at position <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P} = [2, 2, 0]^T}">.
+
+#### *Solution 11.22:*
+- The triangle <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{A}\dot{B}\dot{C}}"> is depicted in **Figure 11.26**.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3d8i5I_zAOubyKzTPLTobWryJp_ubJEwpEXKQFpnlMWfPURO5jYq_4yIDuU9AOQal958ytR_OLFjAwphHC0K20WZxP_VTcj4HiQieOOxGw9Jchvrvy8tTzeylrvleHi0gogf_e3cmYJODnTYV3z4ucm=w457-h149-no?authuser=0)
+
+- **Step 1:** Get the normal vector <img src="https://render.githubusercontent.com/render/math?math=\textbf{n_{\dot{D}}}"> at point <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{D}}"> using **Equation 11.48** where:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cOX7kkSc0Z4gPXroDRtGd6nhPH_1VmnHbBV5hixQIOR0W9HWxiGtsaSf3PvFmsCpI6-YtZTxep3FWVpla8T7OAAIQd88Ku8UhEMBgEIxMe66dVGHCqVa07Eq5v93fFiPaXwrxaKKY_5_8AQ3TPuuiB=w831-h459-no?authuser=0)
+
+2. **Step 2:** Get the normal vector <img src="https://render.githubusercontent.com/render/math?math=\textbf{n_{\dot{E}}}"> at point <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{E}}"> using **Equation (11.49)**.
+    - Note that it is easy to show that <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{E} = [3, 2, 0]^T}">.
+    - Thus, 
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fh-S4xgdxqhv9EKg36SvCN3wLGmKA-pN1AZzBPS3s3gCobiNTeRV01T91niPtNe0UKXsyWLLo85WOgzyEEGCtNsHqmOGLAnAGoBNgzr-rJooSZA7ZthW-33moqQbYAyv7ArB5SyfSalOlnzi4llSpw=w822-h375-no?authuser=0)
+
+3. **Step 3:** Get the normal vector <img src="https://render.githubusercontent.com/render/math?math=\textbf{n_{\dot{P}}}"> at point <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P} = [2, 2, 0]^T}"> using **Equation (11.50)** where:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3edI_c6fGe2jPyvrWLMtoYb-HipbXmJ2fmUDyYt1KwdT_tboOL0oocxFXYxnKGvJj8ZAvzHYlC2hJS3fDDMAU_Xi_mwmV72Np4qb5gj2mVNlNBkkTtRXJ9YUbBAuhA5mqsQcn33R5LKK8J4yE-zGxQ6=w732-h384-no?authuser=0)
+
