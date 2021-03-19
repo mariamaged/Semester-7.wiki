@@ -304,3 +304,34 @@ And **||.||** denotes the norm.
 
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3edI_c6fGe2jPyvrWLMtoYb-HipbXmJ2fmUDyYt1KwdT_tboOL0oocxFXYxnKGvJj8ZAvzHYlC2hJS3fDDMAU_Xi_mwmV72Np4qb5gj2mVNlNBkkTtRXJ9YUbBAuhA5mqsQcn33R5LKK8J4yE-zGxQ6=w732-h384-no?authuser=0)
 
+#### 11.5.4.2 Parametric Coordinates
+- As done in **Section 11.5.3.2**, a point <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P}}"> in a triangle <img src="https://render.githubusercontent.com/render/math?math=\textbf{\triangle \dot{A}\dot{B}\dot{C}}"> can be expressed in parametric coordinates <img src="https://render.githubusercontent.com/render/math?math=\textbf{[u, v]^T}"> using **Equation (11.44)**.
+- The coordinates can also be used to get the normal vector at <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P}}"> if normal vectors at the vertices <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{A}}">, <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{B}}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{C}}"> are known.
+- This is estimated as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3djoRfmwxEmsmwLdg8W5SjDgmqs4CVy0qG2K06Y10vPx-7ZojfJwAC6QQ_NZ8UXZRoB4INTPGkRTviHluC4YkTRZVviWlvHL6eVaqh-VedKw4quqqoJPJssTPBO6FhhKXXfU9B3EnBkvjG1Xm5jVWK_=w783-h80-no?authuser=0)\
+where <img src="https://render.githubusercontent.com/render/math?math=\textbf{n_{\dot{A}}}">, <img src="https://render.githubusercontent.com/render/math?math=\textbf{n_{\dot{B}}}">, <img src="https://render.githubusercontent.com/render/math?math=\textbf{n_{\dot{C}}}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{n_{\dot{P}}}"> are the normal vectors at <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{A}}">, <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{B}}">, <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{C}}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P}}"> respectively.\
+And <img src="https://render.githubusercontent.com/render/math?math=\textbf{[u, v]^T}"> represent the parametric coordinates of <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P}}">.
+
+
+#### *Example 11.23: [Phong Shading-calculating normal vector using parametric coordinates]*
+- The vertices of a triangle are placed at the positions:
+   - <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{A} = [0, 0, 0]^T}">.
+   - <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{B} = [5, 0, 0]^T}">.
+   - <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{C} = [0, 5, 0]^T}">.
+- The normal vectors at the vertices <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{A}}">, <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{B}}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{C}"> are:
+   - <img src="https://render.githubusercontent.com/render/math?math=\textbf{n_{\dot{A}} = [3, 4, 5]^T}">.
+   - <img src="https://render.githubusercontent.com/render/math?math=\textbf{n_{\dot{B}} = [7, 8, 6]^T}">.
+   - <img src="https://render.githubusercontent.com/render/math?math=\textbf{n_{\dot{B}} = [10, 10, 7]^T}">.\
+   respectively.
+
+> **Goal:** If Phong Shading is to be applied to this triangle, calculate the normal vector at the position <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P} = [2, 2, 0]^T}">.
+
+#### *Solution 11.23:*
+- Consider <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{A}}"> to be the **origin** of the parametric system.
+- Using **Equation (11.44)**, the parametric coordinates <img src="https://render.githubusercontent.com/render/math?math=\textbf{[u, v]^T}"> can be calculated as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eDQebaAKYI-J3IKrk_XhsMrJTaKNEe8l4qAzfYwMTNUelR1rxJepcGs3sNZxG7bC2ilh9AtH7xxkbqdkdFh19hOm8MRyb0UjjcfkNKaC1FM-q7PE6QefcY1mUHcQ7-2QL-T5YCpWcTtM-gSBRGYhY3=w441-h505-no?authuser=0)
+- Hence, the normal vector at <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P} = [2, 2, 0]^T}"> is estimated using **Equation (11.51)** as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3d7PQFdLNuJJtN3k0GFeVKSch_e-p2R5T6DprP-LE_Fzf5K29N3NcIkTih8KWixY7c1_O4iMu6WMESK9nBlpDyvodKu28FY6EXFrdcRJSDyM7kR1MOT1ZYYOeolIqLRTwWyPSwOSkVQ-CiaIr1rUrs6=w932-h188-no?authuser=0)
