@@ -104,7 +104,7 @@ and <img src="https://render.githubusercontent.com/render/math?math=\textbf{||.|
 > Consider **Figure 11.25 (a)**, which shows a triangle <img src="https://render.githubusercontent.com/render/math?math=\textbf{\triangle \dot{A}\dot{B}\dot{C}}">.
 >    - In this case, point <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{F}}"> gets its shade from <img src="https://render.githubusercontent.com/render/math?math=\textbf{\overline{\dot{A}\dot{C}}}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\overline{\dot{A}\dot{B}}}">.
 
-> Consider **Figure 11.25 (b)**. If this triangle is rotated to show a triangle <img src="https://render.githubusercontent.com/render/math?math=\textbf{\triangle \dot{C}\dot{A}\dot{B}}">
+> Consider **Figure 11.25 (b)**. If this triangle is rotated to show a triangle <img src="https://render.githubusercontent.com/render/math?math=\textbf{\triangle \dot{A}\dot{B}\dot{C}}">
 > - In this case, point <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{F}}"> gets its shade from <img src="https://render.githubusercontent.com/render/math?math=\textbf{\overline{\dot{A}\dot{B}}}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\overline{\dot{C}\dot{B}}}">.
 
 > Hence, different results might be achieved.
@@ -123,7 +123,7 @@ and <img src="https://render.githubusercontent.com/render/math?math=\textbf{||.|
 > **Goal:** Calculate the intensity at <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P} = [2, 2, 0]^T}"> using the **scan line interpolation method**.
 
 #### *Solution 11.19:*
-- The triangle <img src="https://render.githubusercontent.com/render/math?math=\textbf{\overline{\dot{A}\dot{C}\dot{B}}}"> is depicted in **Figure 11.26**.
+- The triangle <img src="https://render.githubusercontent.com/render/math?math=\textbf{\overline{\dot{A}\dot{B}\dot{C}}}"> is depicted in **Figure 11.26**.
 
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3d8i5I_zAOubyKzTPLTobWryJp_ubJEwpEXKQFpnlMWfPURO5jYq_4yIDuU9AOQal958ytR_OLFjAwphHC0K20WZxP_VTcj4HiQieOOxGw9Jchvrvy8tTzeylrvleHi0gogf_e3cmYJODnTYV3z4ucm=w457-h149-no?authuser=0)
 
@@ -145,3 +145,89 @@ and <img src="https://render.githubusercontent.com/render/math?math=\textbf{||.|
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3e6-d6meZY7LQuLT3_WZWNMbOw_m8xJ2Iwcfa7IAw8co6bBo57sYQXU9SSZXQn96bz3da3qN7LEUlv-JuzyAs1GUXt8uxabPepgyiKXMwhAotxKP67VPbRGDOx6L4cMp4GmLat6iaixX9XA2-0ig5UN=w360-h79-no?authuser=0)
 
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3e1f4Y7JqXraMUWSyss_K7cuiKK1-MGfMfss_Abe85AgScDNgq7DJUuU-q9oouuboCJQ-JS0Y6n93ekOu-nLV9iAhvCAzJY_z5qNyi1E0P92Fs3dsGdI_gjBM17zHtJUi5efMdcaZvsKwugmESYFxWq=w457-h129-no?authuser=0)
+
+#### 11.5.3.2 Parametric Coordinates
+- As discussed in **Sect. B.2.1** --> considering a triangle <img src="https://render.githubusercontent.com/render/math?math=\textbf{\triangle \dot{A}\dot{B}\dot{C}}"> and an internal point <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P}}">, the **`parametric coordinates`** <img src="https://render.githubusercontent.com/render/math?math=\textbf{[u, v]^T}"> of <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P}}"> are calculated as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cJCLVLlny4QgLOZR9roG_VdQhYc6uasgnXJwAqQ-AvYPZ359HaP95H2MnEWhmPDsKTOElRxYNE8iwlzyFUF09AmJI4e9LRklHd6f7XpF_SCKhVajvzG9MVAd9e7vHuNkUTNUxJKMBOwV8YDGenpmBk=w728-h218-no?authuser=0)\
+where **.** indicates the **dot product**.
+- Then, the **`intensity`**, **`shade`** or **`color`** at <img src="https://render.githubusercontent.com/render/math?math=\textbf{\triangle \dot{P}}"> is defined as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eX0n4c9ic4ni8MDNw7EwdlZS2WzPwmeJC26xzUUfycEdWszFGEseM08vLQm5hrx8Evojybli9RdttOQvGLISUMnoBxFCAx6HnAuCteze3g7w72Xkw1F_KemQS9fbVQAbbGHUQrESvEH7Q7wOUU3-8B=w718-h46-no?authuser=0)\
+where <img src="https://render.githubusercontent.com/render/math?math=\textbf{I_{\dot{A}}}">, <img src="https://render.githubusercontent.com/render/math?math=\textbf{I_{\dot{B}}}">, <img src="https://render.githubusercontent.com/render/math?math=\textbf{I_{\dot{C}}}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{I_{\dot{P}}}"> are the **`intensities`**, **`shades`** or **`colors`** at <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{A}}">, <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{B}}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{C}}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P}}"> respectively.\
+and <img src="https://render.githubusercontent.com/render/math?math=\textbf{[u, v]^T}"> represent the **parametric coordinates** of <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P}}">.
+
+
+#### *Example 11.20: [Intensity using parametric coordinates]*
+- The vertices of a triangle are placed at the positions:
+   - <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{A} = [0, 0, 0]^T}">.
+   - <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{B} = [5, 0, 0]^T}">.
+   - <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{C} = [0, 5, 0]^T}">.
+- The intensities found at the vertices are:
+   - 100.
+   - 150.
+   - 200.\
+   respectively.
+
+> **Goal:** Calculate the intensity at <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P} = [2, 2, 0]^T}"> using parametric coordinates.
+
+#### *Solution 11.20*
+- Consider <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{A}}"> to be the origin of the **`parametric system`**.
+- Using **Eq. (11.44)**, the parametric coordinates <img src="https://render.githubusercontent.com/render/math?math=\textbf{[u, v]^T}"> can be calculated as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3exZSA2YeDaxQ40mtLk9VBFt-E1fwmmnQmV-Gdpy2U3R3xRuHlpDlx3JDz1slJOIGd9V9TZ7_CtzIk98TzJ4NI8JWSK0nSgWHBlMKubwrkMpWuJXtKKDBUL7uJ3Lj3ovcDDIlckVLyFahQAOqxnyw5s=w673-h144-no?authuser=0)
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3ctLBvmoVeDZgxMKmiVxSnLO7ShQX53hwGykGHCVm5LHKsIekP0El7V_H7z__agvQL1KMO1xei0Y4Jy0DPPg-TrdYAbXpoDoec4NYxTNhtD1V_-dyv17i81YPEKOmSUJE1f9flYavcz4Wctpi4Bm2-A=w380-h440-no?authuser=0)
+
+
+#### 11.5.3.3 Barycentric Coordinates
+> A **point** in a triangle can be expressed in **barycentric coordinates** as a **`triplet of numbers`** <img src="https://render.githubusercontent.com/render/math?math=\textbf{[t_{\dot{A}}, t_{\dot{B}}, t_{\dot{C}}]^T}"> as discussed in Section B.3.
+
+- These coordinates; i.e., <img src="https://render.githubusercontent.com/render/math?math=\textbf{t_{\dot{A}}}">, <img src="https://render.githubusercontent.com/render/math?math=\textbf{t_{\dot{B}}}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{t_{\dot{C}}}"> correspond to ***ratios*** of the ***sub-triangles*** formed by the **`vertices`** of the **`triangle`** and the **`internal point`**.
+***
+	Example
+
+> Considering a triangle <img src="https://render.githubusercontent.com/render/math?math=\textbf{\triangle \dot{A}\dot{B}\dot{C}}">, the barycentric coordinates of an internal point <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P}}"> is estimated as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cTixTLLUUzUu9ulYgD65A__GOcBqU-NkD_3cwberSk65p26dq5n3iBA4ApUGgEmSn-zTWJlRR4YRCG6IO8dpvJs3bmkmAWJk-Xj8VVtY7xIlrUS8uDDcamzJW-cQY0FpjVM7D7qpET4i1qjWESIXdM=w896-h139-no?authuser=0)\
+where <img src="https://render.githubusercontent.com/render/math?math=\textbf{A_{\dot{C}}}"> is the **area** of the **subtriangle** <img src="https://render.githubusercontent.com/render/math?math=\textbf{\triangle \dot{P}\dot{A}\dot{B}}">\
+<img src="https://render.githubusercontent.com/render/math?math=\textbf{A_{\dot{A}}}"> is the **area** of the **subtriangle** <img src="https://render.githubusercontent.com/render/math?math=\textbf{\triangle \dot{P}\dot{B}\dot{C}}">\
+<img src="https://render.githubusercontent.com/render/math?math=\textbf{A_{\dot{B}}}"> is the **area** of the **subtriangle** <img src="https://render.githubusercontent.com/render/math?math=\textbf{\triangle \dot{P}\dot{C}\dot{A}}">\
+<img src="https://render.githubusercontent.com/render/math?math=\textbf{A}"> is the **area** of the **triangle** <img src="https://render.githubusercontent.com/render/math?math=\textbf{\triangle \dot{A}\dot{B}\dot{C}}">, which is **equal to** <img src="https://render.githubusercontent.com/render/math?math=\textbf{A_{\dot{B}}}"> is the **area** of the **subtriangle** <img src="https://render.githubusercontent.com/render/math?math=\textbf{A = A_{\dot{A}} %2B A_{\dot{B}} %2B A_{\dot{C}}}">.
+- Hence, the **`intensity`**, **`shade`** or **`color`** at <img src="https://render.githubusercontent.com/render/math?math=\textbf{P}"> is calculated as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3efjrBWNEaXz4IzFsJsjesnphslvVcHHrvbzrVi9zkOTqs9l1PZhbQ_OwH1igruFwngVm46eti65WKWSnZtgtOVtN5S_-xBIJSDle6f4zXmS-AdVZNCPeAQtM6Ho-2xUoe6_tFCmfCzIJf0Ntd-9R4S=w854-h60-no?authuser=0)\
+where <img src="https://render.githubusercontent.com/render/math?math=\textbf{I_{\dot{A}}}">, <img src="https://render.githubusercontent.com/render/math?math=\textbf{I_{\dot{B}}}">, <img src="https://render.githubusercontent.com/render/math?math=\textbf{I_{\dot{C}}}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{I_{\dot{P}}}"> are the **`intensities`**, **`shades`** or **`colors`** at <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{A}}">, <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{B}}">, <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{C}}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P}}"> respectively.\
+And <img src="https://render.githubusercontent.com/render/math?math=\textbf{[t_{\dot{A}}, t_{\dot{B}}, t_{\dot{C}}]^T}"> represent the barycentric coordinates of <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P}}">.
+
+#### *Example 11.21: [Intensity using barycentric coordinates]*
+- The vertices of a triangle are placed at the positions:
+   - <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{A} = [0, 0, 0]^T}">.
+   - <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{B} = [5, 0, 0]^T}">.
+   - <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{A} = [0, 5, 0]^T}">.
+- The intensities found at the vertices are:
+   - 100.
+   - 150.
+   - 200.\
+   respectively.
+
+> **Goal:** Calculate the intensity at <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P} = [2, 2, 0]^T}"> using **barycentric coordinates**.
+
+#### *Solution 11.21:*
+- The triangle <img src="https://render.githubusercontent.com/render/math?math=\textbf{\triangle \dot{A}\dot{B}\dot{C}}"> is depicted in **Figure 11.27**.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3faFdWzBoNJ73wznXwZhKPkHfUlyskY56CUNT7uh2idfgLEvhMl2Itg0EIATIAUgo1AIx4Um9Z89YPyfssh9nQEk0fZYwd7C-zQyVGHStrdUP6ojRHGUYWwQlbFQPnL3DFQKWmsSvwyaLRAJCom8Fg-=w894-h269-no?authuser=0)
+- The area of the triangle <img src="https://render.githubusercontent.com/render/math?math=\textbf{\triangle \dot{A}\dot{B}\dot{C}}"> is calculated as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dxKiuD57CjdA3C97bE9HDKbHLphfwj6UC4R0hXF3wAobqBC20EjoHZ9yfLEO9XEYMGAlHJbtvs3CQd27goO3XYKB0Z_J89yyaDVeeK2LZe7l2Nrj0sU0XxJV9sfDNfrFsYsV5LgupRBJgp1MHuq71C=w807-h89-no?authuser=0)
+- The area of the subtriangles <img src="https://render.githubusercontent.com/render/math?math=\textbf{\triangle \dot{P}\dot{A}\dot{B}}">, <img src="https://render.githubusercontent.com/render/math?math=\textbf{\triangle \dot{P}\dot{B}\dot{C}}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\triangle \dot{A}\dot{C}\dot{A}}"> are the following:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cR5d_OohSNCon6rPOMaQATrevQQUo3zbs9w4yfPGsL7aRzo4zu1b9mDxsKEk8eEPFf4AmRunahRo6xRCEzzv6-fnUG0MCiuKPHCyYZbCsA9surSu141eS3049T7kQUX47F5zIebLjAdV5KfH9p5z4F=w775-h228-no?authuser=0)
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eRYu7_L3Lg6uaQ-UdnO6d3KyQ3ggwZOcKY8pvnl52d99J-ZAw1q9Z1byyrT7DNie8Pd13wsU7cCVKfnHHP7RQA5B6-e6ZlbKpXvgLQBp5S-thTQGS92GGuLPLv3gj__jAIusR3PAV3LlEOoYYorCBo=w685-h58-no?authuser=0)
+- Thus, the ratios are calculated using **Equation (11.46)** as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dzBd4us5lImcTUebhgSZGhdHxeDLHrctQSg1S_Ah1nqhn7ZqxwTvm5U8is4622UQrUEzjval6QCICrK_dVlL4Vv1oCQTtLAT1X-fRGGlVkxIXRqCFVO9EiU1tR_mTBefEwWb9H1cAZCGs3u8CyrNHT=w798-h126-no?authuser=0)
+- Hence, the intensity at <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P} = [2, 2, 0]^T}"> is estimated using **Equation (11.47)** as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3en-klEa3PXrc5P-GUQN7xP1Mli4uZCR-NlQSiFXFsSZsnUFAzpAoesT4OJ2qoDnXP4Q6Eg8VoBHM27SZf6jEW6ghrsx641rI-FeV0CwvrecNWfDjdW4yBE_lxE9VHoHZv5c4IxWqf13SG8gRXf53jW=w839-h125-no?authuser=0)
