@@ -208,3 +208,77 @@ Where <img src="https://render.githubusercontent.com/render/math?math=\textbf{\d
 
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fF7rXs_Ct_Uzo1Jrq0rtoUVHwQvlNRgm-PDcA_A9jQ7PbzWbnPbvq_vxI0o66x7CMEE0cRKEDpstopQ0fs90sTqVFn1Qns2o5vnkkjhBBNshLAndSRhSyV7yB-xsoFInJS246biKRoi8M1w5NT2QQm=w941-h218-no?authuser=0)\
 Where <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P} = [x, y, z, 1]^T}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P^'} = [x^', z^', 1]^T}"> are the **homogeneous points** before and after top projection onto the *zx*-plane.
+
+#### 8.3.1.2 Axonometric Projections
+> Unlike multi-view projections,
+>   - In axonometric projections, the `view plane normal` is placed in ***any direction*** such that the ***three axes may be visible***.
+>   - In this case, the `view plane` should ***intersect at least two of the principal axes***.
+
+> If:
+>    1. The `view plane normal` is placed ***parallel*** to ***one principal axis***.
+>    2. The `view plane` intersects ***only one principal axis***.\
+>    the projection turns to a multi-view projection as discussed in Section 8.3.1.1.
+
+- In an axonometric projection, 
+  - Parallel lines in reality remain parallel after projection.
+  - Also, if a line is parallel to the view plane , its **`length`** will be **`reserved`**.\
+  &nbsp;
+  - Otherwise, ***line proportions*** (but not lengths) are ***maintained*** and ***equal lengths of parallel lines*** will be ***foreshortened equally***.
+***
+> Assume that the normal to the view plane is <img src="https://render.githubusercontent.com/render/math?math=\textbf{n = \dot{B} - \dot{A}}"> as shown in **Figure 8.4**. 
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dP1-IDlPTaboZ7wGDkBo4vGuzLqMsxOdYzGWVtjUuWkxCsRslgnXkkWyNS8bjn5wNTVjY-UKMII00bBJ0aBZ3BJF3tFpTHSkO4DCKWbDICajz68uxP9IQdGjLRybFk-2xyUZb7jBaIk1raQ3GGtXen=w1006-h365-no?authuser=0)
+
+- The top view projection of **n** is indicated by the vector <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{C} - \dot{A}}">, which makes an ***azimuth angle*** <img src="https://render.githubusercontent.com/render/math?math=\textbf{\theta}"> with the *z*-axis.
+- The ***elevation angle*** <img src="https://render.githubusercontent.com/render/math?math=\textbf{\omega}"> is enclosed between the vectors <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{B} - \dot{A}}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{n = \dot{C} - \dot{A}}">.
+- In **Section B.6**, we refer to the ***zenith angle*** <img src="https://render.githubusercontent.com/render/math?math=\textbf{\phi}"> as the angle that is measured from the <u>positive y-axis</u>.
+   - In other words, <img src="https://render.githubusercontent.com/render/math?math=\textbf{\omega %2B \phi = 90}">.
+
+> The axonometric projection matrix can be obtained by `rotating` the `normal vector` **n** to coincide with the **z-axis**.
+> - Hence, the ***front projection matrix*** can be used.
+
+- The steps are as follows:
+
+1. **Step 1:** Rotate through an angle <img src="https://render.githubusercontent.com/render/math?math=\textbf{-\theta}"> about the **y-axis** using the matrix <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{R_y}}"> of **Equation (5.7)** where:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fQ2xcHqpdnMF5hQrRWcTSfqiUQWlNWj_EoQTjWPngh0s-Rjl3DU17Pp25VL5QAIc5iYC-TmXvuSNkdcieDSslQigV-w7jv08eBfGf849Gs0m4AZzNvUt80uML7h2NZvQ0ZNY6pP3lGVP2w7G8W2U3y=w947-h139-no?authuser=0)
+2. Rotate through an angle <img src="https://render.githubusercontent.com/render/math?math=\textbf{\omega}">  about the **x-axis** using the matrix <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{R_x}}"> of **Equation (5.5)** where:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fxGOOxNIcsQOQzJlmKRNwEHeJPPAuw7XU1T2gmLeeGqz6N3oHHuo8eBxhWaR_LTXp0z9ei8UavjBpOvH5d54IsK0BnyqYhEOzgMYshFF7uM3nFCGYQQFhahAWdGhewcEWzaRMs8jkzeCIyGYFestUl=w971-h137-no?authuser=0)
+3. Use the front view projection matrix of **Equation (8.2)**.
+   - Let us call it <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P_f}}"> where:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dTzqOfjvF0t2yDd42WoTCJVChwOWrRPkdnFI9N-DhnU94wkOljHzc88tkhtkp1mZuBXRsjFjsu3NebXVPGufO67AHGLvja0DclHnwjJDCyyPu006Fm5Bwifsk1MBqq8-0pvtIkTauQ_H2cJPtx3lKB=w940-h143-no?authuser=0)
+
+> Hence, the overall axonometric projection onto the ***xy***-plane for a point <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P} = [x, y, z]^T}"> is estimated as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fPiHGYk-8Gkvb_z6HcWN3S_-7Sae-ua2ifOOl2oeTNGCZ0EykYUBO5_eCI4QNTa58cP-hUV8VVS2dUeZtoJhWIus844elwPTM5p66Y2diEfRHF8VjT2E7mM9u-PGwBwujjQYG8q7XbP6Ns0TTjzCvp=w969-h307-no?authuser=0)\
+Where <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P} = [x, y, z]^T}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P^'} = [x^', y^', 0]^T}"> are the **inhomogeneous 3D points** before and after axonometric projection.
+- This can be written as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3e9DWLIzK9I5Ofg_YkfxUgqIc5TOF7K7MG3kVXnT0gEcVQsMc3LDdUdPNRLgXWFaWLxp6lCPWNInanI94UR1cCstUtkmK9WUloeZaC1NsbUcbIz8ILnRuKNA_KPIqfmGuKSLdlynViJOhyheF_qk0QM=w915-h132-no?authuser=0)
+- In **homogeneous coordinates**, **Equations (8.25) and (8.26)** can be re-written as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fs4aZQmh91_S4FWEDIuf79hjpVy8kShc8XvXz6ICPGGX8eypN00oxyljimSvf3hru3UcAgiuotxMmWbfraL5cKvKE2cxvog6nGQXYmUtxVHS3EYs06JUbWXE6N6nym5PVU0pedJU2GneJlSMeRg0Vp=w955-h272-no?authuser=0)\
+Where <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P} = [x, y, z, 1]^T}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P^'} = [x^', y^', 0, 1]^T}"> are the **homogeneous 3D points** before an after axonometric projection.
+- In order to project the **same 3D point** <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P} = [x, y, z]^T}"> to a **2D point** <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P^'} = [x^', y^']^T}">, a **`2 x 3 matrix`** can be used as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3csdiO-0ul-Ao-wMiwUBlai5uMs3w5wxoRtvSAglECzSeqZq0ZQ9mtdTwcF__QUaeoNiD0TBJOInVMldTEoNd1xOhyNkXOODLL9aqOdmxd3udq9aLQ_tUdmzAqvYMWcBIW78jrE6LQwlggkUz3IqU63=w900-h164-no?authuser=0)\
+Where <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P} = [x, y, z]^T}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P^'} = [x^', y^']^T}"> are the **inhomogeneous points** before and after axonometric projection.
+- The same result can be obtained using a **`3 x 4`** matrix with **homogeneous points** as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3e2NkXCvR1jbwgLDmH78_Obx1JjKGqDvTejnMavdgM8cIAtP6bMU-xO2D9LbwAASufb7CPRB8kAYurAvBoHnCjXUC6zbfRZq9kzgN7KhkOLRmPnwtNe2qiXvos2z3_Nh1uhWa2uMvJ97PhlOQOKveBP=w990-h180-no?authuser=0)\
+Where <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P} = [x, y, z, 1]^T}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P^'} = [x^', y^', 1]^T}"> are the **homogeneous points** before and after axonometric projection.
+
+
+> The variations of axonometric projections include:
+>    1. Isometric.
+>    2. Dimetric.
+>    3. Trimetric.\
+>    projections.
+
+### Isometric Projection
+- In isometric projection, the `view plane normal` makes **equal angles** with the **three principal axes** and the angles between the projections of 
+
+![enter image description here](https://lh3.googleusercontent.com/mGPLQE9ASh97uH5EEiQM27qfech5veDVIy7mu0WXWj3NMHfJaBtckutmO-7tdYoCRq_eplnuBtvi)
+ 
