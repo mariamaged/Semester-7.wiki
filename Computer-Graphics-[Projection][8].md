@@ -117,3 +117,94 @@ Where <img src="https://render.githubusercontent.com/render/math?math=\textbf{\d
 
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eTJlHa0UlEQm1ft_hW7PI23NuEjQsXYbzxuGADLKUGRjmFW9XWg3gT6XsO9t8r10yQf8B0sMFedyl5qy4emZeeit-yj-W2yAKQ9CDUMUEXmeuBon8zBwWsRLXOVpjhNs_uydbRJ21wmSdfxLABqnyX=w965-h205-no?authuser=0)\
 Where <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P} = [x, y, z, 1]^T}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P^'} = [x^', y^', 1]^T}"> are the **homogeneous points** before and after front projection onto the ***xy-*** plane.
+
+
+### Side view projection
+- **Figure 8.3 (b)** shows a `right-handed coordinate system`: 
+   - Where the *y*-axis points upwards.
+   - The `view plane normal` is ***parallel*** to the positive *x*-axis.
+   - Equivalently, it can be said that the `view plane` is ***parallel*** to the *yz*-plane.
+
+> In this projection type, all *x*-coordinates are neglected.
+> > Only the *y*- and *z* coordinates are mapped to the view plane.
+
+> If the view plane normal is parallel to the negative *x*-axis, the other side view is created.
+***
+	Calculations
+- Similar to the front projection, the location of a 3D point <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P} = [x, y, z]^T}"> can be estimated after side projection onto the *yz*-plane as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3c-ICppuu78XlGXvTVR624nRjC5b6Q0aYwa4zwu0FsT2Mk6ij2BgxhHrZ8EVqrZKgzQSJLQJkIOTCt4mM33qGmv82P9J_MnB6_PjEgSfwNEaMSHq4Bl7jEpFGNsw8L1st1YSmmY5qbe4Iem9UMC_Jb2=w944-h146-no?authuser=0)\
+Where <img src="https://render.githubusercontent.com/render/math?math=\textbf{[0, y^', z^']^T}"> is the point after side projection.
+- In matrix form, this can be written as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3f87i0TuhnjI0_-_6ofDDsCpCqbJY8s5jlEwwvitqE-HlCVg7OjGhe9un1jNu1AYiMZeyXV1BCRIfdBrq-oDURWCXIqvYeXgSGa2piIESWQLBFlRxR2vm680G_AH2GV1Ikl3hGJArW0-b-cn5BdYkge=w936-h170-no?authuser=0)\
+Where <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P} = [x, y, z]^T}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P^'} = [0, y^', z^']^T}"> are the **inhomogeneous 3D points** before and after side projection onto the ***yz***-plane.
+- In homogeneous coordinates, **Equation (8.9)** can be re-written as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3f7CzIPvoceEvVEaUJtdUlpgWAXPnCutKJuQSSTbXvzcGYQ84tJLq7WhPrBUqe0q3ta-aEKEyjEAtfikhdwUUiGEXQSBL9D1GGVgsJyknAyZacICYiqn2KLxb6xdO8-QeYXFukJEAD4tefIPpU5KRbA=w955-h211-no?authuser=0)\
+Where <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P} = [x, y, z, 1]^T}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P^'} = [0, y^', z^', 1]^T}"> are the **homogeneous 3D points** before and after side projection onto the ***yz***-plane.
+- In order to project the **`same 3D point`** <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P} = [x, y, z]^T}"> to a **`2D point`** <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P^'} = [y^', z^']^T}">, a **2 x 3** matrix can be used as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3e0e0c39MIHe9ifRO9v18KxzU6Dwrbls_9fFpYZcXu-nC9kq10pP8C9iDHhH-spSvKQIMteo6Tj5xSDFR2fJEmTOY994a4falpSS5h-mDo0rsGPMbXGBGoWk3sk2mXsQsk1xjV0PUE5EL6uZJ89gE04=w935-h173-no?authuser=0)\
+Where <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P} = [x, y, z]^T}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P^'} = [y^', z^']^T}"> are the **inhomogeneous points** before and after side projection onto the *yz*-plane.
+- The same result can be obtained using a **3 x 4** matrix with homogeneous points as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3e0Si66_k7MGzpGrFiMoXfGSdcOsGEvjHRo-BJFHX4NW40lDlSDlTcVhikFKNUeBnplAmL5aijX20EtVghlAjx805U1eoUiCilacfxRO1b95wNcOy60rMGCQ_MVLOEd6vmaDCzBSW-ZLuWLg_py_jsJ=w973-h213-no?authuser=0)\
+Where <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P} = [x, y, z, 1]^T}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P^'} = [y^', z^', 1]^T}"> are the **homogeneous coordinates** before and after side projection onto the *yz*-plane.
+***
+	Using scaling
+- In general, an **inhomogeneous 3D point** <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P} = [x, y, z]^T}"> can be projected to another **inhomogeneous 2D point** <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P^'} = [y^', z^']^T}"> in side view after **`scaling`** and **`translating`** using <u>scaling factors</u> <img src="https://render.githubusercontent.com/render/math?math=\textbf{s_y}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{s_z}"> and a <u>translation vector</u> <img src="https://render.githubusercontent.com/render/math?math=\textbf{[t_y, t_z]^T}">.
+- Hence, the projection can be expressed for side view as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3d3QDGcY0b2cDXpVu3WTIV1WRtsGag-h0e0CkkKQdGpMHJTDXP2R-Nhbc8fPxQgV-828_DnWH5GfcEKqTapCVmley4KcDDL--aMHJke2AhIs5PHMiGhHpoIzJbQnexc2BOfh7E7wMFxP7U5q0VfNSva=w952-h173-no?authuser=0)\
+Where <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P} = [x, y, z]^T}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P^'} = [y^', z^']^T}"> are the **inhomogeneous coordinates** before and after side projection onto the *yz*-plane.
+- The same operation can be performed in homogeneous coordinates as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3e_b_UE3ZzKJgxF0WZjdckgkRs6nkyLGwCJTYHZSHwWHMEvOhjP7fRZfcCwjrVmmPdHzwlYEcf0bPjjFFX_NG3pTuxU4vAYTb0IFMDkxBP7SGTsEHB5U6zz8gx6R-9ZtmJ77IUWlVjc5JrTGUcJHGrY=w956-h213-no?authuser=0)\
+Where <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P} = [x, y, z, 1]^T}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P^'} = [y^', z^', 1]^T}"> are the **homogeneous points** before and after side projection onto the *yz*-plane.
+
+
+### Top view projection
+- **Figure 8.3 \(c\)** shows a `right-handed coordinate system` where:
+   - The *y*-axis point upwards.
+   - The `view plane normal` is ***parallel*** to the positive *y*-axis.
+   - Equivalently, it can be said that the `view plane` is ***parallel*** to the ***xz***-plane.
+
+> In this projection type, all *y*-coordinates are neglected.
+> > Only the *z*- and *x*- coordinates are mapped to the view plane.
+
+> If the view plane normal is parallel to the negative *y*-axis, the bottom view is created.
+***
+	Calculations
+- Similar to other multi-view projections, the location of a 3D point <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P} = [x, y, z]^T}"> can be estimated after top projection onto the *zx*-plane as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3f0Kvq9KqvO1cYd4iuOO08Iw27_5JBcTqC1MkzvyrDx1GR_sDrxi9xu7DqjptOfyXtF075bU-AH53DavrbLKOdqW2omQSo45uFWUzNErHCQ1fFfmkldgZwSxobcmxovU19XCHlMdw9PuDoEXsNe9pNi=w985-h143-no?authuser=0)\
+Where <img src="https://render.githubusercontent.com/render/math?math=\textbf{[x^', 0, z^']^T}"> is the point after top projection.
+- In matrix form, this can be written as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fSZi8lfQcSYdyiZH15mUivoMRk7ANmLcv7mk2y9YN7g5Yy4AxfFMdvOECZThFIExMU6HI_HisQ3mo7kJW47PZV6EU1dj1oi8WmUKcPiCcba-D-nS-YZVfKhZe7gfobDzW42tyoIK5kM3Rl5UEdStAo=w961-h177-no?authuser=0)\
+Where <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P} = [x, y, z]^T}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P^'} = [x^', 0, z^']^T}"> are the **inhomogeneous 3D coordinates** before and top projection onto the *zx*-plane.
+- In homogeneous coordinates, **Equation (8.16)** can be re-written as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fZJ96Od9MrWs-4QU91Y0lpaV--i8RCn6szaRJxcDtSm6YnvR00uJ2GMtbD9vPJm2d7CQX_bWz3uUTn0ssAefJ807VSHbxMPQyP4Pn51Ygt0Ris4SEGAiiapKZJfVpr75Jj1snq13VOY7Aw9115txG-=w927-h169-no?authuser=0)\
+Where <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P} = [x, y, z, 1]^T}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P^'} = [x^', 0, z^', 1]^T}"> are the **homogeneous 3D points** before and after top projection onto the *zx*-plane.
+- In order to project the **same 3D point** <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P} = [x, y, z]^T}"> to a **2D point** <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P^'} = [x^', z^']^T}">, a **`2 x 3`** matrix can be used as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fF9mZCLmVh5RAcyx2MTjG3y1fAWQ_t7oAVGs3MGWpmgpmRCTQG9CTpF086yQLo0puInlhaKcJMUqsOjlyiGFhVGYL7GQ9s1HnJGoh11AlhUFX4p2eYGP84GbXUnxnRwIADm1sRwHmxhN-UO2UVVxA5=w935-h174-no?authuser=0)\
+Where <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P} = [x, y, z]^T}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P^'} = [x^', z^']^T}"> are the **inhomogeneous points** before and after top projection onto the *zx*-plane.
+- The same result can be obtained using a **`3 x 4`** matrix with homogeneous points as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3e5ya_jyrKI-3NzRriJmsMencHQkruTD7mZ5IvBqKdL1IoZ05gk6kWx9w-veHoiPCsTMJtHPdloLZr-u2L3Nfhyt_cc2OeUgvJ9nIiq9P7fjbOs8ITo0L6T_AHCVWJm8baA_LAcWfYNCUjF6E8_OAdY=w945-h206-no?authuser=0)\
+Where <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P} = [x, y, z, 1]^T}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P^'} = [x^', z^', 1]^T}"> are the **homogeneous coordinates** before and after the top projection onto the onto the *zx*-plane.
+***
+	Using scaling
+
+- In general, an **inhomogeneous 3D point** <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P} = [x, y, z]^T}"> can be projected to another **inhomogeneous 2D point** <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P^'} = [x^', z^']^T}"> in top view after **`scaling`** and **`translating`** using <u>scaling factors</u> <img src="https://render.githubusercontent.com/render/math?math=\textbf{s_x}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{s_z}"> and a <u>translation vector</u> <img src="https://render.githubusercontent.com/render/math?math=\textbf{[t_x, t_z]^T}">.
+- Hence, the projection can be expressed for top view as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fD53UrHQifTFqq3i7nnZcEO5R3HZMh_mPdqif--HfusnWchxjlAn3ViCn23jwv_7g1lb71d_ndI5j1XYxtIFijNLdfIttT_zUyoaSiAqCzP47Ubi6O64NpczgFTfcaCz6M0KUhO36V8-VtEW3WFmGS=w913-h166-no?authuser=0)\
+Where <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P} = [x, y, z]^T}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P^'} = [x^'z^']^T}"> are the **inhomogeneous points** before and after top projection onto the *zx*-plane.
+- The same operation can be performed in homogeneous coordinates as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fF7rXs_Ct_Uzo1Jrq0rtoUVHwQvlNRgm-PDcA_A9jQ7PbzWbnPbvq_vxI0o66x7CMEE0cRKEDpstopQ0fs90sTqVFn1Qns2o5vnkkjhBBNshLAndSRhSyV7yB-xsoFInJS246biKRoi8M1w5NT2QQm=w941-h218-no?authuser=0)\
+Where <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P} = [x, y, z, 1]^T}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P^'} = [x^', z^', 1]^T}"> are the **homogeneous points** before and after top projection onto the *zx*-plane.
