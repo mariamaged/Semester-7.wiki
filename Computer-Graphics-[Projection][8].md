@@ -280,5 +280,5 @@ Where <img src="https://render.githubusercontent.com/render/math?math=\textbf{\d
 ### Isometric Projection
 - In isometric projection, the `view plane normal` makes **equal angles** with the **three principal axes** and the angles between the projections of 
 
-![enter image description here](https://lh3.googleusercontent.com/mGPLQE9ASh97uH5EEiQM27qfech5veDVIy7mu0WXWj3NMHfJaBtckutmO-7tdYoCRq_eplnuBtvi)
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eCgE6Y4SCG6EFa3VQ1RYWAZKgL9yf-5woa_E3guD5BfCnqseQHmcbwuDrHtlAMYSsFSBI-vb6Zr5SoPP8qsafI9KGXS8NDqbJMddyQ3SSwfV5E-8ZflSFGJ64l6a_jFfYVuscebGte2nBDdxEX4yLF=w981-h349-no?authuser=0)
  
