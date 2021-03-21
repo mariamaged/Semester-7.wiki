@@ -1,7 +1,7 @@
 # Computer Graphics - 3D Modeling
 ### Abstract
 - Solids are **3D models** that are used to represent `objects` in **3D space**.
-- Examples of simple solid primitives are:
+- Examples of **simple solid primitives** are:
    - Cubes.
    - Cylinders.
    - Cones.
@@ -299,5 +299,233 @@ or
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dhvb6T-0WbAHEajI0PetjeDiZg4YPd0LEvcCdvfBnDYQakSEdYsoI6acZG9x2AkKWFJhLt36fz_e0g70SzHMoIqkbxCA64FC-o1Iaj8vTL9FXBtps1XJSbKFFO4ozu-TNV1V1M9HNKKzrdjYRyeK37=w645-h372-no?authuser=0)
 > Pay that the order of performing operations affects the nodes in the tree.
 
-> **Note:** In some implementations, intersection and union nodes may have `any number of children`.
+> **Note:** In some implementations, **`intersection`** and **`union`** nodes may have `any number of children`.
 >   - If this is the case in our example, the tree will contain <u>one union node</u> that has **`five children`** representing the **`transformed primitives`**.
+
+### 4.3.3 Regularized Boolean Operations
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3ck9v8DP4AVZYyQCBET8MAsqOEcQ2VWYA-a9vElb7Ozh_XLCatlD_0ClwPm8LJwabswc8LvDx6gyqjn2IRHHBAhwddxMTS56AzU4qNY-XuiiAyeVm7R7UKOtq-BZNkCX_0cmIVP4o3DUDWkcLCWXIyk=w632-h459-no?authuser=0)
+
+
+> The said boolean operations applied to solids should result in solids as well.
+> - An example is shown in **Figure 4.13a** where two cubes are <u>intersecting</u> to produce a **3D solid**.
+
+> However, this is not always the case.
+> - In **Figure 4.13b-d**, the <u>intersections</u> are:
+>   - A rectangular face.
+>   - An edge.
+>   - A point.\
+>   which ***do not represent*** 3D solids.
+
+> In **Figure 4.13e**, there is `intersection at all (i.e., an empty set)`. 
+***
+	Solution
+- In order to avoid the above situation, we need to ***regularize*** the Boolean operations.
+- This is done by using:
+   - Interior.
+   - Exterior.
+   - Closure.\
+   of solids.
+1. The ***interior*** of a solid  -->
+    - Contains all points inside the solid.
+2. The ***closure*** of a solid -->
+    - Contains the (1) `interior points` in addition to the (2) `surface points`.
+    - Boundary or surface points --> are those points  at <u>distance 0</u> from the ***object*** and ***its complement***.
+3. The ***exterior*** of a solid -->
+   - Contains points that do not belong to the solid closure.
+***
+	Steps
+> Using these concepts, regularized Boolean operations are performed as follows:
+> 1. The Boolean operation is performed as usual.
+> 2. The **interior** of the result is computed, which *may result* in an **empty set**.
+> 3. The **closure** of the last step is computed. This adds the boundaries back.
+***
+	Regularized Boolean Operators
+- These operations can be expressed for two solids ***A*** and ***B*** as follows:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3f-WcvPI_zD6w1n3oN6AYe4p5m6Dbzw14Oj92kY6AX6L1aeZizA_l8b6hjI9ceLN934cuFt8tSsU9akn21UhLV8k8fsHK3r4rXIzUIgecw06JRFAiGogN3Ytdl8hU5-hPgubS6sq6xOt8a14dgGy4Ln=w581-h39-no?authuser=0)\
+Where <img src="https://render.githubusercontent.com/render/math?math=\cup"> and <img src="https://render.githubusercontent.com/render/math?math=\cup^*"> represent the **ordinary** and **regularized** union Boolean operators respectively.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3ej8C-qsnugGMXN7BnkP70UTfJBtpTj7Q41ol_8EpcjWMjmQk_spJCi9UlK1R3RuKMofs10FDLovuMuULZGTmjPS3r6dKp4TzzAtZp0mfU0FSAERJIVZIVAxXQudOkgZ34XjRcQnPPGhB7TiXR4SqKX=w589-h50-no?authuser=0)\
+Where <img src="https://render.githubusercontent.com/render/math?math=\cap"> and <img src="https://render.githubusercontent.com/render/math?math=\cap^*"> represent the **ordinary** and **regularized** intersection Boolean operators respectively.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fcE5pVWsd5lV5Yv30erOHcKnxwVaLFnNod-DDm9GH8XtrjPOK8R25FExkZSi0TDXAUQ4asBTWPi9KXJvJQh4a2gQLdmDP8cT5oGYyraAuHz4FKA28vRftPsmT7HZ5OEWOphOQe4Yq_30cYS0bJ8Rhy=w576-h32-no?authuser=0)\
+Where <img src="https://render.githubusercontent.com/render/math?math=-"> and <img src="https://render.githubusercontent.com/render/math?math=-^*"> are the **ordinary** and **regularized** Boolean subtraction operators respectively.
+- In the last example of **Figure 4.13b**,
+   - The Boolean intersection results in a rectangular face; hence,
+   - The interior of a rectangular face is empty. Consequently,
+   - The closure of the last step is empty as well.
+
+> Similar outputs are obtained for cases ***c***, ***d***, and ***e*** of **Figure 4.13**.
+
+## 4.4 Spatial Representations
+> These ***spatial representations*** of a solid deals with the solid as a **`collection`** of **`adjacent non-overlapping more primitive solids`**.
+
+- This ***decomposition*** differs from one representation to another as primitives' shapes vary in (1)`sizes`, (2)`types`, etc.
+
+### 4.4.1 Cell Decomposition
+- In ***spatial enumeration***, the **`space`** is split into `equal-sized small volume elements` or **`voxels`**.
+> A voxel may be:
+>  - Vacant.
+>  - Occupied.
+- Voxels that belong to the solid are <u>flagged</u> as <u>occupied</u>.
+> Although not necessary, a voxel is usually a cube.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dJA9IkKVysoxRmemfhWDTgJZkQhY_8o8h-1NF6tJHDNFzozSjR9MkrpkRZ5A4bIGYEnh9CEwklQk6SDn0Cjq4jjXRNFPWAmUtrTe3bH4v_RMbJmsRjYG2ERKM_ySKmVy2zaEvi_7nIJNFB_DBf1Vjz=w972-h388-no?authuser=0)
+- Any 3D model can be represented as a **list** of **occupied voxels**.
+- It can be decided if a voxel is occupied or vacant by testing its `position` and `coordinates` against the borders of the 3D object represented.
+
+#### Example 4.5: [Spatial Enumeration]
+- A **`sphere`** whose **`radius`** is `5 units` and centered at the **`origin`** is to be represented as voxels.
+- The voxel size is `1 x 1 x 1 units`.
+- The center point of each voxel has <u>integer coordinates</u>.
+   - e.g., <img src="https://render.githubusercontent.com/render/math?math=[0, 0, 0]^T, [1, 2, 0]^T, [2, 4, 3]^T">.
+- A voxel is declared occupied if its center point is ***inside*** the sphere.
+
+> Determine whether the following voxels are declared vacant or occupied:
+>    - <img src="https://render.githubusercontent.com/render/math?math=[2, 4, 2]^T">.
+>    - <img src="https://render.githubusercontent.com/render/math?math=[2, 3, 3]^T">.
+>    - <img src="https://render.githubusercontent.com/render/math?math=[0, 5, 1]^T">.\
+>    where these coordinates represent the center points of the voxels.
+
+#### Solution 4.5
+- A voxel is occupied if the distance from its center to the origin (i.e., the center of the sphere) is ***less than or equal*** to the radius of the sphere.
+- The Euclidean distance is given by Eq (B.9) as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3chCT93W_19VfW5eujIWIWnKofT7P0VFCnNiirRELlALVOKRBnkxEPUiadfqVU4TWPb3udGAtziaVYoPXwgAT5FUjI6OSf62q_osZONWD2Rg8qPfpTUN54Emk0aMcXbP9U0_LnQJ2CtPYGplnNxkItr=w788-h97-no?authuser=0)\
+thus,\
+![enter image description here](https://lh3.googleusercontent.com/lAacTnbGradbIirqD_bJwWm0vMlZbQsH5rVlk63GAz6bzpOZhiBADpoNiElXpOauAkkNq4TQ7HAV)
+- Alternatively, a voxel may be declared **occupied** or **vacant** when applying its **`coordinates`** in the **`surface equation`** of a sphere centered at the origin, which is given by:
+
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eCUYqi8llzRY5GmFJognxuitCnBy60j51O-V_sqbk3PqxtqMbCLVx-uG0Db4LqQU7-jlarJiu-qRck5HfSdkmUH0C1ZUg8Ln3E4xxlXinKBPNu6NXXhaIDSurY76gUDyuVtQwsxy0mxQ-dIC6aqWys=w415-h93-no?authuser=0)\
+where <img src="https://render.githubusercontent.com/render/math?math=[x, y, z]^T"> and ***r*** represent the (1) <u>surface point coordinates</u> and (2) <u>the radius of the sphere</u> respectively.\
+Hence,
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cjpe0rtpF02vOix5RVc164yjXcdOPiRRKitAE0agDQGADOTBjwZXhszJV3Rih7evh1usKgNtAF4HyXJp5km3sYFkxTDXBX28WQ7ReNNfP8soP0IFvncwG1_tG77x61p-sqDJaCDLDNutgjYxrvOKqk=w700-h160-no?authuser=0)
+- Once the surface equation is known, determining voxel occupancy is easy.
+- **Note:**
+    - Because a voxel can be assigned one of two cases; either vacant or occupied, ***partially occupied voxels*** must be approximated.\
+    &nbsp;
+    - **Figure 4.15** illustrates this problem.\
+    &nbsp;
+    - This approximation can only disappear 
+
+### 4.4.2 Quadtrees
+- The ***quadtree*** idea for partitioning or subdividing a 2D plane is based on a <u>divide-and-conquer approach</u>.
+
+> Such a tree is generated by:
+>    - Dividing the 2D plane along ***two directions*** into ***quadrants***.
+>    - Each quadrant could be:
+>       - Full.
+>       - Partially full.
+>       - Empty.
+
+> In case of partially full quadrants, **subdivision** continues ***recursively*** until quadrants are either:
+>    - Full.
+>    - Empty.
+>    - Until a specific tree depth or a minimum area is reached.
+
+- Following this idea,
+  - **Leaf nodes** will represent full and empty quadrants.
+  - **Internal nodes** will represent partially full quadrants.
+
+> Quadrants could be:
+>    - Numbered from 0 to 3.
+>    - named with respect to the center of their parent as SW (South West), SE (South East), NW (North West) and NE (North East).
+
+> However, no standard numbering or naming exists.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eMZNAq2bNhQaz64cg4r9ayf43gSS6YTgd50MAVjBVftsCZ6K8cYjUZ0o0vhDHpeO8GZHwNspS1ct4bdF4FJF7Hi65WxP41wvOnQFp6iTwSW5F4o_HAZWNbkU6OiYHL5hVh-Qt8X3PZ_b7XM5DUf0BN=w464-h213-no?authuser=0)
+
+> Figure **4.16 (a)** shows an example of a 2D pattern.
+- It is required to construct a quadtree representing this pattern using the numbering scheme shown in **Figure 4.16 (b)**.
+- The whole pattern contains both filled and empty parts.
+  - Thus, the root of the tree is represented as a partially full node.
+- A new level is generated and the pattern is divided into four quadrants, which are numbered as shown.
+  - It is obvious that the quadrants **"0"**, **"1"**, **"3"** are full.
+  - While quadrant **"2"** is partially full.
+- Hence, a new level is generated and quadrant **"2"** is divided into four sub-quadrants and so no.
+
+> The whole tree is shown in **Figure 4.16 \(c\)**.
+
+#### *Example 4.6: [Quadtree Partitioning]*
+- Construct a quadtree to partition the 2D pattern shown in **Figure 4.17 (a)**.
+- The order of constructing nodes is given by:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dH7NFsGKSYPnTi1ifmjs8RLTHUCj7Dcl-F-JtRQe1neTyoMk5xm3ap9-KIdCWhP2L1GJnxl9NpolVtUmpMtvy-ah3385qzNpY6qGyGr2F3GoYMFisQQGEQzDC62xCPCowbnGpZ8dQlQqtuP5wuenXE=w728-h127-no?authuser=0)
+
+- ***Solution: 4.6***
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3enL-wKe34Fi4yjGOHAtlZcbOkq9H5LWehIExRfgGifs9rcTL_ymjc834DJX6xpxc4CfrusUPLue5FT_XV_8dpj9mA3YrWakzkJnuVhYQxzqUEjlEEsub6pMh8G_wljh9Wp3TQdBalRwGyQLCDOQILV=w486-h381-no?authuser=0)
+
+### 4.4.4. Octrees
+- ***Octrees*** can be regarded as the extension of quadtrees in ***3D space***.
+- Similar to quadtrees, octrees are based on a <u>divide and conquer approach</u>.
+   - However, splitting or division is performed in 3D space along all three directions so that ***eight octants*** are generated for each ***partially full node at the next level*** instead of four quadrants in the quadtree case.
+
+> Each octant could be:
+>    - Full.
+>    - Partially full.
+>    - Empty.
+
+> In case of partially full octants, ***subdivision*** continues until octants are either:
+>    - Full.
+>    - Empty.
+>    - A specific tree depth or minimum volume is reached.
+- Following this idea,
+   - **Leaf nodes** will represent **full and empty octants**.
+   - **Internal nodes** will represent ***partially full octants***.
+
+> An example of numbering the octants is shown in **Figure 4.18**.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3eTdsN0Ok-3Y3x5cxuLKyzqFsuuFs4NJsSN7l0bydc2OUcUBF1_0j5L_1ygAXE9_fyHDfnShJftiu8eqbPemretZHACwqJnZbPUeyTZT1VVYyr3o4z6RVZ5wO7Z7uc65eiIXG6mO5_9V5xEseU9yCFM=w561-h218-no?authuser=0)
+#### *Example 4.7: [Solids as octrees]*
+> ***Figure 4.19 (a)*** shows a 3D model.
+- It is required to construct an octree representing this model using the numbering scheme shown in **Figure 4.18**.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3c1-77z-FCyr1DxAGWw73iWM0McsviGpR4c8JmAUlmVwSy5CSLzAJ-qq6ogYXPeTQzrku1UektziU9zqWH8-2Zu06-uVIQsJicxFYp_M2Z2SDFRX8DNWKPsRnOjwjZin_fySIYhvKPID-DFoiQZLsPT=w534-h410-no?authuser=0)
+
+#### *Solution 4.7:*
+- The octree for this model of **Figure 4.19 (a)** is shown in **Figure 4.19 (b)**.
+
+> Note that there are filled and empty parts (indicated by solid and dashed lines).
+> - Thus, the root of the octree is represented as a partially node.
+- A new level is generated and the partially filled root is divided into eight octants, which are numbered as shown.
+- It is obvious that octants **"0"**, **"1"**, **"2"**, **"4"** and **"5"** are ***full***.
+- Octant **"7"** is ***empty***.
+- While octants **"3"** and **"6"** are ***partially full***.
+- Hence, a new level is generated and each of octants **"3"** and **"6"** are divided into ***eight sub-octants*** where each of those sub-octants is either full or empty.
+
+### 4.4.5 Bintrees
+> Instead of dividing along all three axes in octrees, a bintree divides a partially full node about a `single axis` into `two halves` alternating among axes at each level.
+- However, the **`number of nodes`** in a <u>bintree</u> is ***greater*** than those in <u>quadtrees</u> and <u>octrees</u>.
+
+#### *Example 4.8: [Bintree partitioning]*
+- If a bintree is constructed to partition the 2D pattern shown in **Figure 4.17 (a)**, what would be the ***maximum depth*** of that bintree?
+
+> The depth of a node is the length of the path from the root to the node.
+
+#### *Solution 4.8*
+- The max depth of a bintree is ***6***.
+- If the whole patter in 8 x 8, the nodes of the subsequent levels will be:
+   - 4 x 8.
+   - 4 x 4.
+   - 2 x 4.
+   - 2 x 2.
+   - 1 x 2.
+   - 1 x 1.
+
+#### *Example 4.9: [Bintree partitioning]*
+> Construct the bintree for the pattern shown in **Figure 4.20**.
+- The splitting is to be done ***horizontally*** then ***vertically*** and continues until each leaf node is either:
+   - Empty.
+   - Full.
+> The order of constructing nodes is given by:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3ew5uHvNHTgXl28EDseg3n7vBaBIEITfeOm9JjnD4ivKbd0J3A6JOUVwh607ArZsczFDgr5OqOCBrjiQVKAgqmHgWWbnfI6LsRGCCfDvKWQpti6R9_SBpZuOR2LAuJFrzLnf2XuQqLXNlGu3AIgMKMG=w592-h60-no?authuser=0)\
+for horizontal and vertical splitting respectively.
+
+#### *Solution 4.9*
+- The bintree is constructed and shown in **Figure 4.21**.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cAApZV9oPsuduw9Vj-NAOgfdM7Elfv1UR06ye-9289v9L2BGUWyVihXfvy-LNyCMvfZh176JEZ3khmbvz5YmmyZHsOrwk57MLplPc_WW0w1FA-cQ4B_Kkw9yijcbTmM1ynntAtF184PY5SSZ3VcG2I=w655-h390-no?authuser=0)
