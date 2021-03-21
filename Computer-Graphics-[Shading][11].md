@@ -15,14 +15,14 @@
 ## 11.5 Shading Models
 - In the previous sections, we discussed how lighting effect is estimated using **reflection models**.
 
-> Such calculations may be done at surface vertices while the rest of the points comprising the surface are **`assigned colors`** through ***shading***.
-- ***Shading*** is the `process` of <u>assigning</u> <u>shades</u> of <u>colors</u> to <u>pixels</u> or <u>points</u> based on their **`angles`** and **`distances`** to **`light sources`** (i.e., according to variations in lighting).
+> Such calculations may be done at **surface vertices** while the **rest of the points** comprising the surface are **`assigned colors`** through ***shading***.
+- ***Shading*** is the `process` of `assigning` <u>shades</u> of <u>colors</u> to <u>pixels</u> or <u>points</u> based on their **`angles`** and **`distances`** to **`light sources`** (i.e., according to variations in lighting).
 
 > Different angles and distances with respect to light sources result in different degrees of shading.
 - Figure 11.22 (a) shows a box when `no shading effect` exists, which results in the `same color` getting assigned to `all faces of the box`.
-- On the other hand, Fig. 11.22 (b) applies `shading effect` where the `same color` is assigned to all `pixels of a given surface`.
+- On the other hand, Fig. 11.22 (b) applies `shading effect` where the `same color` is assigned to `all pixels of a given surface`.
 
-
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fhv4dV_dQtu0gFxoKBIqjfDakkEWjD8t7lBq6u5rl0HYt49UMW4LTj8DT9WbN7baTxxSNv6-fgbQ5r-_bK1TfebZH80bacd_ZT5_cVe5PZwC_pgzXISt1AlHC1Sp24IhzGg_2MDCYWKY2TxNs1THwd=w1006-h275-no?authuser=0)
 ***
 	In fact, the most common types of shading or shading models used on 3D objects are:
 
@@ -34,7 +34,7 @@
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3dOxSFRk6j0Lg2JOUaR3AMSE5ls9lpd-epYM8XttAkjmLzaz4wChkZNGOpbTjH7Ibplg70RYDSj3UMCuq00hu2kChZz61pwEim21zNF3R-zKfCZTiXtPvYDawNOigYtpAPvBsCxMxJz5WfpunvavIsZ=w1006-h299-no?authuser=0)
 
 > Among these types, the <u>quality of the images produced</u> increases from constant to flat to Gouraud while the best quality is achieved using Phong shading model.
->> `Increasing` of image shading quality comes with **`more expensive computation`** that gradually increases to reach its **`maximum peak`** with Phong shading.
+>> `Increasing` of image shading `quality` comes with **`more expensive computation`** that gradually increases to reach its **`maximum peak`** with Phong shading.
 
 ### 11.5.1 *Constant Shading*
 - Constant shading applies `one color` or `one shade` to ***all points*** of the object as shown in Fig. 11.22 (a) and 11.23 (a).
@@ -50,7 +50,7 @@
   3. The **`intensity/color`** of the light source.
 
 >  - This shading model is **computationally inexpensive**.
-> - But produces ***not very realistic images*** for 3D models especially with **`curves surfaces`** and when **`specular high lights`** are expected as shown in Fig. 11.23 (b).
+> - But produces ***not very realistic images*** for 3D models especially with **`curved surfaces`** and when **`specular high lights`** are expected as shown in Fig. 11.23 (b).
 >- Since it is <u>fast</u>, it is suitable for <u>preview purposes</u>.
 
 ### 11.5.3 Gouraud Shading
@@ -194,7 +194,7 @@ and <img src="https://render.githubusercontent.com/render/math?math=\textbf{[u, 
 where <img src="https://render.githubusercontent.com/render/math?math=\textbf{A_{\dot{C}}}"> is the **area** of the **subtriangle** <img src="https://render.githubusercontent.com/render/math?math=\textbf{\triangle \dot{P}\dot{A}\dot{B}}">\
 <img src="https://render.githubusercontent.com/render/math?math=\textbf{A_{\dot{A}}}"> is the **area** of the **subtriangle** <img src="https://render.githubusercontent.com/render/math?math=\textbf{\triangle \dot{P}\dot{B}\dot{C}}">\
 <img src="https://render.githubusercontent.com/render/math?math=\textbf{A_{\dot{B}}}"> is the **area** of the **subtriangle** <img src="https://render.githubusercontent.com/render/math?math=\textbf{\triangle \dot{P}\dot{C}\dot{A}}">\
-<img src="https://render.githubusercontent.com/render/math?math=\textbf{A}"> is the **area** of the **triangle** <img src="https://render.githubusercontent.com/render/math?math=\textbf{\triangle \dot{A}\dot{B}\dot{C}}">, which is **equal to** <img src="https://render.githubusercontent.com/render/math?math=\textbf{A_{\dot{B}}}"> is the **area** of the **subtriangle** <img src="https://render.githubusercontent.com/render/math?math=\textbf{A = A_{\dot{A}} %2B A_{\dot{B}} %2B A_{\dot{C}}}">.
+<img src="https://render.githubusercontent.com/render/math?math=\textbf{A}"> is the **area** of the **triangle** <img src="https://render.githubusercontent.com/render/math?math=\textbf{\triangle \dot{A}\dot{B}\dot{C}}">, which is **equal to**  <img src="https://render.githubusercontent.com/render/math?math=\textbf{A = A_{\dot{A}} %2B A_{\dot{B}} %2B A_{\dot{C}}}">.
 - Hence, the **`intensity`**, **`shade`** or **`color`** at <img src="https://render.githubusercontent.com/render/math?math=\textbf{P}"> is calculated as:
 
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3efjrBWNEaXz4IzFsJsjesnphslvVcHHrvbzrVi9zkOTqs9l1PZhbQ_OwH1igruFwngVm46eti65WKWSnZtgtOVtN5S_-xBIJSDle6f4zXmS-AdVZNCPeAQtM6Ho-2xUoe6_tFCmfCzIJf0Ntd-9R4S=w854-h60-no?authuser=0)\
@@ -319,7 +319,7 @@ And <img src="https://render.githubusercontent.com/render/math?math=\textbf{[u, 
    - <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{A} = [0, 0, 0]^T}">.
    - <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{B} = [5, 0, 0]^T}">.
    - <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{C} = [0, 5, 0]^T}">.
-- The normal vectors at the vertices <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{A}}">, <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{B}}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{C}"> are:
+- The normal vectors at the vertices <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{A}}">, <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{B}}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{C}}"> are:
    - <img src="https://render.githubusercontent.com/render/math?math=\textbf{n_{\dot{A}} = [3, 4, 5]^T}">.
    - <img src="https://render.githubusercontent.com/render/math?math=\textbf{n_{\dot{B}} = [7, 8, 6]^T}">.
    - <img src="https://render.githubusercontent.com/render/math?math=\textbf{n_{\dot{B}} = [10, 10, 7]^T}">.\
@@ -370,3 +370,83 @@ And <img src="https://render.githubusercontent.com/render/math?math=\textbf{[t_{
 - Hence, the normal vector at <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P} = [2, 2, 0]^T}"> is estimated using **Equation (11.52)** as:
 
 ![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3efoGEWlix87sVQu5Ms8hWBtp_nbFAxKjC1TVtKKatJoOWns7P8FP6QFoLRTpcVie_3gl5-8MSP2Ihw3dov6DdH5LZe1QWsPUvUbmlIVghqHAXbQr_zDjRK-ZLRer944ISS-3DBcmmJKoKayQUbvj59=w815-h214-no?authuser=0)
+
+## 11.6 Shadowing
+- The ***shadow*** of an object is an `area of darkness` the object causes by ***obstructing*** that path of a ***light array***.
+
+> Casting a shadow is the process of generating (or simulating shadows).
+- **Figure 11.28** shows:
+   - A light source <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{L}}">.
+   - A triangle <img src="https://render.githubusercontent.com/render/math?math=\textbf{\triangle \dot{P_1}\dot{P_2}\dot{P_3}}">.
+   - A horizontal infinite plane.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3f7g99nS5koGezkB_Mfwu63N1daM9QEY73uxIInNKwTRXju7XwIXQ-J8CEVfp8mw1jSvnNbWBjfh7KhXQZiewSEMhgSNSwcaWRfoVSXI89ahKqCQab_nU69zYp6Wndtsii2d65N9DuOvDsJNg8ZQHGv=w523-h163-no?authuser=0)
+
+> Sharp shadow for the triangle is cast on the horizontal plane to form the triangle:
+>  - <img src="https://render.githubusercontent.com/render/math?math=\textbf{\triangle \dot{P_1^'}\dot{P_2^'}\dot{P_3^'}}">.
+***
+> The following algorithm is used to get the locations of the vertices <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P_1^'}}">, <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P_2^'}}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P_3^'}}"> .
+   - **Assumption:** assuming that the **y-axis** of the world coordinate system is pointing upwards:
+1. **Step 1:** 
+   - Get a vector connecting the light source to each vertex. i.e., <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P_1^'}}">, <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P_2^'}}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P_3^'}}"> .
+2. **Step 2:**
+   - Extend these vectors until hitting the horizontal plane.
+   - The vertices of the shadow are located at the points of the intersection with the horizontal plane.
+
+> Thus, the location of <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P_1}}"> is estimated as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cWaaptarhuEDINyLLbQpAus2XyUJmiwuOcro6fLT1Oy4VmkoGXGtWh7WqmAdMJPcdKyOcuAQ2zaeANBn26fjGCm2g5tvwXuCmyBWtNrFrwul41YZl9jaFwxfk8FXs7ILK12THOxc7U7CyCdj7MDRq-=w472-h57-no?authuser=0)\
+Where <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{L}}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P_1}}"> are the locations of the **`light source`** and the **`point for which the shadow is cast`** as <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P_1^'}}">.\
+And <img src="https://render.githubusercontent.com/render/math?math=\textbf{y_1 %2B y_2}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{y_2}"> are the y-components of the vectors <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{L}}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{P_1}"> respectively.
+
+> Note that the previous case is not a generic one as it has some restrictions.
+- **First restriction:** the object is a polygon having defined vertices.
+- **Second restriction:** the shadow generated is sharp.
+- **Third restriction:** Finally, the case assumes that the shadow is cast on a horizontal infinite plane.
+
+#### *Example 11.25: [Shadowing-determining points of sharp shadow]*
+- **Figure 11.29** shows a triangle with vertices:
+   - <img src="https://render.githubusercontent.com/render/math?math=\textbf{P_1 = [3.7, 3, 5.1]^T}">.
+    - <img src="https://render.githubusercontent.com/render/math?math=\textbf{P_2 = [4, 6, 7.6]^T}">.
+    - <img src="https://render.githubusercontent.com/render/math?math=\textbf{P_3 = [6.8, 8, 8.2]^T}">. 
+
+> The triangle is placed in a room as shown near the floor and a wall.
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3c_xMM6Zl5eYX2ey0zD80unMjZAg5U5YKc2S7GTFCrtwqkvp54Q_rgozT1r3esH3rnVtvqU2BlLAT4F-iWdsTSv7CgfKnObPYrABIssHgraa1zpsZu2IlXWYb8U9T5TCwEGFGf-XMUZfsWl8dICzsHS=w545-h281-no?authuser=0)
+- **The floor** coincides with the ***zx-plane***.
+- **The wall** coincides with the ***yz-plane***.
+- Also, a light source <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{L}}"> located at <img src="https://render.githubusercontent.com/render/math?math=\textbf{[10, 10, 10]^T}"> casts a **`sharp shadow`** on the floor as well as the wall.
+
+> Determine the positions of points <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{I}}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{J}}">.
+
+#### *Solution 11.25:*
+> There are more than way to solve this problem.
+
+> We will discuss one of them below.
+1. **Step 1:** Determine the locations where the vertices cast shadow on the **floor** (i.e., the ***zx***-plane) using **Equation (11.53)**.
+   - These are points <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P_1^'}}">, <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P_2^'}}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P_3^'}}"> where:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3cWDMGkpiCF6k67Q4Uzf7LZKxoCI77Pe5srAWMHcAOMU9OwAW1Yf6nwUP5-NLd02nqABc0taQ3wKf_i5DWw03MNBvTUP19rXBNSJoMW4EXLPV6KBmXxqZsM3N5eQe_N5o-XQuPp_2Ramo9J1If7IFkW=w397-h90-no?authuser=0)
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3edpVJse2a0u5BbmmXFeAXLeCWPug9x2flrnrihtRBWeAjD74bQpOrU8s6ZWCPX9WlwF95sngdtOSwACQ0oYaPFPIAnQ3ly4bG95btAjuqilGUBcu5vvI88wB7oktFb3pXigSsnaLSa1zwFgypo_OSE=w543-h298-no?authuser=0)
+
+2. **Step 2:**
+- The following deals with a line as a path between **2D points** on the ***zx***-plane.
+  - Thus, points <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P_1^'}}">, <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P_2^'}}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{P_3^'}}"> can be regarded as:
+     - <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{p_1^'} = [1, 3]^T}">.
+     - <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{p_2^'} = [-5, 4]^T}">.
+     - <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{p_3^'} = [-6, 1]^T}">.\
+     respectively.
+   - Now get the equations of the lines <img src="https://render.githubusercontent.com/render/math?math=\textbf{\overline{\dot{p_3}\dot{p_1}}}"> and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\overline{\dot{p_2}\dot{p_1}}}">.
+   - The following uses a ***cross product*** of homogeneous points:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3c_Ppe5CL3T4nMKFnhTHjxgaD_xUWc-6k0PhmuLqj1RH2_u3de7N-C80BYXhWe3Bqc7ap4J4g1UsjpXZ_-78_qO57DFDvB14DKgyGEGs33lfgNhwCW5R1QTCog0rteJaCHeZyKf1bX0_9BDWTxLieBJ=w441-h152-no?authuser=0)
+3. **Step 3:**
+  - The point <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{i}}"> is the ***intersection*** between  <img src="https://render.githubusercontent.com/render/math?math=\textbf{\overline{\dot{p_2}\dot{p_1}}}"> and the ***z-axis***.
+  - While the point  <img src="https://render.githubusercontent.com/render/math?math=\textbf{\dot{j}}"> is the ***intersection*** between <img src="https://render.githubusercontent.com/render/math?math=\textbf{\overline{\dot{p_3}\dot{p_1}}}"> and the ***z-axis***.
+  - Note that the ***z***-axis on the ***zx***-plane is represented as `x = 0` or <img src="https://render.githubusercontent.com/render/math?math=\textbf{[1, 0, 0]^T}">
+  - Therefore, **i** and **j** are estimated as:
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3f-tBrC8ngiNRnvFazvP1hsXmilS9IKnG_FdcIH6X1VDeszljoVZkAKbfRc98ygVo3ySQvr22k9R5NuzyJY5QVayIHb6-dt14JIKuNlfa12yxSD7K-yEhRyObVutcX1YJm4DSPnxG3dzo0tD-9-TQb4=w626-h231-no?authuser=0)
+
+![enter image description here](https://lh3.googleusercontent.com/pw/ACtC-3fA7QrCdWW5_m1Ssx1Dx-DBJXmlEr9fVBco-TdKdZQPawtlxhClrA28YyIJomQcORXD9rE4xPpkCMC0mV6-TDRP343M-m-whAClYwn_ftvITxxiGUG6e7Xe4FNj-QaDk1Q5O7XO9tYmoVyi8FMOt3SK=w932-h324-no?authuser=0)
