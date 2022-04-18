@@ -69,12 +69,12 @@
 	- The throughput saturates.
 	- `Additional load should not degrade throughput`.
 
-![](https://lh3.googleusercontent.com/pw/AM-JKLUW4lRaHPUMJhXyGtTQ5gV7GnLr9brOBhUjhpMk8a6ZwQ84C5kdJjETRN01JxC0YSQYDvzqjd6KxWUcE_vJztgHybT6uX2Si4PJqP1dYM_QLpd9xjSTJZpiLpDRRgBQJ_WSnRwKdwh_KmvLN8jk8MG5=w1162-h356-no?authuser=0)
+>![](https://lh3.googleusercontent.com/pw/AM-JKLUW4lRaHPUMJhXyGtTQ5gV7GnLr9brOBhUjhpMk8a6ZwQ84C5kdJjETRN01JxC0YSQYDvzqjd6KxWUcE_vJztgHybT6uX2Si4PJqP1dYM_QLpd9xjSTJZpiLpDRRgBQJ_WSnRwKdwh_KmvLN8jk8MG5=w1162-h356-no?authuser=0)
 - **Response time wise:** Similarly, the response time exhibited by the service is **`roughly constant at light load`**, because it is dominated by the depth of the pipeline.
 	- As load approaches saturation, the queuing delay dominates.
 	- In the closed-loop scenario typical of many services, where each client waits for a response before delivering the next request, response time should increase linearly with the number of clients.
 
-![](https://lh3.googleusercontent.com/pw/AM-JKLVUN56AduKi9E6-NUTXuLjWA9bF8vN_B0X_VNeJ9T5TyIrjJOZm5_TVz2EoBwZW46qK1yS3HYgQdiGkVNAkcIs5axQbNuP9SUtwMVtcvY3LU_z9kUxfbsh-9mLifG0EM48TAeEBm7nBF8ntsrQR4sUS=w955-h317-no?authuser=0)
+>![](https://lh3.googleusercontent.com/pw/AM-JKLVUN56AduKi9E6-NUTXuLjWA9bF8vN_B0X_VNeJ9T5TyIrjJOZm5_TVz2EoBwZW46qK1yS3HYgQdiGkVNAkcIs5axQbNuP9SUtwMVtcvY3LU_z9kUxfbsh-9mLifG0EM48TAeEBm7nBF8ntsrQR4sUS=w955-h317-no?authuser=0)
 
 > **The key property: graceful degradation**.
 > - As offered load exceeds capacity, the service (1) `maintains high throughput` with a (2) `linear response time penalty` that impacts all clients equally, or at least predictably according to some service-specific policy.
@@ -101,12 +101,12 @@
 	- Lock contention.\
 	can lead to serious performance degradation when the number of threads is large.
 
-![](https://lh3.googleusercontent.com/pw/AM-JKLUosjPBbV7XMSMJvWppS8DOAay7CirGMJQ2aLqPsAEWIXBVodGeYyy9jr3AaOaq4t6WxXi8bKM5y33O7UBM1pXlNleI6DVIWmgNDcVy5O8IUXllVrKnXtNwzj4x5Aty0_oETbfo6zy_6puFNeY04TcZ=w918-h380-no?authuser=0)
+>![](https://lh3.googleusercontent.com/pw/AM-JKLUosjPBbV7XMSMJvWppS8DOAay7CirGMJQ2aLqPsAEWIXBVodGeYyy9jr3AaOaq4t6WxXi8bKM5y33O7UBM1pXlNleI6DVIWmgNDcVy5O8IUXllVrKnXtNwzj4x5Aty0_oETbfo6zy_6puFNeY04TcZ=w918-h380-no?authuser=0)
 
 
 > Example: performance of a simple threaded server as the number of threads increases.
 
-![](https://lh3.googleusercontent.com/pw/AM-JKLW1RhRcrHKy7DcU5RaYHNN4fdx_HKjhvna6gREI9QLfPA17CSrvhkxd7VXDRm0SLdVEPUHO6HYJdTPWX4z6v9qRcJxDAOvMrJUv_OGwz0yd2_tgZWbAyC1L80bXRk9hAxLp4VtWP8yw1gPtkYBpJsD6=w672-h765-no?authuser=0)
+<img src="https://lh3.googleusercontent.com/pw/AM-JKLW1RhRcrHKy7DcU5RaYHNN4fdx_HKjhvna6gREI9QLfPA17CSrvhkxd7VXDRm0SLdVEPUHO6HYJdTPWX4z6v9qRcJxDAOvMrJUv_OGwz0yd2_tgZWbAyC1L80bXRk9hAxLp4VtWP8yw1gPtkYBpJsD6=w672-h765-no?authuser=0" width="300" height="300">
 
 > Threads and processes are primarily designed to support **multiprogramming**, and existing OSs strive to **<u>virtualize hardware components in a way that is transparent to applications</u>**.
 > - Virtualization fundamentally hides the fact that resources are actually `limited` and `shared`.
